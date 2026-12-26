@@ -1,0 +1,35 @@
+{
+  "scope": "Actual built Control UI and isolated Gateway; scripted loopback model; synthetic non-interruptible plugin, no real accounts or Telegram",
+  "noninterruptible_case": {
+    "marker": "QA2_NONINT_C",
+    "tool_started": true,
+    "pending_correction": "QA2_CORRECTION_C",
+    "ui_send_requests": 1,
+    "correction_pending_in_chat_history_during_wait": true,
+    "model_had_correction_before_release": false,
+    "ui_abort_or_steer_requests_during_wait": [],
+    "tool_released_normally": true,
+    "seconds_start_to_release": 40.8,
+    "next_model_request_number": 3,
+    "correction_in_next_request": [
+      {
+        "role": "user",
+        "index": 9,
+        "count": 1
+      }
+    ],
+    "pending_retired_and_message_in_history_after_release": true
+  },
+  "server_queue_observation": {
+    "synthetic_marker": "QA2_CORRECTION_D2",
+    "real_history_queued_flag": true,
+    "queue_action_visible": true,
+    "retry_queued_rpc_observed": false,
+    "limitation": "Locator used the wrong accessible name and did not click; the separate tool later timed out. No retry outcome or busy result is claimed."
+  },
+  "limitations": [
+    "The first post-release model request has one user-item occurrence; independent exactly-once delivery across later full histories is not established.",
+    "Server-retained retryQueued true, busy/no-active-run/target-ended, cancellation and real RPC rejection were not observed.",
+    "No baseline comparison was run."
+  ]
+}
