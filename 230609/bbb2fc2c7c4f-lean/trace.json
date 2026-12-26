@@ -1,0 +1,86 @@
+{
+  "scope": "Built Control UI and isolated real Gateway; synthetic local model and tool; no Telegram interaction",
+  "events": [
+    {
+      "event": "ui.chat.send",
+      "synthetic_marker": "QA2_CORRECTION_B",
+      "response_ok": true,
+      "response_status": "started"
+    },
+    {
+      "event": "chat.history.before",
+      "pending_marker": "QA2_CORRECTION_B",
+      "pending_state": "queued",
+      "receipt_kind": "ordinary pending steering, not proven retryQueued"
+    },
+    {
+      "event": "ui.chat.steerNow",
+      "retryQueued": false,
+      "response_ok": true,
+      "response_status": "interrupted"
+    },
+    {
+      "event": "chat.history.after",
+      "pending_marker_present": false,
+      "history_marker_present": true
+    }
+  ],
+  "model_correction_observations": [
+    {
+      "number": 5,
+      "items": [
+        {
+          "role": "user",
+          "index": 16,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "items": [
+        {
+          "role": "user",
+          "index": 16,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "items": [
+        {
+          "role": "user",
+          "index": 16,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "items": [
+        {
+          "role": "user",
+          "index": 16,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "items": [
+        {
+          "role": "user",
+          "index": 16,
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "The first post-interruption model request contains one user-role correction marker; repeated appearances in later full histories are not independently identified deliveries.",
+    "Fixture later interpreted a tool-result marker as a new exec prompt and launched a further synthetic command.",
+    "The noninterruptible fixture tool failed to register because its manifest lacks contracts.tools; this does not test noninterruptible continuation.",
+    "Server-retained retryQueued true and baseline comparison not exercised."
+  ]
+}
