@@ -1,0 +1,36 @@
+{
+  "scope": "Baseline main built Control UI and real isolated lean Gateway, synthetic state and loopback model; no real accounts or Telegram",
+  "baseline_commit": "2ebb3374f946be6e08ef8c0e6d6466da4694def0",
+  "baseline_tree": "1fd4f26a45e620e61a30ec11dc18d9a8d989c7a0",
+  "events": [
+    {
+      "event": "model_request_with_exec_prompt",
+      "request_number": 2
+    },
+    {
+      "event": "ui_chat_send_correction",
+      "response_ok": true,
+      "response_status": "started"
+    },
+    {
+      "event": "first_model_request_with_correction",
+      "request_number": 3,
+      "elapsed_seconds_since_ui_send": 79.3,
+      "elapsed_seconds_since_exec_request": 92.4,
+      "tool_output_count": 1,
+      "correction_user_items": [
+        {
+          "role": "user",
+          "index": 9,
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "ui_chat_steerNow_requests": 0,
+  "limitations": [
+    "Send now was not found during two bounded 15-second UI locator waits while the command ran; this is not proof of continuous absence.",
+    "The correction appeared after the tool output in the next model request, with no observed chat.steerNow request.",
+    "This separate baseline run is not a controlled same-session replay of the earlier candidate proof."
+  ]
+}
