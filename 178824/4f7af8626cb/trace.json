@@ -1,0 +1,259 @@
+{
+  "commit": "4f7af8626cbf086beff0ce6679a1f19f93c13d60",
+  "trace": [
+    {
+      "t": 48031,
+      "event": "gateway ready",
+      "commit": "4f7af8626cbf086beff0ce6679a1f19f93c13d60"
+    },
+    {
+      "t": 88595,
+      "event": "user",
+      "session": "orders",
+      "text": "Ask agent modern for this week's orders. [case send]"
+    },
+    {
+      "t": 96428,
+      "event": "peer accepts a task",
+      "peer": "modern",
+      "method": "SendMessage",
+      "task": "task-1",
+      "deliveries": 1
+    },
+    {
+      "t": 96803,
+      "event": "agent answers",
+      "step": "send",
+      "said": "I sent the task. I can read the answer later."
+    },
+    {
+      "t": 99108,
+      "event": "requests this caused at the peers",
+      "calls": [
+        {
+          "peer": "modern",
+          "method": "SendMessage"
+        }
+      ]
+    },
+    {
+      "t": 99140,
+      "event": "user",
+      "session": "orders",
+      "text": "Read the answer from agent modern. [case early]"
+    },
+    {
+      "t": 100535,
+      "event": "peer is asked for a task",
+      "peer": "modern",
+      "method": "GetTask",
+      "task": "task-1",
+      "state": "working"
+    },
+    {
+      "t": 100619,
+      "event": "agent answers",
+      "step": "early",
+      "said": "The task is still working."
+    },
+    {
+      "t": 102911,
+      "event": "requests this caused at the peers",
+      "calls": [
+        {
+          "peer": "modern",
+          "method": "GetTask"
+        }
+      ]
+    },
+    {
+      "t": 102917,
+      "event": "user",
+      "session": "orders",
+      "text": "Read the answer from agent modern again. [case ready]"
+    },
+    {
+      "t": 103809,
+      "event": "peer is asked for a task",
+      "peer": "modern",
+      "method": "GetTask",
+      "task": "task-1",
+      "state": "completed"
+    },
+    {
+      "t": 103904,
+      "event": "agent answers",
+      "step": "ready",
+      "said": "The answer is ready. Report 1: 42 orders, all shipped."
+    },
+    {
+      "t": 106159,
+      "event": "requests this caused at the peers",
+      "calls": [
+        {
+          "peer": "modern",
+          "method": "GetTask"
+        }
+      ]
+    },
+    {
+      "t": 107266,
+      "event": "user",
+      "session": "other",
+      "text": "Read the answer from agent modern. [case foreign]"
+    },
+    {
+      "t": 109186,
+      "event": "agent answers",
+      "step": "foreign",
+      "said": "I can't read that task. A2A task read requires a SendMessage receipt from this exact agent/session incarnation and configured peer."
+    },
+    {
+      "t": 111315,
+      "event": "requests this caused at the peers",
+      "calls": []
+    },
+    {
+      "t": 111315,
+      "event": "session reset",
+      "session": "orders"
+    },
+    {
+      "t": 117438,
+      "event": "user",
+      "session": "orders",
+      "text": "Read the answer from agent modern. [case reset]"
+    },
+    {
+      "t": 119466,
+      "event": "agent answers",
+      "step": "reset",
+      "said": "I can't read that task. A2A task read requires a SendMessage receipt from this exact agent/session incarnation and configured peer."
+    },
+    {
+      "t": 121728,
+      "event": "requests this caused at the peers",
+      "calls": []
+    },
+    {
+      "t": 122739,
+      "event": "user",
+      "session": "old-peer",
+      "text": "Ask agent legacy for this week's orders. [case oldsend]"
+    },
+    {
+      "t": 124555,
+      "event": "peer does not know this method",
+      "peer": "legacy",
+      "method": "SendMessage"
+    },
+    {
+      "t": 124562,
+      "event": "peer accepts a task",
+      "peer": "legacy",
+      "method": "message/send",
+      "task": "task-2",
+      "deliveries": 1
+    },
+    {
+      "t": 124816,
+      "event": "agent answers",
+      "step": "oldsend",
+      "said": "I sent the task. I can read the answer later."
+    },
+    {
+      "t": 127136,
+      "event": "requests this caused at the peers",
+      "calls": [
+        {
+          "peer": "legacy",
+          "method": "SendMessage"
+        },
+        {
+          "peer": "legacy",
+          "method": "message/send"
+        }
+      ]
+    },
+    {
+      "t": 127145,
+      "event": "user",
+      "session": "old-peer",
+      "text": "Read the answer from agent legacy. [case oldearly]"
+    },
+    {
+      "t": 128297,
+      "event": "peer does not know this method",
+      "peer": "legacy",
+      "method": "GetTask"
+    },
+    {
+      "t": 128302,
+      "event": "peer is asked for a task",
+      "peer": "legacy",
+      "method": "tasks/get",
+      "task": "task-2",
+      "state": "working"
+    },
+    {
+      "t": 128369,
+      "event": "agent answers",
+      "step": "oldearly",
+      "said": "The task is still working."
+    },
+    {
+      "t": 130651,
+      "event": "requests this caused at the peers",
+      "calls": [
+        {
+          "peer": "legacy",
+          "method": "GetTask"
+        },
+        {
+          "peer": "legacy",
+          "method": "tasks/get"
+        }
+      ]
+    },
+    {
+      "t": 130655,
+      "event": "user",
+      "session": "old-peer",
+      "text": "Read the answer from agent legacy again. [case oldready]"
+    },
+    {
+      "t": 131315,
+      "event": "peer does not know this method",
+      "peer": "legacy",
+      "method": "GetTask"
+    },
+    {
+      "t": 131319,
+      "event": "peer is asked for a task",
+      "peer": "legacy",
+      "method": "tasks/get",
+      "task": "task-2",
+      "state": "completed"
+    },
+    {
+      "t": 131378,
+      "event": "agent answers",
+      "step": "oldready",
+      "said": "The answer is ready. Report 1: 42 orders, all shipped."
+    },
+    {
+      "t": 133653,
+      "event": "requests this caused at the peers",
+      "calls": [
+        {
+          "peer": "legacy",
+          "method": "GetTask"
+        },
+        {
+          "peer": "legacy",
+          "method": "tasks/get"
+        }
+      ]
+    }
+  ]
+}
