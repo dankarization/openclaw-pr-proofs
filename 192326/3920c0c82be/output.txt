@@ -1,0 +1,36 @@
+== localIngressOnly=true ready true
+direct IPv4 | GET /healthz | 200 | {"ok":true,"status":"live"}
+direct IPv4 | GET /.well-known/agent-card.json | 200 | {"name":"OpenClaw","description":"OpenClaw agent gateway using the Agent2Agent protocol.","supportedInterfaces":[{"url":"http://127.0.0.1:38917/a2a/v1","protoco
+direct IPv4 | GET /.well-known/agent.json | 200 | {"name":"OpenClaw","description":"OpenClaw agent gateway using the Agent2Agent protocol.","supportedInterfaces":[{"url":"http://127.0.0.1:38917/a2a/v1","protoco
+direct IPv4 no token | POST /a2a/v1 | 401 | {"error":"Unauthorized; configure channels.a2a.peers with a matching Bearer token"}
+direct IPv4 peer token | POST /a2a/v1 | 200 | {"jsonrpc":"2.0","id":1,"error":{"code":-32001,"message":"Task not found"}}
+trusted proxy | GET /healthz | 200 | {"ok":true,"status":"live"}
+trusted proxy | GET /.well-known/agent-card.json | 403 | {"error":"A2A accepts only direct local requests; connect from the Gateway host without a proxy or change channels.a2a.localIngressOnly"}
+trusted proxy | GET /.well-known/agent.json | 403 | {"error":"A2A accepts only direct local requests; connect from the Gateway host without a proxy or change channels.a2a.localIngressOnly"}
+trusted proxy no token | POST /a2a/v1 | 403 | {"error":"A2A accepts only direct local requests; connect from the Gateway host without a proxy or change channels.a2a.localIngressOnly"}
+trusted proxy peer token | POST /a2a/v1 | 403 | {"error":"A2A accepts only direct local requests; connect from the Gateway host without a proxy or change channels.a2a.localIngressOnly"}
+empty forwarding header | GET /healthz | 200 | {"ok":true,"status":"live"}
+empty forwarding header | GET /.well-known/agent-card.json | 403 | {"error":"A2A accepts only direct local requests; connect from the Gateway host without a proxy or change channels.a2a.localIngressOnly"}
+empty forwarding header | GET /.well-known/agent.json | 403 | {"error":"A2A accepts only direct local requests; connect from the Gateway host without a proxy or change channels.a2a.localIngressOnly"}
+empty forwarding header no token | POST /a2a/v1 | 403 | {"error":"A2A accepts only direct local requests; connect from the Gateway host without a proxy or change channels.a2a.localIngressOnly"}
+empty forwarding header peer token | POST /a2a/v1 | 403 | {"error":"A2A accepts only direct local requests; connect from the Gateway host without a proxy or change channels.a2a.localIngressOnly"}
+direct send | POST /a2a/v1 | 200 | {"jsonrpc":"2.0","id":1,"result":{"task":{"id":"8d298294-efc6-4835-b317-acbc30c7105c","contextId":"ctx-4cccabf8-4fe3-40b9-9bf5-c7b977e1095f","status":{"state":"
+direct IPv6 | not listening
+== localIngressOnly=undefined ready true
+direct IPv4 | GET /healthz | 200 | {"ok":true,"status":"live"}
+direct IPv4 | GET /.well-known/agent-card.json | 200 | {"name":"OpenClaw","description":"OpenClaw agent gateway using the Agent2Agent protocol.","supportedInterfaces":[{"url":"http://127.0.0.1:38917/a2a/v1","protoco
+direct IPv4 | GET /.well-known/agent.json | 200 | {"name":"OpenClaw","description":"OpenClaw agent gateway using the Agent2Agent protocol.","supportedInterfaces":[{"url":"http://127.0.0.1:38917/a2a/v1","protoco
+direct IPv4 no token | POST /a2a/v1 | 401 | {"error":"Unauthorized; configure channels.a2a.peers with a matching Bearer token"}
+direct IPv4 peer token | POST /a2a/v1 | 200 | {"jsonrpc":"2.0","id":1,"error":{"code":-32001,"message":"Task not found"}}
+trusted proxy | GET /healthz | 200 | {"ok":true,"status":"live"}
+trusted proxy | GET /.well-known/agent-card.json | 200 | {"name":"OpenClaw","description":"OpenClaw agent gateway using the Agent2Agent protocol.","supportedInterfaces":[{"url":"https://127.0.0.1:38918/a2a/v1","protoc
+trusted proxy | GET /.well-known/agent.json | 200 | {"name":"OpenClaw","description":"OpenClaw agent gateway using the Agent2Agent protocol.","supportedInterfaces":[{"url":"https://127.0.0.1:38918/a2a/v1","protoc
+trusted proxy no token | POST /a2a/v1 | 401 | {"error":"Unauthorized; configure channels.a2a.peers with a matching Bearer token"}
+trusted proxy peer token | POST /a2a/v1 | 200 | {"jsonrpc":"2.0","id":1,"error":{"code":-32001,"message":"Task not found"}}
+empty forwarding header | GET /healthz | 200 | {"ok":true,"status":"live"}
+empty forwarding header | GET /.well-known/agent-card.json | 200 | {"name":"OpenClaw","description":"OpenClaw agent gateway using the Agent2Agent protocol.","supportedInterfaces":[{"url":"http://127.0.0.1:38919/a2a/v1","protoco
+empty forwarding header | GET /.well-known/agent.json | 200 | {"name":"OpenClaw","description":"OpenClaw agent gateway using the Agent2Agent protocol.","supportedInterfaces":[{"url":"http://127.0.0.1:38919/a2a/v1","protoco
+empty forwarding header no token | POST /a2a/v1 | 401 | {"error":"Unauthorized; configure channels.a2a.peers with a matching Bearer token"}
+empty forwarding header peer token | POST /a2a/v1 | 200 | {"jsonrpc":"2.0","id":1,"error":{"code":-32001,"message":"Task not found"}}
+direct send | POST /a2a/v1 | 200 | {"jsonrpc":"2.0","id":1,"result":{"task":{"id":"2df9d678-62f1-4a4f-b0fa-68961c36c10a","contextId":"ctx-35858a2d-1a1d-438e-a818-5d3cf33a5b84","status":{"state":"
+direct IPv6 | not listening
