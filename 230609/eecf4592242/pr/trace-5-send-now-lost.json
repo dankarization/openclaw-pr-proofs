@@ -1,0 +1,284 @@
+{
+  "label": "repair",
+  "commit": "eecf4592242f0af8610a3acc680d92b3d0015012",
+  "results": [
+    {
+      "scenario": "5-send-now-lost",
+      "automaticRepeats": 0,
+      "sendNowStillOffered": 1,
+      "noteAfterDelivery": false,
+      "commandStillRunningAtReply": true,
+      "nextModelRequest": {
+        "id": "send-now-lost",
+        "corrections": [
+          "(note A)"
+        ],
+        "outputs": [
+          "wait interrupted, command still running"
+        ]
+      }
+    }
+  ],
+  "trace": [
+    {
+      "t": 49136,
+      "scenario": "setup",
+      "event": "gateway ready",
+      "commit": "eecf4592242f0af8610a3acc680d92b3d0015012"
+    },
+    {
+      "t": 103958,
+      "scenario": "setup",
+      "event": "control ui",
+      "bundle": "/assets/index-Y8KmrnBf.js"
+    },
+    {
+      "t": 119134,
+      "scenario": "5-send-now-lost",
+      "event": "page opens a Gateway connection"
+    },
+    {
+      "t": 120678,
+      "scenario": "5-send-now-lost",
+      "event": "rpc request",
+      "method": "chat.send",
+      "request": "req-1",
+      "run": "run-1"
+    },
+    {
+      "t": 120710,
+      "scenario": "5-send-now-lost",
+      "event": "user sends",
+      "text": "Build the monthly report. [report send-now-lost]"
+    },
+    {
+      "t": 124640,
+      "scenario": "5-send-now-lost",
+      "event": "rpc response",
+      "method": "chat.send",
+      "request": "req-1",
+      "ok": true
+    },
+    {
+      "t": 139457,
+      "scenario": "5-send-now-lost",
+      "event": "model request",
+      "report": "send-now-lost",
+      "corrections": [],
+      "commandResults": []
+    },
+    {
+      "t": 143164,
+      "scenario": "5-send-now-lost",
+      "event": "user sends",
+      "text": "Use metric units. (note A)"
+    },
+    {
+      "t": 143195,
+      "scenario": "5-send-now-lost",
+      "event": "rpc request",
+      "method": "chat.send",
+      "request": "req-2",
+      "run": "run-2",
+      "queueMode": "steer"
+    },
+    {
+      "t": 143534,
+      "scenario": "5-send-now-lost",
+      "event": "rpc response",
+      "method": "chat.send",
+      "request": "req-2",
+      "ok": true
+    },
+    {
+      "t": 143612,
+      "scenario": "5-send-now-lost",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-3",
+      "inputRunIds": [
+        "run-2"
+      ]
+    },
+    {
+      "t": 143722,
+      "scenario": "5-send-now-lost",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-3",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-2",
+          "state": "pending"
+        }
+      ]
+    },
+    {
+      "t": 143753,
+      "scenario": "5-send-now-lost",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-4",
+      "inputRunIds": [
+        "run-2"
+      ]
+    },
+    {
+      "t": 143811,
+      "scenario": "5-send-now-lost",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-4",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-2",
+          "state": "pending"
+        }
+      ]
+    },
+    {
+      "t": 144194,
+      "scenario": "5-send-now-lost",
+      "event": "user clicks Send now"
+    },
+    {
+      "t": 144197,
+      "scenario": "5-send-now-lost",
+      "event": "rpc request",
+      "method": "chat.steerNow",
+      "request": "req-5",
+      "run": "run-2",
+      "proxy": "cut-before-request"
+    },
+    {
+      "t": 144197,
+      "scenario": "5-send-now-lost",
+      "event": "connection cut by the proxy",
+      "why": "the request never reached the Gateway"
+    },
+    {
+      "t": 145050,
+      "scenario": "5-send-now-lost",
+      "event": "page opens a Gateway connection"
+    },
+    {
+      "t": 147398,
+      "scenario": "5-send-now-lost",
+      "event": "screenshot",
+      "file": "5a-send-now-unconfirmed.png"
+    },
+    {
+      "t": 147498,
+      "scenario": "5-send-now-lost",
+      "event": "rpc request",
+      "method": "chat.steerNow",
+      "request": "req-6",
+      "run": "run-2"
+    },
+    {
+      "t": 147499,
+      "scenario": "5-send-now-lost",
+      "event": "user clicks Send now again"
+    },
+    {
+      "t": 147512,
+      "scenario": "5-send-now-lost",
+      "event": "rpc response",
+      "method": "chat.steerNow",
+      "request": "req-6",
+      "ok": true,
+      "payload": {
+        "status": "interrupted",
+        "tools": [
+          "exec"
+        ]
+      }
+    },
+    {
+      "t": 147517,
+      "scenario": "5-send-now-lost",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-7",
+      "inputRunIds": [
+        "run-2"
+      ]
+    },
+    {
+      "t": 147650,
+      "scenario": "5-send-now-lost",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-7",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-2",
+          "state": "pending"
+        }
+      ]
+    },
+    {
+      "t": 147893,
+      "scenario": "5-send-now-lost",
+      "event": "model request",
+      "report": "send-now-lost",
+      "corrections": [
+        "(note A)"
+      ],
+      "commandResults": [
+        "wait interrupted, command still running"
+      ]
+    },
+    {
+      "t": 148030,
+      "scenario": "5-send-now-lost",
+      "event": "command label right after the reply",
+      "label": "failed"
+    },
+    {
+      "t": 151033,
+      "scenario": "5-send-now-lost",
+      "event": "command label three seconds later",
+      "label": "interrupted"
+    },
+    {
+      "t": 151092,
+      "scenario": "5-send-now-lost",
+      "event": "screenshot",
+      "file": "5b-second-send-now-worked.png"
+    },
+    {
+      "t": 151096,
+      "scenario": "5-send-now-lost",
+      "event": "RESULT",
+      "automaticRepeats": 0,
+      "sendNowStillOffered": 1,
+      "noteAfterDelivery": false,
+      "commandStillRunningAtReply": true,
+      "nextModelRequest": {
+        "id": "send-now-lost",
+        "corrections": [
+          "(note A)"
+        ],
+        "outputs": [
+          "wait interrupted, command still running"
+        ]
+      }
+    },
+    {
+      "t": 151097,
+      "scenario": "5-send-now-lost",
+      "event": "command released",
+      "id": "send-now-lost"
+    },
+    {
+      "t": 151771,
+      "scenario": "5-send-now-lost",
+      "event": "stopped",
+      "gatewayChildLeft": false
+    }
+  ]
+}
