@@ -1,0 +1,125 @@
+{
+  "commit": "7f56e056b5e845f8154605af4c374d5aacc58c5a",
+  "scenario": "web",
+  "trace": [
+    {
+      "t": 30150,
+      "event": "gateway ready",
+      "commit": "7f56e056b5e845f8154605af4c374d5aacc58c5a",
+      "scenario": "web"
+    },
+    {
+      "t": 45462,
+      "event": "person writes in Telegram",
+      "chat": "private",
+      "text": "hello"
+    },
+    {
+      "t": 47639,
+      "event": "other Telegram call",
+      "method": "getUserProfilePhotos",
+      "body": "{\"user_id\":5000001,\"offset\":0,\"limit\":1}"
+    },
+    {
+      "t": 53811,
+      "event": "model answers",
+      "text": "Hello."
+    },
+    {
+      "t": 54436,
+      "event": "bot sends to Telegram",
+      "method": "sendMessage",
+      "text": "Hello."
+    },
+    {
+      "t": 55381,
+      "event": "person writes in Telegram",
+      "chat": "private",
+      "text": "Ask a helper to count the orders, then make the report."
+    },
+    {
+      "t": 57395,
+      "event": "model answers",
+      "text": "The helper is counting. I will report back."
+    },
+    {
+      "t": 58345,
+      "event": "bot sends to Telegram",
+      "method": "sendMessage",
+      "text": "The helper is counting. I will report back."
+    },
+    {
+      "t": 59885,
+      "event": "model answers",
+      "text": "Helper result: 42 orders."
+    },
+    {
+      "t": 60672,
+      "event": "the run starts its work"
+    },
+    {
+      "t": 63436,
+      "event": "owner writes in the Control UI",
+      "text": "Wait, use the corrected list."
+    },
+    {
+      "t": 76008,
+      "event": "model sends the report with the message tool",
+      "text": "Report from the old list."
+    },
+    {
+      "t": 76205,
+      "event": "bot sends to Telegram",
+      "method": "sendMessage",
+      "text": "Report from the old list."
+    },
+    {
+      "t": 76895,
+      "event": "model answers",
+      "text": "Second report, from the corrected list."
+    },
+    {
+      "t": 76931,
+      "event": "the correction reached the model",
+      "sameRun": false
+    },
+    {
+      "t": 88983,
+      "event": "everything the bot sent to Telegram",
+      "sent": [
+        {
+          "method": "sendMessage",
+          "id": 12,
+          "text": "Hello."
+        },
+        {
+          "method": "sendMessage",
+          "id": 14,
+          "text": "The helper is counting. I will report back."
+        },
+        {
+          "method": "sendMessage",
+          "id": 15,
+          "text": "Report from the old list."
+        }
+      ]
+    },
+    {
+      "t": 88983,
+      "event": "result",
+      "reportsInTelegram": [
+        "Report from the old list."
+      ],
+      "gatewayRefusals": [
+        {
+          "reason": "tool_authority_mismatch",
+          "activeRun": "announce:v"
+        },
+        {
+          "reason": "runtime_rejected",
+          "channel": "webchat"
+        }
+      ]
+    }
+  ]
+}
