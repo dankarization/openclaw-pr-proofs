@@ -1,6 +1,6 @@
 # #236603: one workspace copy for a redelivered attachment
 
-A real packaged Gateway on Linux, installed with npm, with a local stand-in for the Telegram Bot API and a scripted model. The agent can only use files in its workspace. All data is made up.
+A real packaged Gateway on Linux, installed with npm, with a local stand-in for the Telegram Bot API and a scripted model. The agent's file tools are limited to its workspace; the check of the big files runs a shell command there. All data is made up.
 
 | | Build | Output |
 |---|---|---|
