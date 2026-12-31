@@ -1,0 +1,137 @@
+{
+  "from": "2026.12.24",
+  "to": "2026.12.24",
+  "trace": [
+    {
+      "t": 28723,
+      "event": "old gateway ready",
+      "version": "2026.12.24"
+    },
+    {
+      "t": 37957,
+      "event": "old delivery queue",
+      "version": "2026.12.24",
+      "entries": [
+        {
+          "status": "pending",
+          "retries": 0,
+          "sendStarted": false,
+          "recovery": "producer_claimed",
+          "channelNormalized": true,
+          "payloads": [
+            {
+              "text": "Weekly orders, read aloud.",
+              "audioAsVoice": true,
+              "media": true
+            }
+          ]
+        },
+        {
+          "status": "pending",
+          "retries": 0,
+          "sendStarted": false,
+          "recovery": "producer_claimed",
+          "channelNormalized": true,
+          "payloads": [
+            {
+              "text": "",
+              "audioAsVoice": true,
+              "media": true
+            }
+          ]
+        }
+      ],
+      "peerRequests": 0
+    },
+    {
+      "t": 38058,
+      "event": "old gateway killed before either send",
+      "entries": 2,
+      "peerRequests": 0
+    },
+    {
+      "t": 63993,
+      "event": "old gateway started again on the same state",
+      "version": "2026.12.24"
+    },
+    {
+      "t": 97518,
+      "event": "peer receives a request",
+      "method": "SendMessage",
+      "parts": [
+        {
+          "text": "Weekly orders, read aloud."
+        }
+      ]
+    },
+    {
+      "t": 143016,
+      "event": "queue after recovery",
+      "entries": [
+        {
+          "status": "pending",
+          "retries": 3,
+          "sendStarted": false,
+          "error": "Plugin outbound adapter does not implement sendMedia or sendFormattedMedia and no text fallback is available for media payload",
+          "channelNormalized": true,
+          "payloads": [
+            {
+              "text": "",
+              "audioAsVoice": true,
+              "media": true
+            }
+          ]
+        }
+      ],
+      "peerRequests": [
+        {
+          "method": "SendMessage",
+          "parts": [
+            {
+              "text": "Weekly orders, read aloud."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": 143020,
+      "event": "message audit",
+      "events": [
+        {
+          "action": "message.outbound.finished",
+          "status": "succeeded",
+          "outcome": "sent",
+          "reason": null,
+          "kind": "media",
+          "stage": null,
+          "results": 1
+        }
+      ]
+    },
+    {
+      "t": 149104,
+      "event": "conversation records",
+      "records": [
+        {
+          "session": "agent:main:main",
+          "messages": [
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Weekly orders, read aloud."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": 149106,
+      "event": "comparison finished"
+    }
+  ]
+}
