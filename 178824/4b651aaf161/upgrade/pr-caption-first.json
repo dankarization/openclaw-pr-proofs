@@ -1,0 +1,107 @@
+{
+  "from": "2026.12.24",
+  "commit": "4b651aaf161fb2422fd45c15007d5992bff3415e",
+  "trace": [
+    {
+      "t": 29187,
+      "event": "old gateway ready",
+      "version": "2026.12.24"
+    },
+    {
+      "t": 38304,
+      "event": "old delivery queue",
+      "version": "2026.12.24",
+      "entries": [
+        {
+          "status": "pending",
+          "retries": 0,
+          "sendStarted": false,
+          "recovery": "producer_claimed",
+          "channelNormalized": true,
+          "payloads": [
+            {
+              "text": "Weekly orders, read aloud.",
+              "audioAsVoice": true,
+              "media": true
+            }
+          ]
+        },
+        {
+          "status": "pending",
+          "retries": 0,
+          "sendStarted": false,
+          "recovery": "producer_claimed",
+          "channelNormalized": true,
+          "payloads": [
+            {
+              "text": "",
+              "audioAsVoice": true,
+              "media": true
+            }
+          ]
+        }
+      ],
+      "peerRequests": 0
+    },
+    {
+      "t": 38435,
+      "event": "old gateway killed before either send",
+      "entries": 2,
+      "peerRequests": 0
+    },
+    {
+      "t": 84686,
+      "event": "this build is ready on the same state",
+      "commit": "4b651aaf161fb2422fd45c15007d5992bff3415e"
+    },
+    {
+      "t": 98124,
+      "event": "peer receives a request",
+      "method": "SendMessage",
+      "parts": [
+        {
+          "text": "Weekly orders, read aloud."
+        }
+      ]
+    },
+    {
+      "t": 114839,
+      "event": "queue after recovery",
+      "entries": [],
+      "peerRequests": [
+        {
+          "method": "SendMessage",
+          "parts": [
+            {
+              "text": "Weekly orders, read aloud."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": 114846,
+      "event": "message audit",
+      "events": [
+        {
+          "action": "message.outbound.finished",
+          "status": "succeeded",
+          "outcome": "sent",
+          "reason": null,
+          "kind": "media",
+          "stage": null,
+          "results": 1
+        },
+        {
+          "action": "message.outbound.finished",
+          "status": "failed",
+          "outcome": "failed",
+          "reason": null,
+          "kind": "media",
+          "stage": "platform_send",
+          "results": 0
+        }
+      ]
+    }
+  ]
+}

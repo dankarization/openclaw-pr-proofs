@@ -1,0 +1,48 @@
+2026-12-31T16:12:37.455+04:00 [delivery-recovery] Found 2 pending delivery entries — starting recovery
+2026-12-31T16:12:37.458+04:00 [delivery-recovery] Recovery skipped for delivery <id>: already being processed
+2026-12-31T16:12:37.458+04:00 [delivery-recovery] Recovery skipped for delivery <id>: already being processed
+2026-12-31T16:12:37.459+04:00 [delivery-recovery] Delivery recovery complete: 0 recovered, 0 failed, 0 skipped (max retries), 0 deferred (backoff)
+2026-12-31T16:13:17.804+04:00 [delivery-recovery] Outbound delivery retry: entry <id> not ready for retry yet — backoff 19977ms remaining
+2026-12-31T16:13:22.821+04:00 [delivery-recovery] Outbound delivery retry: entry <id> not ready for retry yet — backoff 14959ms remaining
+2026-12-31T16:13:27.840+04:00 [delivery-recovery] Outbound delivery retry: entry <id> not ready for retry yet — backoff 9941ms remaining
+2026-12-31T16:13:32.863+04:00 [delivery-recovery] Outbound delivery retry: entry <id> not ready for retry yet — backoff 4918ms remaining
+2026-12-31T16:13:42.934+04:00 [delivery-recovery] Outbound delivery retry: entry <id> not ready for retry yet — backoff 114979ms remaining
+2026-12-31T16:13:47.945+04:00 [delivery-recovery] Outbound delivery retry: entry <id> not ready for retry yet — backoff 109968ms remaining
+2026-12-31T16:13:52.955+04:00 [delivery-recovery] Outbound delivery retry: entry <id> not ready for retry yet — backoff 104958ms remaining
+2026-12-31T16:13:57.966+04:00 [delivery-recovery] Outbound delivery retry: entry <id> not ready for retry yet — backoff 99948ms remaining
+2026-12-31T16:14:02.977+04:00 [delivery-recovery] Outbound delivery retry: entry <id> not ready for retry yet — backoff 94937ms remaining
+2026-12-31T16:14:07.987+04:00 [delivery-recovery] Outbound delivery retry: entry <id> not ready for retry yet — backoff 89926ms remaining
+2026-12-31T16:14:13.000+04:00 [delivery-recovery] Outbound delivery retry: entry <id> not ready for retry yet — backoff 84913ms remaining
+2026-12-31T16:14:18.012+04:00 [delivery-recovery] Outbound delivery retry: entry <id> not ready for retry yet — backoff 79901ms remaining
+2026-12-31T16:14:23.023+04:00 [delivery-recovery] Outbound delivery retry: entry <id> not ready for retry yet — backoff 74890ms remaining
+2026-12-31T16:14:28.034+04:00 [delivery-recovery] Outbound delivery retry: entry <id> not ready for retry yet — backoff 69880ms remaining
+2026-12-31T16:14:33.044+04:00 [delivery-recovery] Outbound delivery retry: entry <id> not ready for retry yet — backoff 64869ms remaining
+2026-12-31T16:14:38.055+04:00 [delivery-recovery] Outbound delivery retry: entry <id> not ready for retry yet — backoff 59858ms remaining
+2026-12-31T16:14:43.065+04:00 [delivery-recovery] Outbound delivery retry: entry <id> not ready for retry yet — backoff 54848ms remaining
+2026-12-31T16:14:48.076+04:00 [delivery-recovery] Outbound delivery retry: entry <id> not ready for retry yet — backoff 49838ms remaining
+2026-12-31T16:14:53.087+04:00 [delivery-recovery] Outbound delivery retry: entry <id> not ready for retry yet — backoff 44827ms remaining
+2026-12-31T16:14:58.099+04:00 [delivery-recovery] Outbound delivery retry: entry <id> not ready for retry yet — backoff 39814ms remaining
+2026-12-31T16:15:03.109+04:00 [delivery-recovery] Outbound delivery retry: entry <id> not ready for retry yet — backoff 34805ms remaining
+2026-12-31T16:15:08.120+04:00 [delivery-recovery] Outbound delivery retry: entry <id> not ready for retry yet — backoff 29794ms remaining
+2026-12-31T16:15:13.131+04:00 [delivery-recovery] Outbound delivery retry: entry <id> not ready for retry yet — backoff 24782ms remaining
+2026-12-31T16:15:18.142+04:00 [delivery-recovery] Outbound delivery retry: entry <id> not ready for retry yet — backoff 19772ms remaining
+2026-12-31T16:15:23.154+04:00 [delivery-recovery] Outbound delivery retry: entry <id> not ready for retry yet — backoff 14760ms remaining
+2026-12-31T16:15:28.165+04:00 [delivery-recovery] Outbound delivery retry: entry <id> not ready for retry yet — backoff 9748ms remaining
+2026-12-31T16:15:33.175+04:00 [delivery-recovery] Outbound delivery retry: entry <id> not ready for retry yet — backoff 4738ms remaining
+2026-12-31T16:15:43.244+04:00 [delivery-recovery] Outbound delivery retry: entry <id> not ready for retry yet — backoff 594976ms remaining
+2026-12-31T16:15:48.255+04:00 [delivery-recovery] Outbound delivery retry: entry <id> not ready for retry yet — backoff 589966ms remaining
+2026-12-31T16:15:53.264+04:00 [delivery-recovery] Outbound delivery retry: entry <id> not ready for retry yet — backoff 584957ms remaining
+2026-12-31T16:15:58.274+04:00 [delivery-recovery] Outbound delivery retry: entry <id> not ready for retry yet — backoff 579946ms remaining
+2026-12-31T16:16:03.285+04:00 [delivery-recovery] Outbound delivery retry: entry <id> not ready for retry yet — backoff 574936ms remaining
+2026-12-31T16:16:08.295+04:00 [delivery-recovery] Outbound delivery retry: entry <id> not ready for retry yet — backoff 569925ms remaining
+2026-12-31T16:16:13.309+04:00 [delivery-recovery] Outbound delivery retry: entry <id> not ready for retry yet — backoff 564912ms remaining
+2026-12-31T16:16:18.321+04:00 [delivery-recovery] Outbound delivery retry: entry <id> not ready for retry yet — backoff 559899ms remaining
+2026-12-31T16:16:23.332+04:00 [delivery-recovery] Outbound delivery retry: entry <id> not ready for retry yet — backoff 554889ms remaining
+2026-12-31T16:16:28.343+04:00 [delivery-recovery] Outbound delivery retry: entry <id> not ready for retry yet — backoff 549877ms remaining
+2026-12-31T16:16:33.355+04:00 [delivery-recovery] Outbound delivery retry: entry <id> not ready for retry yet — backoff 544866ms remaining
+2026-12-31T16:16:38.365+04:00 [delivery-recovery] Outbound delivery retry: entry <id> not ready for retry yet — backoff 539856ms remaining
+2026-12-31T16:16:43.377+04:00 [delivery-recovery] Outbound delivery retry: entry <id> not ready for retry yet — backoff 534843ms remaining
+2026-12-31T16:13:07.718+04:00 [delivery-recovery] Outbound delivery retry: retry failed for entry <id>: Plugin outbound adapter does not implement sendMedia or sendFormattedMedia and no text fallback is available for media payload
+2026-12-31T16:13:12.775+04:00 [delivery-recovery] Outbound delivery retry: retry failed for entry <id>: Plugin outbound adapter does not implement sendMedia or sendFormattedMedia and no text fallback is available for media payload
+2026-12-31T16:13:37.908+04:00 [delivery-recovery] Outbound delivery retry: retry failed for entry <id>: Plugin outbound adapter does not implement sendMedia or sendFormattedMedia and no text fallback is available for media payload
+2026-12-31T16:15:38.214+04:00 [delivery-recovery] Outbound delivery retry: retry failed for entry <id>: Plugin outbound adapter does not implement sendMedia or sendFormattedMedia and no text fallback is available for media payload

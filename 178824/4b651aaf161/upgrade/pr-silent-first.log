@@ -1,0 +1,6 @@
+2026-12-31T16:12:49.515+04:00 [delivery-recovery] Found 2 pending delivery entries — starting recovery
+2026-12-31T16:12:49.517+04:00 [delivery-recovery] Recovery skipped for delivery <id>: already being processed
+2026-12-31T16:12:49.517+04:00 [delivery-recovery] Recovery skipped for delivery <id>: already being processed
+2026-12-31T16:12:49.517+04:00 [delivery-recovery] Delivery recovery complete: 0 recovered, 0 failed, 0 skipped (max retries), 0 deferred (backoff)
+2026-12-31T16:13:15.205+04:00 [delivery-recovery] Outbound delivery retry: drained delivery <id> on a2a
+2026-12-31T16:13:04.631+04:00 [delivery-recovery] Outbound delivery retry: retry failed for entry <id>: A2A sends only text, and this message has none. | OPENCLAW_PLATFORM_MESSAGE_NOT_DISPATCHED
