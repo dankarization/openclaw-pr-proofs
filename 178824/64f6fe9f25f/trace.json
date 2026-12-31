@@ -1,0 +1,1516 @@
+{
+  "commit": "64f6fe9f25f543f56bd563dea2a4d6d19ff66646",
+  "trace": [
+    {
+      "t": 32013,
+      "event": "gateway ready",
+      "commit": "64f6fe9f25f543f56bd563dea2a4d6d19ff66646"
+    },
+    {
+      "t": 91294,
+      "event": "user",
+      "session": "orders",
+      "text": "Ask agent modern for this week's orders. [case send]"
+    },
+    {
+      "t": 98204,
+      "event": "peer accepts a task",
+      "peer": "modern",
+      "method": "SendMessage",
+      "task": "task-1",
+      "deliveries": 1,
+      "text": "Summarize this week's orders."
+    },
+    {
+      "t": 98485,
+      "event": "agent answers",
+      "step": "send",
+      "said": "I sent the task. I can read the answer later.",
+      "resultMeta": {
+        "taskId": "task-1",
+        "readId": true
+      }
+    },
+    {
+      "t": 100750,
+      "event": "requests this caused at the peers",
+      "calls": [
+        {
+          "peer": "modern",
+          "method": "SendMessage"
+        }
+      ]
+    },
+    {
+      "t": 100754,
+      "event": "user",
+      "session": "orders",
+      "text": "Read the answer from agent modern. [case early]"
+    },
+    {
+      "t": 101464,
+      "event": "peer is asked for a task",
+      "peer": "modern",
+      "method": "GetTask",
+      "version": "1.0",
+      "task": "task-1",
+      "state": "working"
+    },
+    {
+      "t": 101528,
+      "event": "agent answers",
+      "step": "early",
+      "said": "The task is still working."
+    },
+    {
+      "t": 103633,
+      "event": "requests this caused at the peers",
+      "calls": [
+        {
+          "peer": "modern",
+          "method": "GetTask"
+        }
+      ]
+    },
+    {
+      "t": 103639,
+      "event": "user",
+      "session": "orders",
+      "text": "Read the answer from agent modern again. [case ready]"
+    },
+    {
+      "t": 104419,
+      "event": "peer is asked for a task",
+      "peer": "modern",
+      "method": "GetTask",
+      "version": "1.0",
+      "task": "task-1",
+      "state": "completed"
+    },
+    {
+      "t": 104485,
+      "event": "agent answers",
+      "step": "ready",
+      "said": "The answer is ready. Report 1: 42 orders, all shipped."
+    },
+    {
+      "t": 106587,
+      "event": "requests this caused at the peers",
+      "calls": [
+        {
+          "peer": "modern",
+          "method": "GetTask"
+        }
+      ]
+    },
+    {
+      "t": 107483,
+      "event": "user",
+      "session": "other",
+      "text": "Read the answer from agent modern by its task ID. [case foreign]"
+    },
+    {
+      "t": 108996,
+      "event": "agent answers",
+      "step": "foreign",
+      "said": "I can't read that task. A2A task read requires the readId from a send in this session."
+    },
+    {
+      "t": 111245,
+      "event": "requests this caused at the peers",
+      "calls": []
+    },
+    {
+      "t": 111251,
+      "event": "user",
+      "session": "other",
+      "text": "Read the answer from agent modern with the read ID of the Orders chat. [case shared]"
+    },
+    {
+      "t": 111880,
+      "event": "agent answers",
+      "step": "shared",
+      "said": "I can't read that task. A2A task read requires the readId from a send in this session."
+    },
+    {
+      "t": 114140,
+      "event": "requests this caused at the peers",
+      "calls": []
+    },
+    {
+      "t": 118753,
+      "event": "operator call message.action read",
+      "scope": "operator.write",
+      "id": "task ID",
+      "origin": "delegated",
+      "copied": [
+        "agentId",
+        "sessionKey",
+        "sessionId"
+      ],
+      "exitCode": 1,
+      "answer": "A2A task read requires the readId from a send in this session",
+      "peerRequests": 0
+    },
+    {
+      "t": 121063,
+      "event": "operator call message.action read",
+      "scope": "operator.write",
+      "id": "read ID",
+      "origin": "delegated",
+      "copied": [
+        "agentId",
+        "sessionKey",
+        "sessionId"
+      ],
+      "exitCode": 1,
+      "answer": "A2A task read requires the readId from a send in this session",
+      "peerRequests": 0
+    },
+    {
+      "t": 123416,
+      "event": "operator call message.action read",
+      "scope": "operator.write",
+      "id": "task ID",
+      "origin": "direct-operator",
+      "copied": [
+        "agentId",
+        "sessionKey",
+        "sessionId"
+      ],
+      "exitCode": 1,
+      "answer": "A2A task read requires the readId from a send in this session",
+      "peerRequests": 0
+    },
+    {
+      "t": 125737,
+      "event": "operator call message.action read",
+      "scope": "operator.write",
+      "id": "read ID",
+      "origin": "direct-operator",
+      "copied": [
+        "agentId",
+        "sessionKey",
+        "sessionId"
+      ],
+      "exitCode": 1,
+      "answer": "A2A task read requires the readId from a send in this session",
+      "peerRequests": 0
+    },
+    {
+      "t": 128070,
+      "event": "peer accepts a task",
+      "peer": "modern",
+      "method": "SendMessage",
+      "task": "task-2",
+      "deliveries": 2,
+      "text": "Sent by an operator."
+    },
+    {
+      "t": 128212,
+      "event": "operator call message.action send",
+      "scope": "operator.write",
+      "copied": [
+        "agentId",
+        "sessionKey",
+        "sessionId"
+      ],
+      "exitCode": 0,
+      "resultMeta": {
+        "taskId": "task-2",
+        "readId": false
+      },
+      "peerRequests": [
+        "SendMessage"
+      ]
+    },
+    {
+      "t": 129346,
+      "event": "user",
+      "session": "orders",
+      "text": "Read the answer from agent modern by its task ID. [case operatortask]"
+    },
+    {
+      "t": 131798,
+      "event": "agent answers",
+      "step": "operatortask",
+      "said": "I can't read that task. A2A task read requires the readId from a send in this session."
+    },
+    {
+      "t": 134156,
+      "event": "requests this caused at the peers",
+      "calls": []
+    },
+    {
+      "t": 137679,
+      "event": "peer takes a message and holds its answer",
+      "peer": "modern"
+    },
+    {
+      "t": 140426,
+      "event": "operator call message.action read during the held send",
+      "exitCode": 1,
+      "answer": "A2A task read requires the readId from a send in this session",
+      "peerStillHolds": true,
+      "peerRequests": []
+    },
+    {
+      "t": 141328,
+      "event": "user",
+      "session": "other",
+      "text": "Read the answer from agent modern with the read ID of the Orders chat. Wait two seconds. [case sharedheld]"
+    },
+    {
+      "t": 142160,
+      "event": "agent answers",
+      "step": "sharedheld",
+      "said": "I can't read that task. A2A task read requires the readId from a send in this session."
+    },
+    {
+      "t": 144390,
+      "event": "requests this caused at the peers",
+      "calls": []
+    },
+    {
+      "t": 144390,
+      "event": "the other chat got its refusal",
+      "peerStillHolds": true,
+      "afterMsIncludingTyping": 3964
+    },
+    {
+      "t": 144391,
+      "event": "peer answers the held message",
+      "peer": "modern"
+    },
+    {
+      "t": 144391,
+      "event": "peer accepts a task",
+      "peer": "modern",
+      "method": "SendMessage",
+      "task": "task-3",
+      "deliveries": 3,
+      "text": "Summarize this week's orders."
+    },
+    {
+      "t": 144524,
+      "event": "agent answers",
+      "step": "heldsend",
+      "said": "I sent the task. I can read the answer later.",
+      "resultMeta": {
+        "taskId": "task-3",
+        "readId": true
+      }
+    },
+    {
+      "t": 145500,
+      "event": "user",
+      "session": "renewed",
+      "text": "Ask agent modern for this week's orders. [case renewedsend]"
+    },
+    {
+      "t": 146912,
+      "event": "peer accepts a task",
+      "peer": "modern",
+      "method": "SendMessage",
+      "task": "task-4",
+      "deliveries": 4,
+      "text": "Summarize this week's orders."
+    },
+    {
+      "t": 147015,
+      "event": "agent answers",
+      "step": "renewedsend",
+      "said": "I sent the task. I can read the answer later.",
+      "resultMeta": {
+        "taskId": "task-4",
+        "readId": true
+      }
+    },
+    {
+      "t": 149317,
+      "event": "requests this caused at the peers",
+      "calls": [
+        {
+          "peer": "modern",
+          "method": "SendMessage"
+        }
+      ]
+    },
+    {
+      "t": 149326,
+      "event": "user",
+      "session": "renewed",
+      "text": "Read the answer from agent modern. [case renewedread]"
+    },
+    {
+      "t": 149996,
+      "event": "peer is asked for a task",
+      "peer": "modern",
+      "method": "GetTask",
+      "version": "1.0",
+      "task": "task-4",
+      "state": "working"
+    },
+    {
+      "t": 150051,
+      "event": "agent answers",
+      "step": "renewedread",
+      "said": "The task is still working."
+    },
+    {
+      "t": 152297,
+      "event": "requests this caused at the peers",
+      "calls": [
+        {
+          "peer": "modern",
+          "method": "GetTask"
+        }
+      ]
+    },
+    {
+      "t": 155387,
+      "event": "the chat is reset",
+      "session": "renewed"
+    },
+    {
+      "t": 156380,
+      "event": "user",
+      "session": "renewed",
+      "text": "Read the answer from agent modern again. [case renewedafter]"
+    },
+    {
+      "t": 157794,
+      "event": "agent answers",
+      "step": "renewedafter",
+      "said": "I can't read that task. A2A task read requires the readId from a send in this session."
+    },
+    {
+      "t": 160063,
+      "event": "requests this caused at the peers",
+      "calls": []
+    },
+    {
+      "t": 160931,
+      "event": "user",
+      "session": "cleared",
+      "text": "Ask agent modern about a private note. [case cleared]"
+    },
+    {
+      "t": 162342,
+      "event": "agent answers",
+      "step": "cleared",
+      "said": "Nothing was sent: a plugin cleared the text."
+    },
+    {
+      "t": 164497,
+      "event": "requests this caused at the peers",
+      "calls": []
+    },
+    {
+      "t": 164497,
+      "event": "the plugin cleared the text of that message"
+    },
+    {
+      "t": 165335,
+      "event": "user",
+      "session": "voice",
+      "text": "Ask agent modern to take a voice recording. [case voice]"
+    },
+    {
+      "t": 166783,
+      "event": "agent answers",
+      "step": "voice",
+      "said": "The voice recording was not sent. error\",\"tool\":\"message\",\"error\":\"Plugin outbound adapter does not implement sendMedia or sendFormattedMedia and no text fallback is available for media payload\""
+    },
+    {
+      "t": 168884,
+      "event": "requests this caused at the peers",
+      "calls": []
+    },
+    {
+      "t": 168889,
+      "event": "user",
+      "session": "voice",
+      "text": "Ask agent modern to take a voice recording with a caption. [case captioned]"
+    },
+    {
+      "t": 169486,
+      "event": "peer accepts a task",
+      "peer": "modern",
+      "method": "SendMessage",
+      "task": "task-5",
+      "deliveries": 5,
+      "text": "Weekly orders, read aloud."
+    },
+    {
+      "t": 169590,
+      "event": "agent answers",
+      "step": "captioned",
+      "said": "I sent the task. I can read the answer later.",
+      "resultMeta": {
+        "taskId": "task-5",
+        "readId": true
+      }
+    },
+    {
+      "t": 171815,
+      "event": "requests this caused at the peers",
+      "calls": [
+        {
+          "peer": "modern",
+          "method": "SendMessage"
+        }
+      ]
+    },
+    {
+      "t": 171819,
+      "event": "user",
+      "session": "voice",
+      "text": "Read the answer from agent modern. [case captionedread]"
+    },
+    {
+      "t": 172321,
+      "event": "peer is asked for a task",
+      "peer": "modern",
+      "method": "GetTask",
+      "version": "1.0",
+      "task": "task-5",
+      "state": "working"
+    },
+    {
+      "t": 172371,
+      "event": "agent answers",
+      "step": "captionedread",
+      "said": "The task is still working."
+    },
+    {
+      "t": 174468,
+      "event": "requests this caused at the peers",
+      "calls": [
+        {
+          "peer": "modern",
+          "method": "GetTask"
+        }
+      ]
+    },
+    {
+      "t": 175381,
+      "event": "user",
+      "session": "dropped",
+      "text": "Ask agent modern for this week's orders. [case droppedsend]"
+    },
+    {
+      "t": 176620,
+      "event": "peer accepts a task",
+      "peer": "modern",
+      "method": "SendMessage",
+      "task": "task-6",
+      "deliveries": 6,
+      "text": "Summarize this week's orders."
+    },
+    {
+      "t": 176713,
+      "event": "agent answers",
+      "step": "droppedsend",
+      "said": "I sent the task. I can read the answer later.",
+      "resultMeta": {
+        "taskId": "task-6",
+        "readId": true
+      }
+    },
+    {
+      "t": 178942,
+      "event": "requests this caused at the peers",
+      "calls": [
+        {
+          "peer": "modern",
+          "method": "SendMessage"
+        }
+      ]
+    },
+    {
+      "t": 178946,
+      "event": "user",
+      "session": "dropped",
+      "text": "Read the answer from agent modern. [case droppedread]"
+    },
+    {
+      "t": 179440,
+      "event": "peer is asked for a task",
+      "peer": "modern",
+      "method": "GetTask",
+      "version": "1.0",
+      "task": "task-6",
+      "state": "working"
+    },
+    {
+      "t": 179483,
+      "event": "agent answers",
+      "step": "droppedread",
+      "said": "The task is still working."
+    },
+    {
+      "t": 181635,
+      "event": "requests this caused at the peers",
+      "calls": [
+        {
+          "peer": "modern",
+          "method": "GetTask"
+        }
+      ]
+    },
+    {
+      "t": 182558,
+      "event": "user",
+      "session": "voice",
+      "text": "Ask agent modern for this week's orders. [case dropping]"
+    },
+    {
+      "t": 183427,
+      "event": "peer drops the connection without an answer",
+      "peer": "modern"
+    },
+    {
+      "t": 183506,
+      "event": "agent answers",
+      "step": "dropping",
+      "said": "The agent did not accept the task. {\"status\":\"error\",\"tool\":\"message\",\"error\":\"fetch failed | other side closed | UND_ERR_SOCKET\"}"
+    },
+    {
+      "t": 185678,
+      "event": "requests this caused at the peers",
+      "calls": [
+        {
+          "peer": "modern",
+          "method": "SendMessage"
+        }
+      ]
+    },
+    {
+      "t": 187040,
+      "event": "user",
+      "session": "dropped",
+      "text": "Read the answer from agent modern again. [case droppedagain]"
+    },
+    {
+      "t": 187869,
+      "event": "agent answers",
+      "step": "droppedagain",
+      "said": "I can't read that task. A2A task read requires the readId from a send in this session."
+    },
+    {
+      "t": 190120,
+      "event": "requests this caused at the peers",
+      "calls": []
+    },
+    {
+      "t": 190967,
+      "event": "user",
+      "session": "table",
+      "text": "Ask agent modern with a table. [case table]"
+    },
+    {
+      "t": 192526,
+      "event": "peer accepts a task",
+      "peer": "modern",
+      "method": "SendMessage",
+      "task": "task-7",
+      "deliveries": 7,
+      "text": "Weekly orders\n\nOrders by day (table)\n- Day: Monday; Orders: 17\n- Day: Tuesday; Orders: 25"
+    },
+    {
+      "t": 192636,
+      "event": "agent answers",
+      "step": "table",
+      "said": "I sent the task. I can read the answer later.",
+      "resultMeta": {
+        "taskId": "task-7",
+        "readId": true
+      }
+    },
+    {
+      "t": 195007,
+      "event": "requests this caused at the peers",
+      "calls": [
+        {
+          "peer": "modern",
+          "method": "SendMessage"
+        }
+      ]
+    },
+    {
+      "t": 195013,
+      "event": "user",
+      "session": "table",
+      "text": "Read the answer from agent modern. [case tableread]"
+    },
+    {
+      "t": 195829,
+      "event": "peer is asked for a task",
+      "peer": "modern",
+      "method": "GetTask",
+      "version": "1.0",
+      "task": "task-7",
+      "state": "working"
+    },
+    {
+      "t": 195895,
+      "event": "agent answers",
+      "step": "tableread",
+      "said": "The task is still working."
+    },
+    {
+      "t": 198272,
+      "event": "requests this caused at the peers",
+      "calls": [
+        {
+          "peer": "modern",
+          "method": "GetTask"
+        }
+      ]
+    },
+    {
+      "t": 199240,
+      "event": "user",
+      "session": "late",
+      "text": "Ask agent modern for this week's orders. [case latesend]"
+    },
+    {
+      "t": 201624,
+      "event": "peer accepts a task",
+      "peer": "modern",
+      "method": "SendMessage",
+      "task": "task-8",
+      "deliveries": 8,
+      "text": "Summarize this week's orders."
+    },
+    {
+      "t": 201780,
+      "event": "agent answers",
+      "step": "latesend",
+      "said": "I sent the task. I can read the answer later.",
+      "resultMeta": {
+        "taskId": "task-8",
+        "readId": true
+      }
+    },
+    {
+      "t": 203995,
+      "event": "requests this caused at the peers",
+      "calls": [
+        {
+          "peer": "modern",
+          "method": "SendMessage"
+        }
+      ]
+    },
+    {
+      "t": 204000,
+      "event": "user",
+      "session": "late",
+      "text": "Read the answer from agent modern. [case lateread]"
+    },
+    {
+      "t": 204625,
+      "event": "peer is asked for a task",
+      "peer": "modern",
+      "method": "GetTask",
+      "version": "1.0",
+      "task": "task-8",
+      "state": "working"
+    },
+    {
+      "t": 204692,
+      "event": "agent answers",
+      "step": "lateread",
+      "said": "The task is still working."
+    },
+    {
+      "t": 207027,
+      "event": "requests this caused at the peers",
+      "calls": [
+        {
+          "peer": "modern",
+          "method": "GetTask"
+        }
+      ]
+    },
+    {
+      "t": 207027,
+      "event": "another chat sends a message at the same time",
+      "session": "other"
+    },
+    {
+      "t": 210469,
+      "event": "peer answers HTTP 200, the body is still missing",
+      "peer": "modern"
+    },
+    {
+      "t": 210514,
+      "event": "user",
+      "session": "late",
+      "text": "Read the answer from agent modern again. [case latewait]"
+    },
+    {
+      "t": 215470,
+      "event": "the late body names the task",
+      "peer": "modern",
+      "task": "task-8"
+    },
+    {
+      "t": 215522,
+      "event": "agent answers",
+      "step": "latewait",
+      "said": "I can't read that task. A2A task read requires the readId from a send in this session."
+    },
+    {
+      "t": 215785,
+      "event": "agent answers",
+      "step": "parallel",
+      "said": "I sent the task. This run got no read ID.",
+      "resultMeta": {
+        "taskId": "task-8",
+        "readId": false
+      }
+    },
+    {
+      "t": 217761,
+      "event": "requests this caused at the peers",
+      "calls": []
+    },
+    {
+      "t": 218746,
+      "event": "user",
+      "session": "moved",
+      "text": "Ask agent modern for this week's orders. [case movedsend]"
+    },
+    {
+      "t": 220073,
+      "event": "peer accepts a task",
+      "peer": "modern",
+      "method": "SendMessage",
+      "task": "task-9",
+      "deliveries": 9,
+      "text": "Summarize this week's orders."
+    },
+    {
+      "t": 220162,
+      "event": "agent answers",
+      "step": "movedsend",
+      "said": "I sent the task. I can read the answer later.",
+      "resultMeta": {
+        "taskId": "task-9",
+        "readId": true
+      }
+    },
+    {
+      "t": 222397,
+      "event": "requests this caused at the peers",
+      "calls": [
+        {
+          "peer": "modern",
+          "method": "SendMessage"
+        }
+      ]
+    },
+    {
+      "t": 222402,
+      "event": "user",
+      "session": "moved",
+      "text": "Read the answer from agent modern. [case movedearly]"
+    },
+    {
+      "t": 222854,
+      "event": "peer is asked for a task",
+      "peer": "modern",
+      "method": "GetTask",
+      "version": "1.0",
+      "task": "task-9",
+      "state": "working"
+    },
+    {
+      "t": 222894,
+      "event": "agent answers",
+      "step": "movedearly",
+      "said": "The task is still working."
+    },
+    {
+      "t": 225090,
+      "event": "requests this caused at the peers",
+      "calls": [
+        {
+          "peer": "modern",
+          "method": "GetTask"
+        }
+      ]
+    },
+    {
+      "t": 225096,
+      "event": "user",
+      "session": "moved",
+      "text": "Read the answer from agent modern again. [case movedread]"
+    },
+    {
+      "t": 225556,
+      "event": "peer takes a read and holds its answer",
+      "peer": "modern",
+      "task": "task-9"
+    },
+    {
+      "t": 228743,
+      "event": "peer accepts another chat's message under the task that is being read",
+      "peer": "modern",
+      "task": "task-9"
+    },
+    {
+      "t": 228848,
+      "event": "agent answers",
+      "step": "movingsend",
+      "said": "I sent the task. This run got no read ID.",
+      "resultMeta": {
+        "taskId": "task-9",
+        "readId": false
+      }
+    },
+    {
+      "t": 228881,
+      "event": "peer answers the held read with the other chat's report",
+      "peer": "modern",
+      "task": "task-9",
+      "text": "Private report of the other chat."
+    },
+    {
+      "t": 228961,
+      "event": "agent answers",
+      "step": "movedread",
+      "said": "I can't read that task. A2A task read requires the readId from a send in this session."
+    },
+    {
+      "t": 231252,
+      "event": "requests this caused at the peers",
+      "calls": [
+        {
+          "peer": "modern",
+          "method": "GetTask"
+        },
+        {
+          "peer": "modern",
+          "method": "SendMessage"
+        }
+      ]
+    },
+    {
+      "t": 233690,
+      "event": "the reading chat after its refusal",
+      "containsTheOtherReport": false
+    },
+    {
+      "t": 234582,
+      "event": "user",
+      "session": "old-peer",
+      "text": "Ask agent legacy for this week's orders. [case oldsend]"
+    },
+    {
+      "t": 235934,
+      "event": "peer does not know this method",
+      "peer": "legacy",
+      "method": "SendMessage"
+    },
+    {
+      "t": 235939,
+      "event": "peer accepts a task",
+      "peer": "legacy",
+      "method": "message/send",
+      "task": "task-10",
+      "deliveries": 1,
+      "text": "Summarize this week's orders."
+    },
+    {
+      "t": 236057,
+      "event": "agent answers",
+      "step": "oldsend",
+      "said": "I sent the task. I can read the answer later.",
+      "resultMeta": {
+        "taskId": "task-10",
+        "readId": true
+      }
+    },
+    {
+      "t": 238340,
+      "event": "requests this caused at the peers",
+      "calls": [
+        {
+          "peer": "legacy",
+          "method": "SendMessage"
+        },
+        {
+          "peer": "legacy",
+          "method": "message/send"
+        }
+      ]
+    },
+    {
+      "t": 238345,
+      "event": "user",
+      "session": "old-peer",
+      "text": "Read the answer from agent legacy. [case oldearly]"
+    },
+    {
+      "t": 238897,
+      "event": "peer does not know this method",
+      "peer": "legacy",
+      "method": "GetTask"
+    },
+    {
+      "t": 238901,
+      "event": "peer is asked for a task",
+      "peer": "legacy",
+      "method": "tasks/get",
+      "task": "task-10",
+      "state": "working"
+    },
+    {
+      "t": 238958,
+      "event": "agent answers",
+      "step": "oldearly",
+      "said": "The task is still working."
+    },
+    {
+      "t": 241274,
+      "event": "requests this caused at the peers",
+      "calls": [
+        {
+          "peer": "legacy",
+          "method": "GetTask"
+        },
+        {
+          "peer": "legacy",
+          "method": "tasks/get"
+        }
+      ]
+    },
+    {
+      "t": 241281,
+      "event": "user",
+      "session": "old-peer",
+      "text": "Read the answer from agent legacy again. [case oldready]"
+    },
+    {
+      "t": 241915,
+      "event": "peer does not know this method",
+      "peer": "legacy",
+      "method": "GetTask"
+    },
+    {
+      "t": 241919,
+      "event": "peer is asked for a task",
+      "peer": "legacy",
+      "method": "tasks/get",
+      "task": "task-10",
+      "state": "completed"
+    },
+    {
+      "t": 241971,
+      "event": "agent answers",
+      "step": "oldready",
+      "said": "The answer is ready. Report 1: 42 orders, all shipped."
+    },
+    {
+      "t": 244282,
+      "event": "requests this caused at the peers",
+      "calls": [
+        {
+          "peer": "legacy",
+          "method": "GetTask"
+        },
+        {
+          "peer": "legacy",
+          "method": "tasks/get"
+        }
+      ]
+    },
+    {
+      "t": 245198,
+      "event": "user",
+      "session": "slow",
+      "text": "Ask agent modern for this week's orders. [case slowsend]"
+    },
+    {
+      "t": 246657,
+      "event": "peer accepts a task",
+      "peer": "modern",
+      "method": "SendMessage",
+      "task": "task-11",
+      "deliveries": 10,
+      "text": "Summarize this week's orders."
+    },
+    {
+      "t": 246780,
+      "event": "agent answers",
+      "step": "slowsend",
+      "said": "I sent the task. I can read the answer later.",
+      "resultMeta": {
+        "taskId": "task-11",
+        "readId": true
+      }
+    },
+    {
+      "t": 249042,
+      "event": "requests this caused at the peers",
+      "calls": [
+        {
+          "peer": "modern",
+          "method": "SendMessage"
+        }
+      ]
+    },
+    {
+      "t": 249047,
+      "event": "user",
+      "session": "slow",
+      "text": "Read the answer from agent modern. Wait up to a minute. [case slowread]"
+    },
+    {
+      "t": 249596,
+      "event": "peer takes its time",
+      "peer": "modern",
+      "seconds": 35
+    },
+    {
+      "t": 284596,
+      "event": "peer is asked for a task",
+      "peer": "modern",
+      "method": "GetTask",
+      "version": "1.0",
+      "task": "task-11",
+      "state": "completed"
+    },
+    {
+      "t": 284663,
+      "event": "agent answers",
+      "step": "slowread",
+      "said": "The answer is ready. Report 10: 42 orders, all shipped."
+    },
+    {
+      "t": 286993,
+      "event": "requests this caused at the peers",
+      "calls": [
+        {
+          "peer": "modern",
+          "method": "GetTask"
+        }
+      ]
+    },
+    {
+      "t": 288377,
+      "event": "user",
+      "session": "other",
+      "text": "Ask agent modern for this week's orders. [case refused]"
+    },
+    {
+      "t": 289586,
+      "event": "peer refuses the message but reports an existing task",
+      "peer": "modern",
+      "task": "task-11",
+      "httpStatus": 200
+    },
+    {
+      "t": 289673,
+      "event": "agent answers",
+      "step": "refused",
+      "said": "The agent did not accept the task. Peer refused the message"
+    },
+    {
+      "t": 292086,
+      "event": "requests this caused at the peers",
+      "calls": [
+        {
+          "peer": "modern",
+          "method": "SendMessage"
+        }
+      ]
+    },
+    {
+      "t": 293148,
+      "event": "user",
+      "session": "slow",
+      "text": "Read the answer from agent modern again. [case reassigned]"
+    },
+    {
+      "t": 293842,
+      "event": "agent answers",
+      "step": "reassigned",
+      "said": "I can't read that task. A2A task read requires the readId from a send in this session."
+    },
+    {
+      "t": 296153,
+      "event": "requests this caused at the peers",
+      "calls": []
+    },
+    {
+      "t": 296996,
+      "event": "user",
+      "session": "reused",
+      "text": "Ask agent modern for this week's orders. [case reusedsend]"
+    },
+    {
+      "t": 298309,
+      "event": "peer accepts a task",
+      "peer": "modern",
+      "method": "SendMessage",
+      "task": "task-12",
+      "deliveries": 11,
+      "text": "Summarize this week's orders."
+    },
+    {
+      "t": 298406,
+      "event": "agent answers",
+      "step": "reusedsend",
+      "said": "I sent the task. I can read the answer later.",
+      "resultMeta": {
+        "taskId": "task-12",
+        "readId": true
+      }
+    },
+    {
+      "t": 300668,
+      "event": "requests this caused at the peers",
+      "calls": [
+        {
+          "peer": "modern",
+          "method": "SendMessage"
+        }
+      ]
+    },
+    {
+      "t": 300673,
+      "event": "user",
+      "session": "reused",
+      "text": "Read the answer from agent modern. [case reusedread]"
+    },
+    {
+      "t": 301178,
+      "event": "peer is asked for a task",
+      "peer": "modern",
+      "method": "GetTask",
+      "version": "1.0",
+      "task": "task-12",
+      "state": "working"
+    },
+    {
+      "t": 301222,
+      "event": "agent answers",
+      "step": "reusedread",
+      "said": "The task is still working."
+    },
+    {
+      "t": 303345,
+      "event": "requests this caused at the peers",
+      "calls": [
+        {
+          "peer": "modern",
+          "method": "GetTask"
+        }
+      ]
+    },
+    {
+      "t": 304470,
+      "event": "user",
+      "session": "other",
+      "text": "Ask agent modern for this week's orders. [case refusedhttp]"
+    },
+    {
+      "t": 305165,
+      "event": "peer refuses the message but reports an existing task",
+      "peer": "modern",
+      "task": "task-12",
+      "httpStatus": 500
+    },
+    {
+      "t": 305223,
+      "event": "agent answers",
+      "step": "refusedhttp",
+      "said": "The agent did not accept the task. failed (HTTP 500)"
+    },
+    {
+      "t": 306166,
+      "event": "the late body names the task",
+      "peer": "modern",
+      "task": "task-12"
+    },
+    {
+      "t": 307565,
+      "event": "requests this caused at the peers",
+      "calls": [
+        {
+          "peer": "modern",
+          "method": "SendMessage"
+        }
+      ]
+    },
+    {
+      "t": 308637,
+      "event": "user",
+      "session": "reused",
+      "text": "Read the answer from agent modern again. [case reusedagain]"
+    },
+    {
+      "t": 309323,
+      "event": "agent answers",
+      "step": "reusedagain",
+      "said": "I can't read that task. A2A task read requires the readId from a send in this session."
+    },
+    {
+      "t": 311589,
+      "event": "requests this caused at the peers",
+      "calls": []
+    },
+    {
+      "t": 312420,
+      "event": "user",
+      "session": "cut",
+      "text": "Ask agent modern for this week's orders. [case cutsend]"
+    },
+    {
+      "t": 313693,
+      "event": "peer accepts a task",
+      "peer": "modern",
+      "method": "SendMessage",
+      "task": "task-13",
+      "deliveries": 12,
+      "text": "Summarize this week's orders."
+    },
+    {
+      "t": 313819,
+      "event": "agent answers",
+      "step": "cutsend",
+      "said": "I sent the task. I can read the answer later.",
+      "resultMeta": {
+        "taskId": "task-13",
+        "readId": true
+      }
+    },
+    {
+      "t": 316165,
+      "event": "requests this caused at the peers",
+      "calls": [
+        {
+          "peer": "modern",
+          "method": "SendMessage"
+        }
+      ]
+    },
+    {
+      "t": 316172,
+      "event": "user",
+      "session": "cut",
+      "text": "Read the answer from agent modern. [case cutread]"
+    },
+    {
+      "t": 317006,
+      "event": "peer is asked for a task",
+      "peer": "modern",
+      "method": "GetTask",
+      "version": "1.0",
+      "task": "task-13",
+      "state": "working"
+    },
+    {
+      "t": 317071,
+      "event": "agent answers",
+      "step": "cutread",
+      "said": "The task is still working."
+    },
+    {
+      "t": 319154,
+      "event": "requests this caused at the peers",
+      "calls": [
+        {
+          "peer": "modern",
+          "method": "GetTask"
+        }
+      ]
+    },
+    {
+      "t": 320391,
+      "event": "user",
+      "session": "other",
+      "text": "Ask agent modern for this week's orders. [case stalledpage]"
+    },
+    {
+      "t": 321186,
+      "event": "proxy answers for the peer with an unfinished HTML page",
+      "peer": "modern",
+      "httpStatus": 502
+    },
+    {
+      "t": 321255,
+      "event": "agent answers",
+      "step": "stalledpage",
+      "said": "The agent did not accept the task. failed (HTTP 502)"
+    },
+    {
+      "t": 323539,
+      "event": "requests this caused at the peers",
+      "calls": [
+        {
+          "peer": "modern",
+          "method": "SendMessage"
+        }
+      ]
+    },
+    {
+      "t": 323539,
+      "event": "the failed send was reported",
+      "afterMsIncludingTyping": 4385
+    },
+    {
+      "t": 325396,
+      "event": "user",
+      "session": "cut",
+      "text": "Read the answer from agent modern again. Wait two seconds. [case cutwait]"
+    },
+    {
+      "t": 328489,
+      "event": "agent answers",
+      "step": "cutwait",
+      "said": "I can't read that task. Retry the same read; do not resend the task."
+    },
+    {
+      "t": 330874,
+      "event": "requests this caused at the peers",
+      "calls": []
+    },
+    {
+      "t": 351185,
+      "event": "the Gateway closes the proxy connection",
+      "afterMs": 29999
+    },
+    {
+      "t": 351215,
+      "event": "user",
+      "session": "cut",
+      "text": "Read the answer from agent modern again. [case cutafter]"
+    },
+    {
+      "t": 352047,
+      "event": "agent answers",
+      "step": "cutafter",
+      "said": "I can't read that task. A2A task read requires the readId from a send in this session."
+    },
+    {
+      "t": 352611,
+      "event": "agent answers",
+      "step": "refusedhttp",
+      "said": "The agent did not accept the task. failed (HTTP 500)"
+    },
+    {
+      "t": 354247,
+      "event": "requests this caused at the peers",
+      "calls": []
+    },
+    {
+      "t": 402281,
+      "event": "audit log of the sends",
+      "events": [
+        {
+          "outcome": "sent",
+          "kind": "text"
+        },
+        {
+          "outcome": "sent",
+          "kind": "text"
+        },
+        {
+          "outcome": "sent",
+          "kind": "text"
+        },
+        {
+          "outcome": "sent",
+          "kind": "text"
+        },
+        {
+          "outcome": "suppressed",
+          "kind": null
+        },
+        {
+          "outcome": "sent",
+          "kind": "media"
+        },
+        {
+          "outcome": "sent",
+          "kind": "text"
+        },
+        {
+          "outcome": "sent",
+          "kind": "text"
+        },
+        {
+          "outcome": "sent",
+          "kind": "text"
+        },
+        {
+          "outcome": "sent",
+          "kind": "text"
+        },
+        {
+          "outcome": "sent",
+          "kind": "text"
+        },
+        {
+          "outcome": "sent",
+          "kind": "text"
+        },
+        {
+          "outcome": "sent",
+          "kind": "text"
+        },
+        {
+          "outcome": "sent",
+          "kind": "text"
+        },
+        {
+          "outcome": "sent",
+          "kind": "text"
+        },
+        {
+          "outcome": "sent",
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "t": 402296,
+      "event": "gateway stopped"
+    },
+    {
+      "t": 425966,
+      "event": "peer accepts a task",
+      "peer": "modern",
+      "method": "SendMessage",
+      "task": "task-14",
+      "deliveries": 13,
+      "text": "Summarize this week's orders."
+    },
+    {
+      "t": 426056,
+      "event": "agent answers",
+      "step": "standalone",
+      "said": "I sent the task. This run got no read ID.",
+      "resultMeta": {
+        "taskId": "task-14",
+        "readId": false
+      }
+    },
+    {
+      "t": 426593,
+      "event": "requests a standalone agent caused at the peers",
+      "calls": [
+        {
+          "peer": "modern",
+          "method": "SendMessage"
+        }
+      ]
+    }
+  ]
+}
