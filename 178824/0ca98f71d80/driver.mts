@@ -1,0 +1,294 @@
+// Runs one isolated Gateway, a scripted loopback model and two synthetic A2A peers, then records what happens.
+// Usage: node --import ./scripts/tsx.mjs .artifacts/proof-178824/driver.mts <outDir>
+import { execFileSync } from "node:child_process";
+import { randomUUID } from "node:crypto";
+import fs from "node:fs";
+import http from "node:http";
+import path from "node:path";
+import { chromium, type Page } from "playwright";
+import { createOpenClawTestInstance } from "../../test/helpers/openclaw-test-instance.ts";
+import { writeOpenAiResponsesSse, writeOpenAiResponsesText } from "../../test/helpers/openai-responses-sse.ts";
+import { waitForControlUiGatewayReady } from "../../ui/src/test-helpers/control-ui-e2e-readiness.ts";
+import { controlUiSessionUrl } from "../../ui/src/test-helpers/control-ui-e2e-session-urls.ts";
+
+const out = path.resolve(process.argv[2] ?? "proof");
+fs.mkdirSync(out, { recursive: true });
+const commit = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+const started = Date.now();
+const trace: Record<string, unknown>[] = [];
+const names = new Map<string, string>();
+const alias = (id: unknown) => {
+  if (typeof id !== "string" || !id) return undefined;
+  if (!names.has(id)) names.set(id, `task-${names.size + 1}`);
+  return names.get(id);
+};
+const log = (event: string, fields: Record<string, unknown> = {}) => {
+  trace.push({ t: Date.now() - started, event, ...fields });
+  console.log(`[${((Date.now() - started) / 1000).toFixed(1)}s] ${event} ${JSON.stringify(fields)}`);
+};
+const listen = async (server: http.Server) => {
+  await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+  return (server.address() as { port: number }).port;
+};
+const readBody = async (request: http.IncomingMessage) => {
+  const chunks: Buffer[] = [];
+  for await (const chunk of request) chunks.push(Buffer.from(chunk));
+  return JSON.parse(Buffer.concat(chunks).toString("utf8"));
+};
+
+// A peer keeps each task running until it is read for the second time.
+const calls: { peer: string; method: string }[] = [];
+let slowReadMs = 0;
+let reassign = "";
+let refuseStatus = 200;
+let stallPage = false;
+let pageClosed = false;
+const peerServer = (peer: string, legacy: boolean) => {
+  const tasks = new Map<string, { contextId: string; reads: number; n: number }>();
+  let deliveries = 0;
+  return http.createServer(async (request, response) => {
+    const rpc = await readBody(request);
+    calls.push({ peer, method: rpc.method });
+    const version = request.headers["a2a-version"];
+    const reply = (payload: object, status = 200) => {
+      if (!response.headersSent) response.writeHead(status, { "content-type": "application/json" });
+      response.end(JSON.stringify({ jsonrpc: "2.0", ...payload }));
+    };
+    if (rpc.method === (legacy ? "message/send" : "SendMessage")) {
+      if (stallPage) {
+        // A proxy in front of the peer: the status arrives at once, its HTML page never ends.
+        stallPage = false;
+        log("proxy answers for the peer with an unfinished HTML page", { peer, httpStatus: 502 });
+        const from = Date.now();
+        response.on("close", () => { pageClosed = true; log("the Gateway closes the proxy connection", { afterMs: Date.now() - from }); });
+        response.writeHead(502, { "content-type": "text/html" });
+        response.write("<html><body>Bad gateway");
+        return;
+      }
+      if (reassign) {
+        // Contradictory answer: an error together with a task that already belonged to another chat.
+        const id = reassign;
+        reassign = "";
+        log("peer refuses the message but reports an existing task", { peer, task: alias(id), httpStatus: refuseStatus });
+        if (refuseStatus !== 200) {
+          // The status arrives at once, the body that names the task a second later.
+          response.writeHead(refuseStatus, { "content-type": "application/json" });
+          response.flushHeaders();
+          await new Promise((resolve) => setTimeout(resolve, 1_000));
+          log("the late body names the task", { peer, task: alias(id) });
+        }
+        return reply({ id: rpc.id, error: { code: -32000, message: "Peer refused the message" }, result: { task: { id, contextId: rpc.params.message.contextId } } }, refuseStatus);
+      }
+      const id = legacy ? randomUUID() : `tâche-${randomUUID()}`;
+      tasks.set(id, { contextId: rpc.params.message.contextId, reads: 0, n: ++deliveries });
+      log("peer accepts a task", { peer, method: rpc.method, task: alias(id), deliveries });
+      const task = { id, contextId: rpc.params.message.contextId, status: { state: legacy ? "working" : "TASK_STATE_WORKING" } };
+      return reply({ id: rpc.id, result: legacy ? { kind: "task", ...task } : { task } });
+    }
+    if (rpc.method === (legacy ? "tasks/get" : "GetTask")) {
+      // The current peer is strict: a read must declare A2A 1.0.
+      if (!legacy && version !== "1.0") {
+        log("peer refuses a read without version 1.0", { peer, version });
+        return reply({ id: rpc.id, error: { code: -32009, message: "A2A-Version 1.0 is required" } });
+      }
+      const task = tasks.get(rpc.params.id);
+      if (!task) return reply({ id: rpc.id, error: { code: -32001, message: "Task not found" } });
+      const done = ++task.reads > 1 || slowReadMs > 0;
+      if (slowReadMs) {
+        const delay = slowReadMs;
+        slowReadMs = 0;
+        log("peer takes its time", { peer, seconds: delay / 1000 });
+        // Headers go out at once, only the body is late.
+        response.writeHead(200, { "content-type": "application/json" });
+        response.flushHeaders();
+        await new Promise((resolve) => setTimeout(resolve, delay));
+      }
+      log("peer is asked for a task", { peer, method: rpc.method, version, task: alias(rpc.params.id), state: done ? "completed" : "working" });
+      const state = done ? "completed" : "working";
+      return reply({ id: rpc.id, result: { id: rpc.params.id, contextId: task.contextId, status: { state: legacy ? state : `TASK_STATE_${state.toUpperCase()}` }, ...(done ? { artifacts: [{ parts: [{ text: `Report ${task.n}: 42 orders, all shipped.` }] }] } : {}) } });
+    }
+    log("peer does not know this method", { peer, method: rpc.method });
+    return reply({ error: { code: -32601, message: "Method not found" } });
+  });
+};
+const modern = peerServer("modern", false);
+const legacy = peerServer("legacy", true);
+
+// The model does exactly what the user's sentence asks for and repeats the tool result.
+let lastTask = "";
+let lastReadId = "";
+const answers: string[] = [];
+type Item = { type?: string; role?: string; content?: unknown; output?: unknown; call_id?: string };
+const textOf = (value: unknown): string => (typeof value === "string" ? value : JSON.stringify(value ?? ""));
+const model = http.createServer(async (request, response) => {
+  if (request.method !== "POST") { request.resume(); response.writeHead(404).end(); return; }
+  const input: Item[] = (await readBody(request)).input ?? [];
+  const at = input.findLastIndex((item) => item.role === "user" && /\[case \w+\]/u.test(textOf(item.content)));
+  const asked = at < 0 ? "" : textOf(input[at]!.content);
+  const step = /\[case (\w+)\]/u.exec(asked)?.[1] ?? "none";
+  const peer = /agent (\w+)/u.exec(asked)?.[1] ?? "modern";
+  const result = input.slice(at + 1).find((item) => item.type === "function_call_output");
+  if (step !== "none" && !result) {
+    const send = asked.includes("Ask agent");
+    const args = send
+      ? { action: "send", channel: "a2a", target: peer, message: "Summarize this week's orders." }
+      : { action: "read", channel: "a2a", target: peer, messageId: asked.includes("by its task ID") ? lastTask : lastReadId, ...(asked.includes("Wait up to a minute") ? { timeoutMs: 60_000 } : asked.includes("Wait two seconds") ? { timeoutMs: 2_000 } : {}) };
+    const item = { type: "function_call", id: `fc_${step}`, call_id: `call_${step}`, name: "message", arguments: JSON.stringify(args) };
+    writeOpenAiResponsesSse(response, [
+      { type: "response.output_item.added", output_index: 0, item: { ...item, arguments: "" } },
+      { type: "response.function_call_arguments.done", output_index: 0, item_id: item.id, arguments: item.arguments },
+      { type: "response.output_item.done", output_index: 0, item },
+      { type: "response.completed", response: { id: `r_${step}`, status: "completed", output: [item], usage: { input_tokens: 1, output_tokens: 1, total_tokens: 2 } } },
+    ]);
+    return;
+  }
+  const output = textOf(result?.output);
+  const id = /\\*"taskId\\*":\s*\\*"([^"\\]+)/u.exec(output)?.[1];
+  const readId = /\\*"readId\\*":\s*\\*"([^"\\]+)/u.exec(output)?.[1];
+  if (id && asked.includes("Ask agent")) {
+    lastTask = id;
+    lastReadId = readId ?? "";
+  }
+  const state = /\\*"state\\*":\s*\\*"([^"\\]+)/u.exec(output)?.[1];
+  const answer = /Report \d+: [^"\\]+/u.exec(output)?.[0];
+  const said = step === "none" ? "Ready." : asked.includes("Ask agent")
+    ? readId ? "I sent the task. I can read the answer later." : id ? "I sent the task. This run got no read ID." : `The agent did not accept the task. ${/Peer refused the message|failed \(HTTP 50[02]\)/u.exec(output)?.[0] ?? output.slice(0, 300)}`
+    : state === "completed" ? `The answer is ready. ${answer}` : state ? `The task is still ${state}.` : `I can't read that task. ${/A2A task read requires[^.]+\.|Retry the same read; do not resend the task\./u.exec(output)?.[0] ?? output.slice(0, 300)}`;
+  if (step !== "none") { log("agent answers", { step, said }); answers.push(said); }
+  writeOpenAiResponsesText(response, { text: said, messageId: `m_${randomUUID()}`, responseId: `r_${randomUUID()}` });
+});
+
+const [modernPort, legacyPort, modelPort] = [await listen(modern), await listen(legacy), await listen(model)];
+const instance = await createOpenClawTestInstance({
+  name: "proof-178824",
+  entrypoint: ["dist/index.js"],
+  startTimeoutMs: 600_000,
+  env: { OPENCLAW_TEST_MINIMAL_GATEWAY: undefined, OPENCLAW_SKIP_CHANNELS: undefined, OPENCLAW_SKIP_PROVIDERS: undefined, VITEST: undefined },
+  config: {
+    update: { checkOnStart: false },
+    gateway: { controlUi: { enabled: true } },
+    cron: { enabled: false },
+    tools: { profile: "full", codeMode: false, toolSearch: false },
+    agents: {
+      ownership: "explicit",
+      defaults: { workspace: "${OPENCLAW_WORKSPACE_DIR}", model: "fixture/scripted", modelPolicy: { allow: ["fixture/*"] } },
+      entries: { main: { identity: { name: "Orders helper" } } },
+    },
+    models: {
+      catalogRefresh: { enabled: false },
+      providers: { fixture: { api: "openai-responses", apiKey: "synthetic-fixture-key", baseUrl: `http://127.0.0.1:${modelPort}/v1`, models: [{ id: "scripted", name: "Scripted model" }] } },
+    },
+    plugins: { allow: ["a2a"], entries: { a2a: { enabled: true } } },
+    channels: { a2a: { enabled: true, peers: {
+      modern: { token: "synthetic-inbound-1", url: `http://127.0.0.1:${modernPort}/` },
+      legacy: { token: "synthetic-inbound-2", url: `http://127.0.0.1:${legacyPort}/` },
+    } } },
+  },
+});
+instance.env.OPENCLAW_WORKSPACE_DIR = instance.state.path("public-workspace");
+fs.mkdirSync(instance.env.OPENCLAW_WORKSPACE_DIR, { recursive: true });
+const cli = async (args: string[]) => {
+  const result = await instance.cli(args, { timeoutMs: 180_000 });
+  if (result.code !== 0) throw new Error(result.stderr || result.stdout);
+  return result.stdout;
+};
+// Every message is typed in the Control UI: only a turn a person starts there may read tasks.
+const say = async (session: string, text: string) => {
+  const before = calls.length;
+  if (open !== session) {
+    await page.goto(controlUiSessionUrl(`http://127.0.0.1:${instance.port}/`, `agent:main:${session}`));
+    await waitForControlUiGatewayReady(page, 120_000);
+    open = session;
+  }
+  const pane = page.locator("openclaw-chat-pane.chat-pane-cache__pane--active");
+  const composer = pane.getByRole("textbox", { name: "Chat composer", exact: true });
+  await composer.waitFor();
+  const answered = answers.length;
+  log("user", { session, text });
+  await composer.fill(text);
+  await composer.press("Enter");
+  for (let waited = 0; answers.length === answered; waited += 250) {
+    if (waited > 120_000) throw new Error(`no answer in ${session}`);
+    await page.waitForTimeout(250);
+  }
+  await pane.getByText(answers.at(-1)!.slice(0, 40)).last().waitFor();
+  await page.waitForTimeout(2_000);
+  log("requests this caused at the peers", { calls: calls.slice(before) });
+};
+let open = "";
+let page: Page;
+const browser = await chromium.launch(process.env.PROOF_CHROME ? { executablePath: process.env.PROOF_CHROME } : {});
+let failed = false;
+try {
+  await instance.startGateway();
+  log("gateway ready", { commit });
+  const context = await browser.newContext({ viewport: { width: 1180, height: 900 }, colorScheme: "light", recordVideo: { dir: path.join(out, "video"), size: { width: 1180, height: 900 } } });
+  await context.addInitScript(() => localStorage.setItem("openclaw:control-ui:community-invite:v3", JSON.stringify({ dismissedAtMs: 1770000000000 })));
+  context.setDefaultTimeout(120_000);
+  page = await context.newPage();
+  await page.goto(JSON.parse(await cli(["dashboard", "--json"])).browserUrl);
+  await waitForControlUiGatewayReady(page, 120_000);
+  for (const [session, label] of [["orders", "Orders"], ["other", "Another chat"], ["old-peer", "Older peer"], ["slow", "Slow answer"], ["reused", "Reused task"], ["cut", "Unfinished answer"]]) {
+    await cli(["gateway", "call", "sessions.create", "--json", "--params", JSON.stringify({ key: `agent:main:${session}`, agentId: "main", label })]);
+  }
+  await say("orders", "Ask agent modern for this week's orders. [case send]");
+  if (!lastTask) {
+    for (const key of ["channels.a2a", "plugins"]) console.log(key, await cli(["config", "get", key, "--json"]).catch(String));
+    throw new Error("the first send did not reach the peer");
+  }
+  await say("orders", "Read the answer from agent modern. [case early]");
+  await say("orders", "Read the answer from agent modern again. [case ready]");
+  await page.screenshot({ path: path.join(out, "orders-answer.png") });
+  await say("other", "Read the answer from agent modern by its task ID. [case foreign]");
+  open = "";
+  await say("old-peer", "Ask agent legacy for this week's orders. [case oldsend]");
+  await say("old-peer", "Read the answer from agent legacy. [case oldearly]");
+  await say("old-peer", "Read the answer from agent legacy again. [case oldready]");
+  await say("slow", "Ask agent modern for this week's orders. [case slowsend]");
+  slowReadMs = 35_000;
+  await say("slow", "Read the answer from agent modern. Wait up to a minute. [case slowread]");
+  reassign = lastTask;
+  await say("other", "Ask agent modern for this week's orders. [case refused]");
+  await say("slow", "Read the answer from agent modern again. [case reassigned]");
+  await say("reused", "Ask agent modern for this week's orders. [case reusedsend]");
+  await say("reused", "Read the answer from agent modern. [case reusedread]");
+  reassign = lastTask;
+  refuseStatus = 500;
+  await say("other", "Ask agent modern for this week's orders. [case refusedhttp]");
+  await say("reused", "Read the answer from agent modern again. [case reusedagain]");
+  await say("cut", "Ask agent modern for this week's orders. [case cutsend]");
+  await say("cut", "Read the answer from agent modern. [case cutread]");
+  stallPage = true;
+  const stalledAt = Date.now();
+  await say("other", "Ask agent modern for this week's orders. [case stalledpage]");
+  log("the failed send was reported", { afterMsIncludingTyping: Date.now() - stalledAt });
+  await page.screenshot({ path: path.join(out, "stalled-page.png") });
+  await say("cut", "Read the answer from agent modern again. Wait two seconds. [case cutwait]");
+  for (let waited = 0; !pageClosed; waited += 250) {
+    if (waited > 60_000) throw new Error("the unfinished page stayed open");
+    await page.waitForTimeout(250);
+  }
+  await say("cut", "Read the answer from agent modern again. [case cutafter]");
+  for (const session of ["old-peer", "other", "slow", "reused", "cut", "orders"]) {
+    await page.goto(controlUiSessionUrl(`http://127.0.0.1:${instance.port}/`, `agent:main:${session}`));
+    await waitForControlUiGatewayReady(page, 120_000);
+    await page.waitForTimeout(3_000);
+    await page.screenshot({ path: path.join(out, `${session}.png`) });
+  }
+  await context.close();
+  await instance.stopGateway();
+  log("gateway stopped");
+  const before = calls.length;
+  await cli(["agent", "--local", "--agent", "main", "--message", "Ask agent modern for this week's orders. [case standalone]", "--json"]);
+  log("requests a standalone agent caused at the peers", { calls: calls.slice(before) });
+  if (calls.length !== before + 1) throw new Error("the standalone send did not reach the peer exactly once");
+} catch (error) {
+  failed = true;
+  console.error(error);
+} finally {
+  await browser.close();
+  await instance.cleanup().catch((error) => { failed = true; console.error("cleanup", error); });
+  for (const server of [modern, legacy, model]) { server.closeAllConnections(); server.close(); }
+  fs.writeFileSync(path.join(out, "trace.json"), JSON.stringify({ commit, trace }, null, 2));
+}
+process.exitCode = failed ? 1 : 0;
