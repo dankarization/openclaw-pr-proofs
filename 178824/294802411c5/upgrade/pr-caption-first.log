@@ -1,0 +1,14 @@
+2027-01-01T03:04:48.729+04:00 [delivery-recovery] Found 2 pending delivery entries — starting recovery
+2027-01-01T03:04:48.731+04:00 [delivery-recovery] Recovery skipped for delivery <id>: already being processed
+2027-01-01T03:04:48.731+04:00 [delivery-recovery] Recovery skipped for delivery <id>: already being processed
+2027-01-01T03:04:48.732+04:00 [delivery-recovery] Delivery recovery complete: 0 recovered, 0 failed, 0 skipped (max retries), 0 deferred (backoff)
+2027-01-01T03:05:18.971+04:00 [delivery-recovery] Outbound delivery retry: drained delivery <id> on a2a
+2027-01-01T03:05:29.091+04:00 [delivery-recovery] Outbound delivery retry: entry <id> not ready for retry yet — backoff 19982ms remaining
+2027-01-01T03:05:34.099+04:00 [delivery-recovery] Outbound delivery retry: entry <id> not ready for retry yet — backoff 14974ms remaining
+2027-01-01T03:05:39.106+04:00 [delivery-recovery] Outbound delivery retry: entry <id> not ready for retry yet — backoff 9966ms remaining
+2027-01-01T03:05:44.113+04:00 [delivery-recovery] Outbound delivery retry: entry <id> not ready for retry yet — backoff 4960ms remaining
+2027-01-01T03:05:54.169+04:00 [delivery-recovery] Outbound delivery retry: entry <id> not ready for retry yet — backoff 114983ms remaining
+2027-01-01T03:05:59.176+04:00 [delivery-recovery] Outbound delivery retry: entry <id> not ready for retry yet — backoff 109976ms remaining
+2027-01-01T03:05:19.015+04:00 [delivery-recovery] Outbound delivery retry: retry failed for entry <id>: Plugin outbound adapter does not implement sendMedia or sendFormattedMedia and no text fallback is available for media payload
+2027-01-01T03:05:24.068+04:00 [delivery-recovery] Outbound delivery retry: retry failed for entry <id>: Plugin outbound adapter does not implement sendMedia or sendFormattedMedia and no text fallback is available for media payload
+2027-01-01T03:05:49.148+04:00 [delivery-recovery] Outbound delivery retry: retry failed for entry <id>: Plugin outbound adapter does not implement sendMedia or sendFormattedMedia and no text fallback is available for media payload
