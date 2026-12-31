@@ -1,0 +1,380 @@
+{
+  "label": "4706366fe97",
+  "baseline": false,
+  "openclawVersion": "2026.12.23",
+  "node": "24.22.1",
+  "platform": "linux",
+  "failureInjection": "SQLite trigger in the temporary agent database rejects INSERT INTO session_pending_inputs",
+  "checks": [
+    {
+      "scenario": "C",
+      "name": "two messages with identical content get different paths",
+      "status": "PASS",
+      "detail": "copy-1 and copy-2"
+    },
+    {
+      "scenario": "C",
+      "name": "the second turn edited its own copy with a real tool call",
+      "status": "PASS",
+      "detail": "write tool changed the file"
+    },
+    {
+      "scenario": "C",
+      "name": "the first message's copy is unchanged on disk",
+      "status": "PASS",
+      "detail": "sha256 matches the upload"
+    },
+    {
+      "scenario": "A",
+      "name": "the update was delivered 5 times",
+      "status": "PASS",
+      "detail": "5 deliveries, 4 failed by the injected storage error"
+    },
+    {
+      "scenario": "A",
+      "name": "each delivery downloaded the file again",
+      "status": "PASS",
+      "detail": "5 downloads"
+    },
+    {
+      "scenario": "A",
+      "name": "the model read the staged file with a real tool call",
+      "status": "PASS",
+      "detail": "PROOF A: first line \"PROOF-A first line of the synthetic document\", 125829120 bytes"
+    },
+    {
+      "scenario": "A",
+      "name": "the path given to the model has the uploaded bytes",
+      "status": "PASS",
+      "detail": "sha256 matches"
+    },
+    {
+      "scenario": "A",
+      "name": "redeliveries reuse one staged copy",
+      "status": "PASS",
+      "detail": "copies per delivery: 1,1,1,1,1"
+    },
+    {
+      "scenario": "B",
+      "name": "the update was delivered 4 times",
+      "status": "PASS",
+      "detail": "4 deliveries, 3 failed by the injected storage error"
+    },
+    {
+      "scenario": "B",
+      "name": "each delivery downloaded the file again",
+      "status": "PASS",
+      "detail": "4 downloads"
+    },
+    {
+      "scenario": "B",
+      "name": "the model read the staged file with a real tool call",
+      "status": "PASS",
+      "detail": "PROOF B: first line \"PROOF-B first line of the synthetic document\", 125829120 bytes"
+    },
+    {
+      "scenario": "B",
+      "name": "the path given to the model has the uploaded bytes",
+      "status": "PASS",
+      "detail": "sha256 matches"
+    },
+    {
+      "scenario": "B",
+      "name": "copies stop growing after the marker is removed",
+      "status": "PASS",
+      "detail": "copies per delivery: 1,2,2,2"
+    },
+    {
+      "scenario": "B",
+      "name": "the damaged directory is left as it was",
+      "status": "PASS",
+      "detail": "earlier copy still present and unchanged"
+    }
+  ],
+  "scenarios": {
+    "C1": {
+      "attachment": {
+        "name": "notes.txt",
+        "bytes": 31
+      },
+      "deliveries": [
+        {
+          "delivery": 1,
+          "outcome": "succeeded",
+          "getFile": 1,
+          "downloads": 1,
+          "storeFiles": 1,
+          "storeBytes": 31,
+          "copies": 1,
+          "copyBytes": 31,
+          "copyAliases": [
+            "copy-1"
+          ],
+          "pathGivenToModel": "copy-1"
+        }
+      ],
+      "reply": "SAVED C1",
+      "otherMessagesToChat": 0
+    },
+    "C2": {
+      "attachment": {
+        "name": "notes.txt",
+        "bytes": 31
+      },
+      "deliveries": [
+        {
+          "delivery": 1,
+          "outcome": "succeeded",
+          "getFile": 1,
+          "downloads": 1,
+          "storeFiles": 1,
+          "storeBytes": 31,
+          "copies": 1,
+          "copyBytes": 27,
+          "copyAliases": [
+            "copy-2"
+          ],
+          "pathGivenToModel": "copy-2"
+        }
+      ],
+      "reply": "EDITED C2",
+      "otherMessagesToChat": 0
+    },
+    "A": {
+      "attachment": {
+        "name": "report-a.dat",
+        "bytes": 125829120
+      },
+      "deliveries": [
+        {
+          "delivery": 1,
+          "outcome": "failed",
+          "getFile": 1,
+          "downloads": 1,
+          "storeFiles": 1,
+          "storeBytes": 125829120,
+          "copies": 1,
+          "copyBytes": 125829120,
+          "copyAliases": [
+            "copy-3"
+          ],
+          "pathGivenToModel": "model not reached",
+          "attempts": 1,
+          "ingressLastError": "turn-abandoned",
+          "injectedFailureSeen": true
+        },
+        {
+          "delivery": 2,
+          "outcome": "failed",
+          "getFile": 2,
+          "downloads": 2,
+          "storeFiles": 2,
+          "storeBytes": 251658240,
+          "copies": 1,
+          "copyBytes": 125829120,
+          "copyAliases": [
+            "copy-3"
+          ],
+          "pathGivenToModel": "model not reached",
+          "attempts": 2,
+          "ingressLastError": "turn-abandoned",
+          "injectedFailureSeen": true
+        },
+        {
+          "delivery": 3,
+          "outcome": "failed",
+          "getFile": 3,
+          "downloads": 3,
+          "storeFiles": 3,
+          "storeBytes": 377487360,
+          "copies": 1,
+          "copyBytes": 125829120,
+          "copyAliases": [
+            "copy-3"
+          ],
+          "pathGivenToModel": "model not reached",
+          "attempts": 3,
+          "ingressLastError": "turn-abandoned",
+          "injectedFailureSeen": true
+        },
+        {
+          "delivery": 4,
+          "outcome": "failed",
+          "getFile": 4,
+          "downloads": 4,
+          "storeFiles": 4,
+          "storeBytes": 503316480,
+          "copies": 1,
+          "copyBytes": 125829120,
+          "copyAliases": [
+            "copy-3"
+          ],
+          "pathGivenToModel": "model not reached",
+          "attempts": 4,
+          "ingressLastError": "turn-abandoned",
+          "injectedFailureSeen": true
+        },
+        {
+          "delivery": 5,
+          "outcome": "succeeded",
+          "getFile": 5,
+          "downloads": 5,
+          "storeFiles": 5,
+          "storeBytes": 629145600,
+          "copies": 1,
+          "copyBytes": 125829120,
+          "copyAliases": [
+            "copy-3"
+          ],
+          "pathGivenToModel": "copy-3"
+        }
+      ],
+      "reply": "PROOF A: first line \"PROOF-A first line of the synthetic document\", 125829120 bytes",
+      "otherMessagesToChat": 0
+    },
+    "B": {
+      "attachment": {
+        "name": "report-b.dat",
+        "bytes": 125829120
+      },
+      "deliveries": [
+        {
+          "delivery": 1,
+          "outcome": "failed",
+          "getFile": 1,
+          "downloads": 1,
+          "storeFiles": 1,
+          "storeBytes": 125829120,
+          "copies": 1,
+          "copyBytes": 125829120,
+          "copyAliases": [
+            "copy-4"
+          ],
+          "pathGivenToModel": "model not reached",
+          "attempts": 1,
+          "ingressLastError": "turn-abandoned",
+          "injectedFailureSeen": true
+        },
+        {
+          "delivery": 2,
+          "outcome": "failed",
+          "getFile": 2,
+          "downloads": 2,
+          "storeFiles": 2,
+          "storeBytes": 251658240,
+          "copies": 2,
+          "copyBytes": 251658240,
+          "copyAliases": [
+            "copy-4",
+            "copy-5"
+          ],
+          "pathGivenToModel": "model not reached",
+          "attempts": 2,
+          "ingressLastError": "turn-abandoned",
+          "injectedFailureSeen": true
+        },
+        {
+          "delivery": 3,
+          "outcome": "failed",
+          "getFile": 3,
+          "downloads": 3,
+          "storeFiles": 3,
+          "storeBytes": 377487360,
+          "copies": 2,
+          "copyBytes": 251658240,
+          "copyAliases": [
+            "copy-4",
+            "copy-5"
+          ],
+          "pathGivenToModel": "model not reached",
+          "attempts": 3,
+          "ingressLastError": "turn-abandoned",
+          "injectedFailureSeen": true
+        },
+        {
+          "delivery": 4,
+          "outcome": "succeeded",
+          "getFile": 4,
+          "downloads": 4,
+          "storeFiles": 4,
+          "storeBytes": 503316480,
+          "copies": 2,
+          "copyBytes": 251658240,
+          "copyAliases": [
+            "copy-4",
+            "copy-5"
+          ],
+          "pathGivenToModel": "copy-5"
+        }
+      ],
+      "reply": "PROOF B: first line \"PROOF-B first line of the synthetic document\", 125829120 bytes",
+      "otherMessagesToChat": 0
+    },
+    "D": {
+      "ingressStatus": "completed",
+      "ingressAttempts": 0,
+      "modelRequests": 1,
+      "chatMessages": [
+        "LLM request rejected: scripted model failure"
+      ]
+    }
+  },
+  "events": [
+    {
+      "t": 14675,
+      "event": "message sent to bot",
+      "case": "W",
+      "update": 5001
+    },
+    {
+      "t": 19608,
+      "event": "message sent to bot",
+      "case": "C1",
+      "update": 5002,
+      "attachment": "notes.txt"
+    },
+    {
+      "t": 21588,
+      "event": "message sent to bot",
+      "case": "C2",
+      "update": 5003,
+      "attachment": "notes.txt"
+    },
+    {
+      "t": 33780,
+      "event": "storage failure injected"
+    },
+    {
+      "t": 33780,
+      "event": "message sent to bot",
+      "case": "A",
+      "update": 5004,
+      "attachment": "report-a.dat"
+    },
+    {
+      "t": 44853,
+      "event": "storage failure removed"
+    },
+    {
+      "t": 56880,
+      "event": "storage failure injected"
+    },
+    {
+      "t": 56880,
+      "event": "message sent to bot",
+      "case": "B",
+      "update": 5005,
+      "attachment": "report-b.dat"
+    },
+    {
+      "t": 64221,
+      "event": "storage failure removed"
+    },
+    {
+      "t": 70593,
+      "event": "message sent to bot",
+      "case": "D",
+      "update": 5006
+    }
+  ]
+}
