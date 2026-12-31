@@ -1,0 +1,71 @@
+[   0.0s] label=release-2026.12.23 mode=baseline openclaw=2026.12.23 node=24.22.1 platform=linux
+[  14.7s] gateway is polling the fake Bot API
+[  21.5s] C1 delivery 1 succeeded: downloads=1 store=1 files/31 B staged=1 copies/31 B [copy-1] model=copy-1
+[  23.4s] C2 delivery 1 succeeded: downloads=1 store=1 files/31 B staged=1 copies/27 B [copy-2] model=copy-2
+[  23.4s] PASS C: two messages with identical content get different paths (copy-1 and copy-2)
+[  23.4s] PASS C: the second turn edited its own copy with a real tool call (write tool changed the file)
+[  23.4s] PASS C: the first message's copy is unchanged on disk (sha256 matches the upload)
+[  34.0s] A delivery 1 failed: downloads=1 store=1 files/125829120 B staged=1 copies/125829120 B [copy-3] model=model not reached
+[  35.8s] A delivery 2 failed: downloads=2 store=2 files/251658240 B staged=2 copies/251658240 B [copy-3,copy-4] model=model not reached
+[  38.5s] A delivery 3 failed: downloads=3 store=3 files/377487360 B staged=3 copies/377487360 B [copy-3,copy-4,copy-5] model=model not reached
+[  43.4s] A delivery 4 failed: downloads=4 store=4 files/503316480 B staged=4 copies/503316480 B [copy-3,copy-4,copy-5,copy-6] model=model not reached
+[  54.4s] A delivery 5 succeeded: downloads=5 store=5 files/629145600 B staged=5 copies/629145600 B [copy-3,copy-4,copy-5,copy-6,copy-7] model=copy-7
+[  54.4s] PASS A: the update was delivered 5 times (5 deliveries, 4 failed by the injected storage error)
+[  54.4s] PASS A: each delivery downloaded the file again (5 downloads)
+[  54.4s] PASS A: the model read the staged file with a real tool call (PROOF A: first line "PROOF-A first line of the synthetic document", 125829120 bytes)
+[  54.5s] PASS A: the path given to the model has the uploaded bytes (sha256 matches)
+[  54.5s] INFO A: redeliveries reuse one staged copy (copies per delivery: 1,2,3,4,5)
+[  55.6s] B delivery 1 failed: downloads=1 store=1 files/125829120 B staged=1 copies/125829120 B [copy-8] model=model not reached
+[  55.6s] B removed the .gitignore marker of copy-8
+[  57.6s] B delivery 2 failed: downloads=2 store=2 files/251658240 B staged=2 copies/251658240 B [copy-8,copy-9] model=model not reached
+[  60.5s] B delivery 3 failed: downloads=3 store=3 files/377487360 B staged=3 copies/377487360 B [copy-10,copy-8,copy-9] model=model not reached
+[  66.4s] B delivery 4 succeeded: downloads=4 store=4 files/503316480 B staged=4 copies/503316480 B [copy-10,copy-11,copy-8,copy-9] model=copy-11
+[  66.4s] PASS B: the update was delivered 4 times (4 deliveries, 3 failed by the injected storage error)
+[  66.4s] PASS B: each delivery downloaded the file again (4 downloads)
+[  66.4s] PASS B: the model read the staged file with a real tool call (PROOF B: first line "PROOF-B first line of the synthetic document", 125829120 bytes)
+[  66.5s] PASS B: the path given to the model has the uploaded bytes (sha256 matches)
+[  66.5s] INFO B: copies stop growing after the marker is removed (copies per delivery: 1,2,3,4)
+[  66.6s] PASS B: the damaged directory is left as it was (earlier copy still present and unchanged)
+[  67.8s] G delivery 1 failed: downloads=1 store=1 files/125829120 B staged=1 copies/125829120 B [copy-12] model=model not reached
+[  67.8s] G edited copy-12
+[  69.6s] G delivery 2 failed: downloads=2 store=2 files/251658240 B staged=2 copies/251658240 B [copy-12,copy-13] model=model not reached
+[  69.6s] G deleted the edited copy-12
+[  72.6s] G delivery 3 failed: downloads=3 store=3 files/377487360 B staged=2 copies/251658240 B [copy-13,copy-14] model=model not reached
+[  78.6s] G delivery 4 succeeded: downloads=4 store=4 files/503316480 B staged=3 copies/377487360 B [copy-13,copy-14,copy-15] model=copy-15
+[  78.6s] PASS G: the update was delivered 4 times (4 deliveries, 3 failed by the injected storage error)
+[  78.6s] PASS G: each delivery downloaded the file again (4 downloads)
+[  78.6s] PASS G: the model read the staged file with a real tool call (PROOF G: first line "PROOF-G first line of the synthetic document", 125829120 bytes)
+[  78.7s] PASS G: the path given to the model has the uploaded bytes (sha256 matches)
+[  78.7s] INFO G: the replacement is found again after the edited copy is deleted (copies per delivery: 1,2,2,3)
+[  78.7s] INFO G: its path does not change (copy-12 -> copy-12+copy-13 -> copy-13+copy-14 -> copy-13+copy-14+copy-15)
+[  79.8s] E delivery 1 failed: downloads=1 store=1 files/125829120 B staged=1 copies/125829120 B [copy-16] model=model not reached
+[  79.8s] E deleted copy-16 and made its directory read-only
+[  81.7s] E delivery 2 failed: downloads=2 store=2 files/251658240 B staged=1 copies/125829120 B [copy-17] model=model not reached
+[  84.6s] E delivery 3 failed: downloads=3 store=3 files/377487360 B staged=2 copies/251658240 B [copy-17,copy-18] model=model not reached
+[  90.5s] E delivery 4 succeeded: downloads=4 store=4 files/503316480 B staged=3 copies/377487360 B [copy-17,copy-18,copy-19] model=copy-19
+[  90.5s] PASS E: the update was delivered 4 times (4 deliveries, 3 failed by the injected storage error)
+[  90.5s] PASS E: each delivery downloaded the file again (4 downloads)
+[  90.5s] PASS E: the model read the staged file with a real tool call (PROOF E: first line "PROOF-E first line of the synthetic document", 125829120 bytes)
+[  90.6s] PASS E: the path given to the model has the uploaded bytes (sha256 matches)
+[  90.6s] INFO E: one replacement is kept outside the locked directory (copies per delivery: 1,1,2,3)
+[  91.7s] F delivery 1 failed: downloads=1 store=1 files/125829120 B staged=1 copies/125829120 B [copy-20] model=model not reached
+[  91.7s] F kept copy-20 intact but made it and its directory read-only
+[  93.6s] F delivery 2 failed: downloads=2 store=2 files/251658240 B staged=2 copies/251658240 B [copy-20,copy-21] model=model not reached
+[  96.5s] F delivery 3 failed: downloads=3 store=3 files/377487360 B staged=3 copies/377487360 B [copy-20,copy-21,copy-22] model=model not reached
+[ 102.4s] F delivery 4 succeeded: downloads=4 store=4 files/503316480 B staged=4 copies/503316480 B [copy-20,copy-21,copy-22,copy-23] model=copy-23
+[ 102.4s] PASS F: the update was delivered 4 times (4 deliveries, 3 failed by the injected storage error)
+[ 102.4s] PASS F: each delivery downloaded the file again (4 downloads)
+[ 102.4s] PASS F: the model read the staged file with a real tool call (PROOF F: first line "PROOF-F first line of the synthetic document", 125829120 bytes)
+[ 102.5s] PASS F: the path given to the model has the uploaded bytes (sha256 matches)
+[ 102.5s] INFO F: the read-only copy gets one replacement (copies per delivery: 1,2,3,4)
+[ 102.5s] PASS F: the model got a copy it can edit (file and directory are writable)
+[ 108.4s] INFO D: model HTTP 400 -> ingress status=completed failed attempts=0 (no redelivery when status is completed)
+scenario | deliveries | downloads | store files | staged copies per delivery | staged bytes at end | result             
+A        | 5          | 5         | 5           | 1,2,3,4,5                  | 629145600           | reported (baseline)
+B        | 4          | 4         | 4           | 1,2,3,4                    | 503316480           | reported (baseline)
+E        | 4          | 4         | 4           | 1,1,2,3                    | 377487360           | reported (baseline)
+F        | 4          | 4         | 4           | 1,2,3,4                    | 503316480           | reported (baseline)
+G        | 4          | 4         | 4           | 1,2,2,3                    | 377487360           | reported (baseline)
+C1       | 1          | 1         | 1           | 1                          | 31                  | PASS               
+C2       | 1          | 1         | 1           | 1                          | 27                  | PASS               
+overall: PASS (baseline: copy counts reported, not enforced)
