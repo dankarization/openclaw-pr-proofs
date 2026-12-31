@@ -1,0 +1,185 @@
+{
+  "baseline": true,
+  "openclawVersion": "2026.12.23",
+  "node": "24.22.1",
+  "platform": "linux",
+  "failureInjection": "an extra trigger in the temporary agent database fails the schema check of the first turn after a start",
+  "checks": [
+    {
+      "scenario": "senders",
+      "name": "two group members with one timestamp and equal files get separate copies",
+      "status": "INFO",
+      "detail": "Ann copy-1, Bob none"
+    },
+    {
+      "scenario": "senders",
+      "name": "every copy has the uploaded bytes",
+      "status": "PASS",
+      "detail": "sha256 matches the upload"
+    },
+    {
+      "scenario": "sandbox",
+      "name": "both deliveries share one copy of each picture",
+      "status": "PASS",
+      "detail": "copies per delivery: 2,2"
+    },
+    {
+      "scenario": "sandbox",
+      "name": "view_image opens the second attachment as file_upload",
+      "status": "INFO",
+      "detail": "tool result: {\"status\":\"error\",\"tool\":\"view_image\",\"error\":\"ENOENT: no such file or directory, lstat '<tmp>/state/sandboxes/workspace-f01369fd4361d48f8aaefe8fdf8b5481/file_upload'\"}"
+    },
+    {
+      "scenario": "both",
+      "name": "after Ann's redelivery, Bob's equal pictures with the same timestamp get their own copies",
+      "status": "INFO",
+      "detail": "0 new copies"
+    }
+  ],
+  "scenarios": {
+    "ANN": {
+      "sender": "ann",
+      "timestamp": 1780000000123,
+      "attachments": [
+        {
+          "filename": "photo.png",
+          "size": 106
+        }
+      ],
+      "deliveries": [
+        {
+          "delivery": 1,
+          "outcome": "accepted",
+          "newCopies": 1
+        }
+      ],
+      "reply": "DONE ANN"
+    },
+    "BOB": {
+      "sender": "bob",
+      "timestamp": 1780000000123,
+      "attachments": [
+        {
+          "filename": "photo.png",
+          "size": 106
+        }
+      ],
+      "deliveries": [
+        {
+          "delivery": 1,
+          "outcome": "accepted",
+          "newCopies": 0
+        }
+      ],
+      "reply": "OpenClaw couldn’t finish this reply."
+    },
+    "BOX": {
+      "sender": "ann",
+      "timestamp": 1780000100456,
+      "attachments": [
+        {
+          "filename": "file_first.png",
+          "size": 93
+        },
+        {
+          "filename": "file_upload.png",
+          "size": 134
+        }
+      ],
+      "deliveries": [
+        {
+          "delivery": 1,
+          "outcome": "failed",
+          "newCopies": 2,
+          "attempts": 1
+        },
+        {
+          "delivery": 2,
+          "outcome": "accepted",
+          "newCopies": 2
+        }
+      ],
+      "reply": "DONE BOX",
+      "viewImage": {
+        "path": "file_upload",
+        "result": "{\"status\":\"error\",\"tool\":\"view_image\",\"error\":\"ENOENT: no such file or directory, lstat '<tmp>/state/sandboxes/workspace-f01369fd4361d48f8aaefe8fdf8b5481/file_upload'\"}",
+        "images": []
+      },
+      "containers": 1
+    },
+    "BOB2": {
+      "sender": "bob",
+      "timestamp": 1780000100456,
+      "attachments": [
+        {
+          "filename": "file_first.png",
+          "size": 93
+        },
+        {
+          "filename": "file_upload.png",
+          "size": 134
+        }
+      ],
+      "deliveries": [
+        {
+          "delivery": 1,
+          "outcome": "accepted",
+          "newCopies": 0
+        }
+      ],
+      "reply": "OpenClaw couldn’t finish this reply."
+    }
+  },
+  "events": [
+    {
+      "t": 41115,
+      "event": "message sent to the group",
+      "case": "ANN",
+      "sender": "ann",
+      "timestamp": 1780000000123,
+      "attachments": [
+        "photo.png"
+      ]
+    },
+    {
+      "t": 80130,
+      "event": "message sent to the group",
+      "case": "BOB",
+      "sender": "bob",
+      "timestamp": 1780000000123,
+      "attachments": [
+        "photo.png"
+      ]
+    },
+    {
+      "t": 111929,
+      "event": "storage failure injected"
+    },
+    {
+      "t": 111930,
+      "event": "message sent to the group",
+      "case": "BOX",
+      "sender": "ann",
+      "timestamp": 1780000100456,
+      "attachments": [
+        "file_first.png",
+        "file_upload.png"
+      ]
+    },
+    {
+      "t": 113738,
+      "event": "storage failure removed"
+    },
+    {
+      "t": 146861,
+      "event": "message sent to the group",
+      "case": "BOB2",
+      "sender": "bob",
+      "timestamp": 1780000100456,
+      "attachments": [
+        "file_first.png",
+        "file_upload.png"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+[   0.0s] label=92d689e46b7 mode=baseline openclaw=2026.12.23 node=24.22.1 platform=linux
+[  38.0s] gateway connected to the stand-in daemon
+[  47.1s] ANN delivery 1 accepted: new workspace copies=1
+[  47.1s] restarting the gateway
+[  71.0s] gateway connected to the stand-in daemon
+[  83.4s] BOB delivery 1 accepted: new workspace copies=0
+[  83.4s] Ann has copy-1, files staged for Bob: none
+[  83.4s] Bob's group reply: OpenClaw couldn’t finish this reply.
+[  83.4s] INFO senders: two group members with one timestamp and equal files get separate copies (Ann copy-1, Bob none)
+[  83.4s] PASS senders: every copy has the uploaded bytes (sha256 matches the upload)
+[  83.4s] restarting the gateway
+[ 103.1s] gateway connected to the stand-in daemon
+[ 113.7s] BOX delivery 1 failed: new workspace copies=2
+[ 117.8s] BOX delivery 2 accepted: new workspace copies=2
+[ 117.8s] the agent was given input-file_first.png, input-file_upload-2.png
+[ 117.8s] PASS sandbox: both deliveries share one copy of each picture (copies per delivery: 2,2)
+[ 117.8s] INFO sandbox: view_image opens the second attachment as file_upload (tool result: {"status":"error","tool":"view_image","error":"ENOENT: no such file or directory, lstat '<tmp>/state/sandboxes/workspace-f01369fd4361d48f8aaefe8fdf8b5481/file_upload'"})
+[ 117.8s] restarting the gateway
+[ 138.1s] gateway connected to the stand-in daemon
+[ 150.3s] BOB2 delivery 1 accepted: new workspace copies=0
+[ 150.3s] Ann's redelivered message has copy-2, copy-3, Bob's message with the same timestamp added none
+[ 150.3s] INFO both: after Ann's redelivery, Bob's equal pictures with the same timestamp get their own copies (0 new copies)
+[ 150.3s] sandbox containers started by this run: 1
+overall: PASS (baseline: INFO lines did not hold, they are reported only)
