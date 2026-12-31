@@ -1,0 +1,13 @@
+2026-12-31T17:28:34.402+04:00 [delivery-recovery] Found 2 pending delivery entries — starting recovery
+2026-12-31T17:28:34.404+04:00 [delivery-recovery] Recovery skipped for delivery <id>: already being processed
+2026-12-31T17:28:34.404+04:00 [delivery-recovery] Recovery skipped for delivery <id>: already being processed
+2026-12-31T17:28:34.405+04:00 [delivery-recovery] Delivery recovery complete: 0 recovered, 0 failed, 0 skipped (max retries), 0 deferred (backoff)
+2026-12-31T17:29:04.933+04:00 [delivery-recovery] Outbound delivery retry: drained delivery <id> on a2a
+2026-12-31T17:29:20.062+04:00 [delivery-recovery] Outbound delivery retry: entry <id> not ready for retry yet — backoff 19982ms remaining
+2026-12-31T17:29:25.071+04:00 [delivery-recovery] Outbound delivery retry: entry <id> not ready for retry yet — backoff 14972ms remaining
+2026-12-31T17:29:30.078+04:00 [delivery-recovery] Outbound delivery retry: entry <id> not ready for retry yet — backoff 9965ms remaining
+2026-12-31T17:29:35.087+04:00 [delivery-recovery] Outbound delivery retry: entry <id> not ready for retry yet — backoff 4957ms remaining
+2026-12-31T17:29:45.144+04:00 [delivery-recovery] Outbound delivery retry: entry <id> not ready for retry yet — backoff 114983ms remaining
+2026-12-31T17:29:09.986+04:00 [delivery-recovery] Outbound delivery retry: retry failed for entry <id>: Plugin outbound adapter does not implement sendMedia or sendFormattedMedia and no text fallback is available for media payload
+2026-12-31T17:29:15.039+04:00 [delivery-recovery] Outbound delivery retry: retry failed for entry <id>: Plugin outbound adapter does not implement sendMedia or sendFormattedMedia and no text fallback is available for media payload
+2026-12-31T17:29:40.121+04:00 [delivery-recovery] Outbound delivery retry: retry failed for entry <id>: Plugin outbound adapter does not implement sendMedia or sendFormattedMedia and no text fallback is available for media payload
