@@ -1,0 +1,2431 @@
+{
+  "label": "pr-a",
+  "commit": "4f82b04c9d84f0d1ee10cd9923a9a72d0bea0876",
+  "results": [
+    {
+      "scenario": "3-queue-row-steer-waits",
+      "modelRequestsWhileCommandRan": 1,
+      "nextModelRequest": {
+        "id": "queue-steer",
+        "corrections": [
+          "(note A)"
+        ],
+        "outputs": [
+          "command finished"
+        ]
+      }
+    },
+    {
+      "scenario": "4-queued-retry-response-lost",
+      "gatewayGotTheRequest": true,
+      "afterReconnect": {
+        "note": true,
+        "steering": true,
+        "queuedRow": 1
+      },
+      "steerRequests": 1,
+      "historyReadsNamingTheRun": 4,
+      "noteAfterDelivery": false,
+      "requestsThatCarriedTheMessage": 1,
+      "copiesInLastRequest": 1
+    },
+    {
+      "scenario": "8-other-sender-refused",
+      "noteShown": true,
+      "rowStillQueued": 1
+    },
+    {
+      "scenario": "8-other-sender-refused",
+      "noteAfterDelivery": false
+    },
+    {
+      "scenario": "12-refusal-reply-lost",
+      "explanationShown": true,
+      "unconfirmedShown": false,
+      "rowStillQueued": 1,
+      "automaticRepeats": 0
+    },
+    {
+      "scenario": "12-refusal-reply-lost",
+      "noteAfterDelivery": false
+    },
+    {
+      "scenario": "18-answered-while-history-fails",
+      "noteShown": true,
+      "steerButton": 0,
+      "steerRequests": 1
+    },
+    {
+      "scenario": "18-answered-while-history-fails",
+      "noteAfterDelivery": false,
+      "modelRequests": [
+        {
+          "id": "no-history",
+          "corrections": [],
+          "outputs": []
+        },
+        {
+          "id": "no-history",
+          "corrections": [],
+          "outputs": [
+            "command finished"
+          ]
+        },
+        {
+          "id": "no-history",
+          "corrections": [
+            "(note A)"
+          ],
+          "outputs": [
+            "command finished"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "16-two-refusals",
+      "notes": 3,
+      "notesAfterRemovingOne": 2
+    },
+    {
+      "scenario": "16-two-refusals",
+      "notesAfterDelivery": 0,
+      "modelRequests": [
+        {
+          "id": "two-notes",
+          "corrections": [],
+          "outputs": []
+        },
+        {
+          "id": "two-notes",
+          "corrections": [],
+          "outputs": [
+            "command finished"
+          ]
+        },
+        {
+          "id": "two-notes",
+          "corrections": [
+            "(note B)"
+          ],
+          "outputs": [
+            "command finished"
+          ]
+        },
+        {
+          "id": "two-notes",
+          "corrections": [
+            "(note B)",
+            "(note C)"
+          ],
+          "outputs": [
+            "command finished"
+          ]
+        }
+      ]
+    }
+  ],
+  "trace": [
+    {
+      "t": 41579,
+      "scenario": "setup",
+      "event": "gateway ready",
+      "commit": "4f82b04c9d84f0d1ee10cd9923a9a72d0bea0876"
+    },
+    {
+      "t": 77242,
+      "scenario": "setup",
+      "event": "control ui",
+      "bundle": "/assets/index-DC0u9mmD.js"
+    },
+    {
+      "t": 83229,
+      "scenario": "3-queue-row-steer-waits",
+      "event": "page opens a Gateway connection"
+    },
+    {
+      "t": 84640,
+      "scenario": "3-queue-row-steer-waits",
+      "event": "rpc request",
+      "method": "chat.send",
+      "request": "req-1",
+      "run": "run-1"
+    },
+    {
+      "t": 84675,
+      "scenario": "3-queue-row-steer-waits",
+      "event": "user sends",
+      "text": "Build the monthly report. [report queue-steer]"
+    },
+    {
+      "t": 86287,
+      "scenario": "3-queue-row-steer-waits",
+      "event": "rpc response",
+      "method": "chat.send",
+      "request": "req-1",
+      "ok": true
+    },
+    {
+      "t": 95155,
+      "scenario": "3-queue-row-steer-waits",
+      "event": "model request",
+      "report": "queue-steer",
+      "corrections": [],
+      "commandResults": []
+    },
+    {
+      "t": 98272,
+      "scenario": "3-queue-row-steer-waits",
+      "event": "the same person queues a message on the Gateway",
+      "text": "Use metric units. (note A)"
+    },
+    {
+      "t": 98428,
+      "scenario": "3-queue-row-steer-waits",
+      "event": "Gateway accepted the queued message",
+      "ok": true
+    },
+    {
+      "t": 98558,
+      "scenario": "3-queue-row-steer-waits",
+      "event": "Gateway reports the waiting message",
+      "run": "run-2",
+      "state": "queued"
+    },
+    {
+      "t": 102933,
+      "scenario": "3-queue-row-steer-waits",
+      "event": "Gateway reports the waiting message",
+      "run": "run-2",
+      "state": "queued",
+      "queued": true
+    },
+    {
+      "t": 103640,
+      "scenario": "3-queue-row-steer-waits",
+      "event": "rpc request",
+      "method": "chat.steerNow",
+      "request": "req-2",
+      "run": "run-2",
+      "retryQueued": true
+    },
+    {
+      "t": 103682,
+      "scenario": "3-queue-row-steer-waits",
+      "event": "user clicks Steer on the queue row",
+      "text": "(note A)"
+    },
+    {
+      "t": 104022,
+      "scenario": "3-queue-row-steer-waits",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-3",
+      "inputRunIds": [
+        "run-2"
+      ]
+    },
+    {
+      "t": 104168,
+      "scenario": "3-queue-row-steer-waits",
+      "event": "rpc response",
+      "method": "chat.steerNow",
+      "request": "req-2",
+      "ok": true,
+      "payload": {
+        "status": "accepted"
+      }
+    },
+    {
+      "t": 104205,
+      "scenario": "3-queue-row-steer-waits",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-4",
+      "inputRunIds": [
+        "run-2"
+      ]
+    },
+    {
+      "t": 104261,
+      "scenario": "3-queue-row-steer-waits",
+      "event": "Gateway reports the waiting message",
+      "run": "run-2",
+      "state": "queued",
+      "steerNow": {
+        "status": "blocked",
+        "tools": []
+      }
+    },
+    {
+      "t": 104261,
+      "scenario": "3-queue-row-steer-waits",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-3",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-2",
+          "state": "pending"
+        }
+      ]
+    },
+    {
+      "t": 104310,
+      "scenario": "3-queue-row-steer-waits",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-5",
+      "inputRunIds": [
+        "run-2"
+      ]
+    },
+    {
+      "t": 104361,
+      "scenario": "3-queue-row-steer-waits",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-5",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-2",
+          "state": "pending"
+        }
+      ]
+    },
+    {
+      "t": 105315,
+      "scenario": "3-queue-row-steer-waits",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-4",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-2",
+          "state": "pending"
+        }
+      ]
+    },
+    {
+      "t": 109762,
+      "scenario": "3-queue-row-steer-waits",
+      "event": "screenshot",
+      "file": "3a-queue-row-steer-while-command-runs.png"
+    },
+    {
+      "t": 109763,
+      "scenario": "3-queue-row-steer-waits",
+      "event": "command released",
+      "id": "queue-steer"
+    },
+    {
+      "t": 110420,
+      "scenario": "3-queue-row-steer-waits",
+      "event": "model request",
+      "report": "queue-steer",
+      "corrections": [
+        "(note A)"
+      ],
+      "commandResults": [
+        "command finished"
+      ]
+    },
+    {
+      "t": 110886,
+      "scenario": "3-queue-row-steer-waits",
+      "event": "screenshot",
+      "file": "3b-after-command-finished.png"
+    },
+    {
+      "t": 110887,
+      "scenario": "3-queue-row-steer-waits",
+      "event": "RESULT",
+      "modelRequestsWhileCommandRan": 1,
+      "nextModelRequest": {
+        "id": "queue-steer",
+        "corrections": [
+          "(note A)"
+        ],
+        "outputs": [
+          "command finished"
+        ]
+      }
+    },
+    {
+      "t": 116060,
+      "scenario": "4-queued-retry-response-lost",
+      "event": "page opens a Gateway connection"
+    },
+    {
+      "t": 118065,
+      "scenario": "4-queued-retry-response-lost",
+      "event": "rpc request",
+      "method": "chat.send",
+      "request": "req-6",
+      "run": "run-3"
+    },
+    {
+      "t": 118124,
+      "scenario": "4-queued-retry-response-lost",
+      "event": "user sends",
+      "text": "Build the monthly report. [report queue-lost]"
+    },
+    {
+      "t": 118343,
+      "scenario": "4-queued-retry-response-lost",
+      "event": "rpc response",
+      "method": "chat.send",
+      "request": "req-6",
+      "ok": true
+    },
+    {
+      "t": 118417,
+      "scenario": "4-queued-retry-response-lost",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-7",
+      "inputRunIds": [
+        "run-3"
+      ]
+    },
+    {
+      "t": 118656,
+      "scenario": "4-queued-retry-response-lost",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-7",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-3",
+          "state": "consumed"
+        }
+      ]
+    },
+    {
+      "t": 121877,
+      "scenario": "4-queued-retry-response-lost",
+      "event": "model request",
+      "report": "queue-lost",
+      "corrections": [],
+      "commandResults": []
+    },
+    {
+      "t": 122683,
+      "scenario": "4-queued-retry-response-lost",
+      "event": "the same person queues a message on the Gateway",
+      "text": "Use metric units. (note A)"
+    },
+    {
+      "t": 122785,
+      "scenario": "4-queued-retry-response-lost",
+      "event": "Gateway accepted the queued message",
+      "ok": true
+    },
+    {
+      "t": 122924,
+      "scenario": "4-queued-retry-response-lost",
+      "event": "Gateway reports the waiting message",
+      "run": "run-4",
+      "state": "queued"
+    },
+    {
+      "t": 123186,
+      "scenario": "4-queued-retry-response-lost",
+      "event": "Gateway reports the waiting message",
+      "run": "run-4",
+      "state": "queued",
+      "queued": true
+    },
+    {
+      "t": 124606,
+      "scenario": "4-queued-retry-response-lost",
+      "event": "rpc request",
+      "method": "chat.steerNow",
+      "request": "req-8",
+      "run": "run-4",
+      "retryQueued": true,
+      "proxy": "cut-before-response"
+    },
+    {
+      "t": 124638,
+      "scenario": "4-queued-retry-response-lost",
+      "event": "user clicks Steer on the queue row",
+      "text": "(note A)"
+    },
+    {
+      "t": 124690,
+      "scenario": "4-queued-retry-response-lost",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-9",
+      "inputRunIds": [
+        "run-4"
+      ]
+    },
+    {
+      "t": 124717,
+      "scenario": "4-queued-retry-response-lost",
+      "event": "rpc response withheld by the proxy",
+      "method": "chat.steerNow",
+      "request": "req-8",
+      "ok": true,
+      "payload": {
+        "status": "accepted"
+      }
+    },
+    {
+      "t": 124717,
+      "scenario": "4-queued-retry-response-lost",
+      "event": "connection cut by the proxy",
+      "why": "the Gateway answered but the page never got it"
+    },
+    {
+      "t": 124870,
+      "scenario": "4-queued-retry-response-lost",
+      "event": "Gateway reports the waiting message",
+      "run": "run-4",
+      "state": "queued",
+      "steerNow": {
+        "status": "blocked",
+        "tools": []
+      }
+    },
+    {
+      "t": 124870,
+      "scenario": "4-queued-retry-response-lost",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-9",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-4",
+          "state": "pending"
+        }
+      ]
+    },
+    {
+      "t": 125660,
+      "scenario": "4-queued-retry-response-lost",
+      "event": "page opens a Gateway connection"
+    },
+    {
+      "t": 136734,
+      "scenario": "4-queued-retry-response-lost",
+      "event": "screenshot",
+      "file": "4a-after-reconnect.png"
+    },
+    {
+      "t": 136764,
+      "scenario": "4-queued-retry-response-lost",
+      "event": "command released",
+      "id": "queue-lost"
+    },
+    {
+      "t": 137014,
+      "scenario": "4-queued-retry-response-lost",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-10",
+      "inputRunIds": [
+        "run-4"
+      ]
+    },
+    {
+      "t": 137050,
+      "scenario": "4-queued-retry-response-lost",
+      "event": "model request",
+      "report": "queue-lost",
+      "corrections": [
+        "(note A)"
+      ],
+      "commandResults": [
+        "command finished"
+      ]
+    },
+    {
+      "t": 137163,
+      "scenario": "4-queued-retry-response-lost",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-10",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-4",
+          "state": "consumed"
+        }
+      ]
+    },
+    {
+      "t": 137202,
+      "scenario": "4-queued-retry-response-lost",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-11",
+      "inputRunIds": [
+        "run-4"
+      ]
+    },
+    {
+      "t": 137332,
+      "scenario": "4-queued-retry-response-lost",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-11",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-4",
+          "state": "consumed"
+        }
+      ]
+    },
+    {
+      "t": 137413,
+      "scenario": "4-queued-retry-response-lost",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-12",
+      "inputRunIds": [
+        "run-4"
+      ]
+    },
+    {
+      "t": 137627,
+      "scenario": "4-queued-retry-response-lost",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-12",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-4",
+          "state": "consumed"
+        }
+      ]
+    },
+    {
+      "t": 138706,
+      "scenario": "4-queued-retry-response-lost",
+      "event": "screenshot",
+      "file": "4b-settled.png"
+    },
+    {
+      "t": 138709,
+      "scenario": "4-queued-retry-response-lost",
+      "event": "RESULT",
+      "gatewayGotTheRequest": true,
+      "afterReconnect": {
+        "note": true,
+        "steering": true,
+        "queuedRow": 1
+      },
+      "steerRequests": 1,
+      "historyReadsNamingTheRun": 4,
+      "noteAfterDelivery": false,
+      "requestsThatCarriedTheMessage": 1,
+      "copiesInLastRequest": 1
+    },
+    {
+      "t": 141603,
+      "scenario": "8-other-sender-refused",
+      "event": "page opens a Gateway connection"
+    },
+    {
+      "t": 143169,
+      "scenario": "8-other-sender-refused",
+      "event": "rpc request",
+      "method": "chat.send",
+      "request": "req-13",
+      "run": "run-5"
+    },
+    {
+      "t": 143211,
+      "scenario": "8-other-sender-refused",
+      "event": "user sends",
+      "text": "Build the monthly report. [report other-sender]"
+    },
+    {
+      "t": 143430,
+      "scenario": "8-other-sender-refused",
+      "event": "rpc response",
+      "method": "chat.send",
+      "request": "req-13",
+      "ok": true
+    },
+    {
+      "t": 143492,
+      "scenario": "8-other-sender-refused",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-14",
+      "inputRunIds": [
+        "run-5"
+      ]
+    },
+    {
+      "t": 143684,
+      "scenario": "8-other-sender-refused",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-14",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-5",
+          "state": "consumed"
+        }
+      ]
+    },
+    {
+      "t": 145940,
+      "scenario": "8-other-sender-refused",
+      "event": "model request",
+      "report": "other-sender",
+      "corrections": [],
+      "commandResults": []
+    },
+    {
+      "t": 146976,
+      "scenario": "8-other-sender-refused",
+      "event": "a second client queues a message on the Gateway",
+      "text": "Use metric units. (note A)"
+    },
+    {
+      "t": 154661,
+      "scenario": "8-other-sender-refused",
+      "event": "Gateway reports the waiting message",
+      "run": "run-6",
+      "state": "queued"
+    },
+    {
+      "t": 156216,
+      "scenario": "8-other-sender-refused",
+      "event": "Gateway reports the waiting message",
+      "run": "run-6",
+      "state": "queued",
+      "queued": true
+    },
+    {
+      "t": 156703,
+      "scenario": "8-other-sender-refused",
+      "event": "rpc request",
+      "method": "chat.steerNow",
+      "request": "req-15",
+      "run": "run-6",
+      "retryQueued": true
+    },
+    {
+      "t": 156732,
+      "scenario": "8-other-sender-refused",
+      "event": "user clicks Steer on the queue row",
+      "text": "(note A)"
+    },
+    {
+      "t": 156796,
+      "scenario": "8-other-sender-refused",
+      "event": "rpc response",
+      "method": "chat.steerNow",
+      "request": "req-15",
+      "ok": true,
+      "payload": {
+        "status": "queued",
+        "reason": "incompatible"
+      }
+    },
+    {
+      "t": 156893,
+      "scenario": "8-other-sender-refused",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-16",
+      "inputRunIds": [
+        "run-6"
+      ]
+    },
+    {
+      "t": 156928,
+      "scenario": "8-other-sender-refused",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-17",
+      "inputRunIds": [
+        "run-6"
+      ]
+    },
+    {
+      "t": 157097,
+      "scenario": "8-other-sender-refused",
+      "event": "Gateway reports the waiting message",
+      "run": "run-6",
+      "state": "queued",
+      "queued": true,
+      "steerOutcome": {
+        "status": "queued",
+        "reason": "incompatible"
+      }
+    },
+    {
+      "t": 157097,
+      "scenario": "8-other-sender-refused",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-16",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-6",
+          "state": "pending",
+          "queued": true
+        }
+      ]
+    },
+    {
+      "t": 157435,
+      "scenario": "8-other-sender-refused",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-17",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-6",
+          "state": "pending",
+          "queued": true
+        }
+      ]
+    },
+    {
+      "t": 160839,
+      "scenario": "8-other-sender-refused",
+      "event": "screenshot",
+      "file": "8-gateway-says-incompatible.png"
+    },
+    {
+      "t": 160869,
+      "scenario": "8-other-sender-refused",
+      "event": "RESULT",
+      "noteShown": true,
+      "rowStillQueued": 1
+    },
+    {
+      "t": 160871,
+      "scenario": "8-other-sender-refused",
+      "event": "command released",
+      "id": "other-sender"
+    },
+    {
+      "t": 161269,
+      "scenario": "8-other-sender-refused",
+      "event": "model request",
+      "report": "other-sender",
+      "corrections": [],
+      "commandResults": [
+        "command finished"
+      ]
+    },
+    {
+      "t": 161669,
+      "scenario": "8-other-sender-refused",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-18",
+      "inputRunIds": [
+        "run-6"
+      ]
+    },
+    {
+      "t": 162117,
+      "scenario": "8-other-sender-refused",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-18",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-6",
+          "state": "pending",
+          "queued": true
+        }
+      ]
+    },
+    {
+      "t": 162251,
+      "scenario": "8-other-sender-refused",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-19",
+      "inputRunIds": [
+        "run-6"
+      ]
+    },
+    {
+      "t": 162453,
+      "scenario": "8-other-sender-refused",
+      "event": "Gateway reports the waiting message",
+      "run": "run-6",
+      "state": "queued"
+    },
+    {
+      "t": 162453,
+      "scenario": "8-other-sender-refused",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-19",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-6",
+          "state": "pending"
+        }
+      ]
+    },
+    {
+      "t": 162506,
+      "scenario": "8-other-sender-refused",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-20",
+      "inputRunIds": [
+        "run-6"
+      ]
+    },
+    {
+      "t": 162552,
+      "scenario": "8-other-sender-refused",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-20",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-6",
+          "state": "pending"
+        }
+      ]
+    },
+    {
+      "t": 164308,
+      "scenario": "8-other-sender-refused",
+      "event": "model request",
+      "report": "other-sender",
+      "corrections": [
+        "(note A)"
+      ],
+      "commandResults": [
+        "command finished"
+      ]
+    },
+    {
+      "t": 166513,
+      "scenario": "8-other-sender-refused",
+      "event": "RESULT",
+      "noteAfterDelivery": false
+    },
+    {
+      "t": 171299,
+      "scenario": "12-refusal-reply-lost",
+      "event": "page opens a Gateway connection"
+    },
+    {
+      "t": 172822,
+      "scenario": "12-refusal-reply-lost",
+      "event": "rpc request",
+      "method": "chat.send",
+      "request": "req-21",
+      "run": "run-7"
+    },
+    {
+      "t": 172857,
+      "scenario": "12-refusal-reply-lost",
+      "event": "user sends",
+      "text": "Build the monthly report. [report refusal-lost]"
+    },
+    {
+      "t": 172973,
+      "scenario": "12-refusal-reply-lost",
+      "event": "rpc response",
+      "method": "chat.send",
+      "request": "req-21",
+      "ok": true
+    },
+    {
+      "t": 173022,
+      "scenario": "12-refusal-reply-lost",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-22",
+      "inputRunIds": [
+        "run-7"
+      ]
+    },
+    {
+      "t": 173182,
+      "scenario": "12-refusal-reply-lost",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-22",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-7",
+          "state": "consumed"
+        }
+      ]
+    },
+    {
+      "t": 174683,
+      "scenario": "12-refusal-reply-lost",
+      "event": "model request",
+      "report": "refusal-lost",
+      "corrections": [],
+      "commandResults": []
+    },
+    {
+      "t": 175390,
+      "scenario": "12-refusal-reply-lost",
+      "event": "a second client queues a message on the Gateway",
+      "text": "Use metric units. (note A)"
+    },
+    {
+      "t": 179517,
+      "scenario": "12-refusal-reply-lost",
+      "event": "Gateway reports the waiting message",
+      "run": "run-8",
+      "state": "queued"
+    },
+    {
+      "t": 179704,
+      "scenario": "12-refusal-reply-lost",
+      "event": "Gateway reports the waiting message",
+      "run": "run-8",
+      "state": "queued",
+      "queued": true
+    },
+    {
+      "t": 181150,
+      "scenario": "12-refusal-reply-lost",
+      "event": "rpc request",
+      "method": "chat.steerNow",
+      "request": "req-23",
+      "run": "run-8",
+      "retryQueued": true,
+      "proxy": "cut-before-response"
+    },
+    {
+      "t": 181172,
+      "scenario": "12-refusal-reply-lost",
+      "event": "user clicks Steer on the queue row",
+      "text": "(note A)"
+    },
+    {
+      "t": 181192,
+      "scenario": "12-refusal-reply-lost",
+      "event": "rpc response withheld by the proxy",
+      "method": "chat.steerNow",
+      "request": "req-23",
+      "ok": true,
+      "payload": {
+        "status": "queued",
+        "reason": "incompatible"
+      }
+    },
+    {
+      "t": 181193,
+      "scenario": "12-refusal-reply-lost",
+      "event": "connection cut by the proxy",
+      "why": "the Gateway answered but the page never got it"
+    },
+    {
+      "t": 182164,
+      "scenario": "12-refusal-reply-lost",
+      "event": "page opens a Gateway connection"
+    },
+    {
+      "t": 195237,
+      "scenario": "12-refusal-reply-lost",
+      "event": "screenshot",
+      "file": "12-explanation-after-reconnect.png"
+    },
+    {
+      "t": 195268,
+      "scenario": "12-refusal-reply-lost",
+      "event": "RESULT",
+      "explanationShown": true,
+      "unconfirmedShown": false,
+      "rowStillQueued": 1,
+      "automaticRepeats": 0
+    },
+    {
+      "t": 195270,
+      "scenario": "12-refusal-reply-lost",
+      "event": "command released",
+      "id": "refusal-lost"
+    },
+    {
+      "t": 195451,
+      "scenario": "12-refusal-reply-lost",
+      "event": "model request",
+      "report": "refusal-lost",
+      "corrections": [],
+      "commandResults": [
+        "command finished"
+      ]
+    },
+    {
+      "t": 195829,
+      "scenario": "12-refusal-reply-lost",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-24",
+      "inputRunIds": [
+        "run-8"
+      ]
+    },
+    {
+      "t": 195899,
+      "scenario": "12-refusal-reply-lost",
+      "event": "Gateway reports the waiting message",
+      "run": "run-8",
+      "state": "queued"
+    },
+    {
+      "t": 195900,
+      "scenario": "12-refusal-reply-lost",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-24",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-8",
+          "state": "pending"
+        }
+      ]
+    },
+    {
+      "t": 196769,
+      "scenario": "12-refusal-reply-lost",
+      "event": "model request",
+      "report": "refusal-lost",
+      "corrections": [
+        "(note A)"
+      ],
+      "commandResults": [
+        "command finished"
+      ]
+    },
+    {
+      "t": 198885,
+      "scenario": "12-refusal-reply-lost",
+      "event": "RESULT",
+      "noteAfterDelivery": false
+    },
+    {
+      "t": 202637,
+      "scenario": "18-answered-while-history-fails",
+      "event": "page opens a Gateway connection"
+    },
+    {
+      "t": 203945,
+      "scenario": "18-answered-while-history-fails",
+      "event": "rpc request",
+      "method": "chat.send",
+      "request": "req-25",
+      "run": "run-9"
+    },
+    {
+      "t": 203981,
+      "scenario": "18-answered-while-history-fails",
+      "event": "user sends",
+      "text": "Build the monthly report. [report no-history]"
+    },
+    {
+      "t": 204108,
+      "scenario": "18-answered-while-history-fails",
+      "event": "rpc response",
+      "method": "chat.send",
+      "request": "req-25",
+      "ok": true
+    },
+    {
+      "t": 204161,
+      "scenario": "18-answered-while-history-fails",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-26",
+      "inputRunIds": [
+        "run-9"
+      ]
+    },
+    {
+      "t": 204319,
+      "scenario": "18-answered-while-history-fails",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-26",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-9",
+          "state": "consumed"
+        }
+      ]
+    },
+    {
+      "t": 206067,
+      "scenario": "18-answered-while-history-fails",
+      "event": "model request",
+      "report": "no-history",
+      "corrections": [],
+      "commandResults": []
+    },
+    {
+      "t": 206923,
+      "scenario": "18-answered-while-history-fails",
+      "event": "a second client queues a message on the Gateway",
+      "text": "Use metric units. (note A)"
+    },
+    {
+      "t": 211570,
+      "scenario": "18-answered-while-history-fails",
+      "event": "Gateway reports the waiting message",
+      "run": "run-10",
+      "state": "queued"
+    },
+    {
+      "t": 211710,
+      "scenario": "18-answered-while-history-fails",
+      "event": "Gateway reports the waiting message",
+      "run": "run-10",
+      "state": "queued",
+      "queued": true
+    },
+    {
+      "t": 213169,
+      "scenario": "18-answered-while-history-fails",
+      "event": "rpc request",
+      "method": "chat.steerNow",
+      "request": "req-27",
+      "run": "run-10",
+      "retryQueued": true
+    },
+    {
+      "t": 213185,
+      "scenario": "18-answered-while-history-fails",
+      "event": "user clicks Steer on the queue row",
+      "text": "(note A)"
+    },
+    {
+      "t": 213204,
+      "scenario": "18-answered-while-history-fails",
+      "event": "rpc response",
+      "method": "chat.steerNow",
+      "request": "req-27",
+      "ok": true,
+      "payload": {
+        "status": "queued",
+        "reason": "incompatible"
+      }
+    },
+    {
+      "t": 213238,
+      "scenario": "18-answered-while-history-fails",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-28",
+      "inputRunIds": [
+        "run-10"
+      ]
+    },
+    {
+      "t": 213238,
+      "scenario": "18-answered-while-history-fails",
+      "event": "history read fails (written by the proxy)",
+      "request": "req-28"
+    },
+    {
+      "t": 213278,
+      "scenario": "18-answered-while-history-fails",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-29",
+      "inputRunIds": [
+        "run-10"
+      ]
+    },
+    {
+      "t": 213278,
+      "scenario": "18-answered-while-history-fails",
+      "event": "history read fails (written by the proxy)",
+      "request": "req-29"
+    },
+    {
+      "t": 218266,
+      "scenario": "18-answered-while-history-fails",
+      "event": "screenshot",
+      "file": "18-answered-while-history-fails.png"
+    },
+    {
+      "t": 218288,
+      "scenario": "18-answered-while-history-fails",
+      "event": "RESULT",
+      "noteShown": true,
+      "steerButton": 0,
+      "steerRequests": 1
+    },
+    {
+      "t": 218289,
+      "scenario": "18-answered-while-history-fails",
+      "event": "command released",
+      "id": "no-history"
+    },
+    {
+      "t": 218497,
+      "scenario": "18-answered-while-history-fails",
+      "event": "model request",
+      "report": "no-history",
+      "corrections": [],
+      "commandResults": [
+        "command finished"
+      ]
+    },
+    {
+      "t": 218819,
+      "scenario": "18-answered-while-history-fails",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-30",
+      "inputRunIds": [
+        "run-10"
+      ]
+    },
+    {
+      "t": 219074,
+      "scenario": "18-answered-while-history-fails",
+      "event": "Gateway reports the waiting message",
+      "run": "run-10",
+      "state": "queued"
+    },
+    {
+      "t": 219074,
+      "scenario": "18-answered-while-history-fails",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-30",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-10",
+          "state": "pending"
+        }
+      ]
+    },
+    {
+      "t": 219117,
+      "scenario": "18-answered-while-history-fails",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-31",
+      "inputRunIds": [
+        "run-10"
+      ]
+    },
+    {
+      "t": 219314,
+      "scenario": "18-answered-while-history-fails",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-31",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-10",
+          "state": "consumed"
+        }
+      ]
+    },
+    {
+      "t": 219363,
+      "scenario": "18-answered-while-history-fails",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-32",
+      "inputRunIds": [
+        "run-10"
+      ]
+    },
+    {
+      "t": 219449,
+      "scenario": "18-answered-while-history-fails",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-32",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-10",
+          "state": "consumed"
+        }
+      ]
+    },
+    {
+      "t": 219500,
+      "scenario": "18-answered-while-history-fails",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-33",
+      "inputRunIds": [
+        "run-10"
+      ]
+    },
+    {
+      "t": 219580,
+      "scenario": "18-answered-while-history-fails",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-33",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-10",
+          "state": "consumed"
+        }
+      ]
+    },
+    {
+      "t": 220060,
+      "scenario": "18-answered-while-history-fails",
+      "event": "model request",
+      "report": "no-history",
+      "corrections": [
+        "(note A)"
+      ],
+      "commandResults": [
+        "command finished"
+      ]
+    },
+    {
+      "t": 222240,
+      "scenario": "18-answered-while-history-fails",
+      "event": "RESULT",
+      "noteAfterDelivery": false,
+      "modelRequests": [
+        {
+          "id": "no-history",
+          "corrections": [],
+          "outputs": []
+        },
+        {
+          "id": "no-history",
+          "corrections": [],
+          "outputs": [
+            "command finished"
+          ]
+        },
+        {
+          "id": "no-history",
+          "corrections": [
+            "(note A)"
+          ],
+          "outputs": [
+            "command finished"
+          ]
+        }
+      ]
+    },
+    {
+      "t": 225617,
+      "scenario": "16-two-refusals",
+      "event": "page opens a Gateway connection"
+    },
+    {
+      "t": 226780,
+      "scenario": "16-two-refusals",
+      "event": "rpc request",
+      "method": "chat.send",
+      "request": "req-34",
+      "run": "run-11"
+    },
+    {
+      "t": 226815,
+      "scenario": "16-two-refusals",
+      "event": "user sends",
+      "text": "Build the monthly report. [report two-notes]"
+    },
+    {
+      "t": 226976,
+      "scenario": "16-two-refusals",
+      "event": "rpc response",
+      "method": "chat.send",
+      "request": "req-34",
+      "ok": true
+    },
+    {
+      "t": 227032,
+      "scenario": "16-two-refusals",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-35",
+      "inputRunIds": [
+        "run-11"
+      ]
+    },
+    {
+      "t": 227218,
+      "scenario": "16-two-refusals",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-35",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-11",
+          "state": "consumed"
+        }
+      ]
+    },
+    {
+      "t": 228859,
+      "scenario": "16-two-refusals",
+      "event": "model request",
+      "report": "two-notes",
+      "corrections": [],
+      "commandResults": []
+    },
+    {
+      "t": 229762,
+      "scenario": "16-two-refusals",
+      "event": "a second client queues a message on the Gateway",
+      "text": "Use metric units. (note A)"
+    },
+    {
+      "t": 238256,
+      "scenario": "16-two-refusals",
+      "event": "Gateway reports the waiting message",
+      "run": "run-12",
+      "state": "queued"
+    },
+    {
+      "t": 238541,
+      "scenario": "16-two-refusals",
+      "event": "Gateway reports the waiting message",
+      "run": "run-12",
+      "state": "queued",
+      "queued": true
+    },
+    {
+      "t": 239846,
+      "scenario": "16-two-refusals",
+      "event": "a second client queues a message on the Gateway",
+      "text": "Add a chart. (note B)"
+    },
+    {
+      "t": 245142,
+      "scenario": "16-two-refusals",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-36",
+      "inputRunIds": [
+        "run-12"
+      ]
+    },
+    {
+      "t": 245250,
+      "scenario": "16-two-refusals",
+      "event": "Gateway reports the waiting message",
+      "run": "run-13",
+      "state": "queued"
+    },
+    {
+      "t": 245250,
+      "scenario": "16-two-refusals",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-36",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-12",
+          "state": "pending",
+          "queued": true
+        }
+      ]
+    },
+    {
+      "t": 245449,
+      "scenario": "16-two-refusals",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-37",
+      "inputRunIds": [
+        "run-12"
+      ]
+    },
+    {
+      "t": 245609,
+      "scenario": "16-two-refusals",
+      "event": "Gateway reports the waiting message",
+      "run": "run-13",
+      "state": "queued",
+      "queued": true
+    },
+    {
+      "t": 245609,
+      "scenario": "16-two-refusals",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-37",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-12",
+          "state": "pending",
+          "queued": true
+        }
+      ]
+    },
+    {
+      "t": 245646,
+      "scenario": "16-two-refusals",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-38",
+      "inputRunIds": [
+        "run-12"
+      ]
+    },
+    {
+      "t": 245723,
+      "scenario": "16-two-refusals",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-38",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-12",
+          "state": "pending",
+          "queued": true
+        }
+      ]
+    },
+    {
+      "t": 246824,
+      "scenario": "16-two-refusals",
+      "event": "a second client queues a message on the Gateway",
+      "text": "Use blue. (note C)"
+    },
+    {
+      "t": 253722,
+      "scenario": "16-two-refusals",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-39",
+      "inputRunIds": [
+        "run-13",
+        "run-12"
+      ]
+    },
+    {
+      "t": 253794,
+      "scenario": "16-two-refusals",
+      "event": "Gateway reports the waiting message",
+      "run": "run-14",
+      "state": "queued"
+    },
+    {
+      "t": 253794,
+      "scenario": "16-two-refusals",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-39",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-12",
+          "state": "pending",
+          "queued": true
+        },
+        {
+          "run": "run-13",
+          "state": "pending",
+          "queued": true
+        }
+      ]
+    },
+    {
+      "t": 253972,
+      "scenario": "16-two-refusals",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-40",
+      "inputRunIds": [
+        "run-13",
+        "run-12"
+      ]
+    },
+    {
+      "t": 254095,
+      "scenario": "16-two-refusals",
+      "event": "Gateway reports the waiting message",
+      "run": "run-14",
+      "state": "queued",
+      "queued": true
+    },
+    {
+      "t": 254095,
+      "scenario": "16-two-refusals",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-40",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-12",
+          "state": "pending",
+          "queued": true
+        },
+        {
+          "run": "run-13",
+          "state": "pending",
+          "queued": true
+        }
+      ]
+    },
+    {
+      "t": 254147,
+      "scenario": "16-two-refusals",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-41",
+      "inputRunIds": [
+        "run-13",
+        "run-12"
+      ]
+    },
+    {
+      "t": 254257,
+      "scenario": "16-two-refusals",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-41",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-12",
+          "state": "pending",
+          "queued": true
+        },
+        {
+          "run": "run-13",
+          "state": "pending",
+          "queued": true
+        }
+      ]
+    },
+    {
+      "t": 255462,
+      "scenario": "16-two-refusals",
+      "event": "rpc request",
+      "method": "chat.steerNow",
+      "request": "req-42",
+      "run": "run-12",
+      "retryQueued": true
+    },
+    {
+      "t": 255497,
+      "scenario": "16-two-refusals",
+      "event": "user clicks Steer on the queue row",
+      "text": "(note A)"
+    },
+    {
+      "t": 255553,
+      "scenario": "16-two-refusals",
+      "event": "rpc response",
+      "method": "chat.steerNow",
+      "request": "req-42",
+      "ok": true,
+      "payload": {
+        "status": "queued",
+        "reason": "incompatible"
+      }
+    },
+    {
+      "t": 255618,
+      "scenario": "16-two-refusals",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-43",
+      "inputRunIds": [
+        "run-13",
+        "run-14",
+        "run-12"
+      ]
+    },
+    {
+      "t": 255660,
+      "scenario": "16-two-refusals",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-44",
+      "inputRunIds": [
+        "run-13",
+        "run-14",
+        "run-12"
+      ]
+    },
+    {
+      "t": 255678,
+      "scenario": "16-two-refusals",
+      "event": "Gateway reports the waiting message",
+      "run": "run-12",
+      "state": "queued",
+      "queued": true,
+      "steerOutcome": {
+        "status": "queued",
+        "reason": "incompatible"
+      }
+    },
+    {
+      "t": 255679,
+      "scenario": "16-two-refusals",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-43",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-12",
+          "state": "pending",
+          "queued": true
+        },
+        {
+          "run": "run-13",
+          "state": "pending",
+          "queued": true
+        },
+        {
+          "run": "run-14",
+          "state": "pending",
+          "queued": true
+        }
+      ]
+    },
+    {
+      "t": 255742,
+      "scenario": "16-two-refusals",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-44",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-12",
+          "state": "pending",
+          "queued": true
+        },
+        {
+          "run": "run-13",
+          "state": "pending",
+          "queued": true
+        },
+        {
+          "run": "run-14",
+          "state": "pending",
+          "queued": true
+        }
+      ]
+    },
+    {
+      "t": 258031,
+      "scenario": "16-two-refusals",
+      "event": "rpc request",
+      "method": "chat.steerNow",
+      "request": "req-45",
+      "run": "run-13",
+      "retryQueued": true
+    },
+    {
+      "t": 258058,
+      "scenario": "16-two-refusals",
+      "event": "user clicks Steer on the queue row",
+      "text": "(note B)"
+    },
+    {
+      "t": 258086,
+      "scenario": "16-two-refusals",
+      "event": "rpc response",
+      "method": "chat.steerNow",
+      "request": "req-45",
+      "ok": true,
+      "payload": {
+        "status": "queued",
+        "reason": "incompatible"
+      }
+    },
+    {
+      "t": 258106,
+      "scenario": "16-two-refusals",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-46",
+      "inputRunIds": [
+        "run-13",
+        "run-14",
+        "run-12"
+      ]
+    },
+    {
+      "t": 258159,
+      "scenario": "16-two-refusals",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-47",
+      "inputRunIds": [
+        "run-13",
+        "run-14",
+        "run-12"
+      ]
+    },
+    {
+      "t": 258199,
+      "scenario": "16-two-refusals",
+      "event": "Gateway reports the waiting message",
+      "run": "run-13",
+      "state": "queued",
+      "queued": true,
+      "steerOutcome": {
+        "status": "queued",
+        "reason": "incompatible"
+      }
+    },
+    {
+      "t": 258199,
+      "scenario": "16-two-refusals",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-46",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-12",
+          "state": "pending",
+          "queued": true
+        },
+        {
+          "run": "run-13",
+          "state": "pending",
+          "queued": true
+        },
+        {
+          "run": "run-14",
+          "state": "pending",
+          "queued": true
+        }
+      ]
+    },
+    {
+      "t": 258234,
+      "scenario": "16-two-refusals",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-47",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-12",
+          "state": "pending",
+          "queued": true
+        },
+        {
+          "run": "run-13",
+          "state": "pending",
+          "queued": true
+        },
+        {
+          "run": "run-14",
+          "state": "pending",
+          "queued": true
+        }
+      ]
+    },
+    {
+      "t": 260602,
+      "scenario": "16-two-refusals",
+      "event": "rpc request",
+      "method": "chat.steerNow",
+      "request": "req-48",
+      "run": "run-14",
+      "retryQueued": true
+    },
+    {
+      "t": 260635,
+      "scenario": "16-two-refusals",
+      "event": "user clicks Steer on the queue row",
+      "text": "(note C)"
+    },
+    {
+      "t": 260668,
+      "scenario": "16-two-refusals",
+      "event": "rpc response",
+      "method": "chat.steerNow",
+      "request": "req-48",
+      "ok": true,
+      "payload": {
+        "status": "queued",
+        "reason": "incompatible"
+      }
+    },
+    {
+      "t": 260687,
+      "scenario": "16-two-refusals",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-49",
+      "inputRunIds": [
+        "run-13",
+        "run-14",
+        "run-12"
+      ]
+    },
+    {
+      "t": 260718,
+      "scenario": "16-two-refusals",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-50",
+      "inputRunIds": [
+        "run-13",
+        "run-14",
+        "run-12"
+      ]
+    },
+    {
+      "t": 260788,
+      "scenario": "16-two-refusals",
+      "event": "Gateway reports the waiting message",
+      "run": "run-14",
+      "state": "queued",
+      "queued": true,
+      "steerOutcome": {
+        "status": "queued",
+        "reason": "incompatible"
+      }
+    },
+    {
+      "t": 260788,
+      "scenario": "16-two-refusals",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-50",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-12",
+          "state": "pending",
+          "queued": true
+        },
+        {
+          "run": "run-13",
+          "state": "pending",
+          "queued": true
+        },
+        {
+          "run": "run-14",
+          "state": "pending",
+          "queued": true
+        }
+      ]
+    },
+    {
+      "t": 260845,
+      "scenario": "16-two-refusals",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-49",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-12",
+          "state": "pending",
+          "queued": true
+        },
+        {
+          "run": "run-13",
+          "state": "pending",
+          "queued": true
+        },
+        {
+          "run": "run-14",
+          "state": "pending",
+          "queued": true
+        }
+      ]
+    },
+    {
+      "t": 263209,
+      "scenario": "16-two-refusals",
+      "event": "screenshot",
+      "file": "16a-three-refused-messages.png"
+    },
+    {
+      "t": 263289,
+      "scenario": "16-two-refusals",
+      "event": "user removes the first message"
+    },
+    {
+      "t": 263430,
+      "scenario": "16-two-refusals",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-51",
+      "inputRunIds": [
+        "run-13",
+        "run-14",
+        "run-12"
+      ]
+    },
+    {
+      "t": 263557,
+      "scenario": "16-two-refusals",
+      "event": "Gateway reports the waiting message",
+      "run": "run-12",
+      "state": "cancelled"
+    },
+    {
+      "t": 263557,
+      "scenario": "16-two-refusals",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-51",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-12",
+          "state": "pending",
+          "cancelled": true
+        },
+        {
+          "run": "run-13",
+          "state": "pending",
+          "queued": true
+        },
+        {
+          "run": "run-14",
+          "state": "pending",
+          "queued": true
+        }
+      ]
+    },
+    {
+      "t": 263615,
+      "scenario": "16-two-refusals",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-52",
+      "inputRunIds": [
+        "run-13",
+        "run-14",
+        "run-12"
+      ]
+    },
+    {
+      "t": 263668,
+      "scenario": "16-two-refusals",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-52",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-12",
+          "state": "pending",
+          "cancelled": true
+        },
+        {
+          "run": "run-13",
+          "state": "pending",
+          "queued": true
+        },
+        {
+          "run": "run-14",
+          "state": "pending",
+          "queued": true
+        }
+      ]
+    },
+    {
+      "t": 265839,
+      "scenario": "16-two-refusals",
+      "event": "screenshot",
+      "file": "16b-first-message-removed.png"
+    },
+    {
+      "t": 265839,
+      "scenario": "16-two-refusals",
+      "event": "RESULT",
+      "notes": 3,
+      "notesAfterRemovingOne": 2
+    },
+    {
+      "t": 265840,
+      "scenario": "16-two-refusals",
+      "event": "command released",
+      "id": "two-notes"
+    },
+    {
+      "t": 266002,
+      "scenario": "16-two-refusals",
+      "event": "model request",
+      "report": "two-notes",
+      "corrections": [],
+      "commandResults": [
+        "command finished"
+      ]
+    },
+    {
+      "t": 266170,
+      "scenario": "16-two-refusals",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-53",
+      "inputRunIds": [
+        "run-13",
+        "run-14"
+      ]
+    },
+    {
+      "t": 266269,
+      "scenario": "16-two-refusals",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-53",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-14",
+          "state": "pending",
+          "queued": true
+        },
+        {
+          "run": "run-13",
+          "state": "consumed"
+        }
+      ]
+    },
+    {
+      "t": 266316,
+      "scenario": "16-two-refusals",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-54",
+      "inputRunIds": [
+        "run-13",
+        "run-14"
+      ]
+    },
+    {
+      "t": 266432,
+      "scenario": "16-two-refusals",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-54",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-14",
+          "state": "pending",
+          "queued": true
+        },
+        {
+          "run": "run-13",
+          "state": "consumed"
+        }
+      ]
+    },
+    {
+      "t": 266455,
+      "scenario": "16-two-refusals",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-55",
+      "inputRunIds": [
+        "run-13",
+        "run-14"
+      ]
+    },
+    {
+      "t": 266481,
+      "scenario": "16-two-refusals",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-55",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-14",
+          "state": "pending",
+          "queued": true
+        },
+        {
+          "run": "run-13",
+          "state": "consumed"
+        }
+      ]
+    },
+    {
+      "t": 266667,
+      "scenario": "16-two-refusals",
+      "event": "model request",
+      "report": "two-notes",
+      "corrections": [
+        "(note B)"
+      ],
+      "commandResults": [
+        "command finished"
+      ]
+    },
+    {
+      "t": 266936,
+      "scenario": "16-two-refusals",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-56",
+      "inputRunIds": [
+        "run-14"
+      ]
+    },
+    {
+      "t": 267055,
+      "scenario": "16-two-refusals",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-56",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-14",
+          "state": "consumed"
+        }
+      ]
+    },
+    {
+      "t": 267080,
+      "scenario": "16-two-refusals",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-57",
+      "inputRunIds": [
+        "run-14"
+      ]
+    },
+    {
+      "t": 267144,
+      "scenario": "16-two-refusals",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-57",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-14",
+          "state": "consumed"
+        }
+      ]
+    },
+    {
+      "t": 267161,
+      "scenario": "16-two-refusals",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-58",
+      "inputRunIds": [
+        "run-14"
+      ]
+    },
+    {
+      "t": 267233,
+      "scenario": "16-two-refusals",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-58",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-14",
+          "state": "consumed"
+        }
+      ]
+    },
+    {
+      "t": 267257,
+      "scenario": "16-two-refusals",
+      "event": "model request",
+      "report": "two-notes",
+      "corrections": [
+        "(note B)",
+        "(note C)"
+      ],
+      "commandResults": [
+        "command finished"
+      ]
+    },
+    {
+      "t": 270426,
+      "scenario": "16-two-refusals",
+      "event": "screenshot",
+      "file": "16c-delivered.png"
+    },
+    {
+      "t": 270430,
+      "scenario": "16-two-refusals",
+      "event": "RESULT",
+      "notesAfterDelivery": 0,
+      "modelRequests": [
+        {
+          "id": "two-notes",
+          "corrections": [],
+          "outputs": []
+        },
+        {
+          "id": "two-notes",
+          "corrections": [],
+          "outputs": [
+            "command finished"
+          ]
+        },
+        {
+          "id": "two-notes",
+          "corrections": [
+            "(note B)"
+          ],
+          "outputs": [
+            "command finished"
+          ]
+        },
+        {
+          "id": "two-notes",
+          "corrections": [
+            "(note B)",
+            "(note C)"
+          ],
+          "outputs": [
+            "command finished"
+          ]
+        }
+      ]
+    },
+    {
+      "t": 271052,
+      "scenario": "16-two-refusals",
+      "event": "stopped",
+      "gatewayChildLeft": false
+    }
+  ]
+}
