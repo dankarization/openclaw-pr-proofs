@@ -1,0 +1,492 @@
+// Runs one isolated Gateway + built Control UI + scripted loopback model and records what a person sees.
+// Usage: node --import ./scripts/tsx.mjs .artifacts/proof-230609/driver.mts <label> <outDir> [scenario,...]
+import { execFileSync } from "node:child_process";
+import { randomUUID } from "node:crypto";
+import fs from "node:fs";
+import http from "node:http";
+import path from "node:path";
+import { chromium, type Page, type WebSocketRoute } from "playwright";
+import { createOpenClawTestInstance } from "../../test/helpers/openclaw-test-instance.ts";
+import { writeOpenAiResponsesSse, writeOpenAiResponsesText } from "../../test/helpers/openai-responses-sse.ts";
+import { waitForControlUiGatewayReady } from "../../ui/src/test-helpers/control-ui-e2e-readiness.ts";
+import { controlUiSessionUrl } from "../../ui/src/test-helpers/control-ui-e2e-session-urls.ts";
+import { ControlUiWebSocketFrames } from "../../ui/src/test-helpers/control-ui-websocket-frames.ts";
+
+const [label = "repair", outRoot = "F:/oc-proofs/230609", only] = process.argv.slice(2);
+const wanted = only ? new Set(only.split(",")) : undefined;
+const out = path.join(outRoot, label);
+fs.mkdirSync(out, { recursive: true });
+const commit = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+const started = Date.now();
+type Event = { t: number; scenario: string; event: string; [key: string]: unknown };
+const trace: Event[] = [];
+const results: Record<string, unknown>[] = [];
+let scenario = "setup";
+const aliases = new Map<string, string>();
+const alias = (kind: string, value: unknown) => {
+  if (typeof value !== "string" || !value) return undefined;
+  const key = `${kind}:${value}`;
+  if (!aliases.has(key)) aliases.set(key, `${kind}-${[...aliases.keys()].filter((k) => k.startsWith(`${kind}:`)).length + 1}`);
+  return aliases.get(key);
+};
+const log = (event: string, fields: Record<string, unknown> = {}) => {
+  trace.push({ t: Date.now() - started, scenario, event, ...fields });
+  console.log(`[${((Date.now() - started) / 1000).toFixed(1)}s] ${scenario}: ${event} ${JSON.stringify(fields)}`);
+};
+const until = async (what: string, check: () => unknown, timeout = 240_000) => {
+  const end = Date.now() + timeout;
+  while (Date.now() < end) {
+    if (await check()) return;
+    await sleep(100);
+  }
+  throw new Error(`Timed out waiting for ${what}`);
+};
+
+const holds = path.join(out, `.holds-${process.pid}`);
+fs.mkdirSync(holds, { recursive: true });
+const holdScript = path.join(holds, "report.cjs");
+fs.writeFileSync(
+  holdScript,
+  `const fs=require("fs"),p=require("path");const id=process.argv[2];const f=(x)=>p.join(__dirname,id+x);
+fs.writeFileSync(f(".started"),"");console.log("Report "+id+" is running.");
+const timer=setInterval(()=>{if(fs.existsSync(f(".release"))){clearInterval(timer);console.log("Report "+id+" finished with 42 rows.");fs.writeFileSync(f(".finished"),"");}},100);`,
+);
+const hold = (id: string) => ({
+  started: () => fs.existsSync(path.join(holds, `${id}.started`)),
+  finished: () => fs.existsSync(path.join(holds, `${id}.finished`)),
+  release: () => { fs.writeFileSync(path.join(holds, `${id}.release`), ""); log("command released", { id }); },
+});
+
+type Item = { type?: string; role?: string; content?: unknown; output?: unknown; call_id?: string };
+const textOf = (value: unknown): string => typeof value === "string" ? value : JSON.stringify(value ?? "");
+const modelRequests: { id: string; corrections: string[]; outputs: string[] }[] = [];
+const model = http.createServer(async (request, response) => {
+  if (request.method !== "POST" || !request.url?.startsWith("/v1/responses")) {
+    request.resume();
+    response.writeHead(404).end();
+    return;
+  }
+  const chunks: Buffer[] = [];
+  for await (const chunk of request) chunks.push(Buffer.from(chunk));
+  const input: Item[] = JSON.parse(Buffer.concat(chunks).toString("utf8")).input ?? [];
+  const joined = input.map((item) => textOf(item.content ?? item.output)).join("\n");
+  const id = /\[report ([a-z0-9-]+)\]/u.exec(joined)?.[1] ?? "none";
+  const corrections = input.filter((item) => item.role === "user").flatMap((item) => textOf(item.content).match(/\(note [A-Z]\)/gu) ?? []);
+  const outputs = input.filter((item) => item.type === "function_call_output").map((item) => {
+    const output = textOf(item.output);
+    return output.includes("finished with 42 rows") ? "command finished" : /Interrupted by a new message/u.test(output) ? "wait interrupted, command still running" : "other";
+  });
+  modelRequests.push({ id, corrections, outputs });
+  log("model request", { report: id, corrections, commandResults: outputs });
+  if (!input.some((item) => item.type === "function_call") && id !== "none") {
+    const item = { type: "function_call", id: `fc_${id}`, call_id: `call_${id}`, name: "exec", arguments: JSON.stringify({ command: `node "${holdScript.replaceAll("\\", "/")}" ${id}`, title: "Build the monthly report", yieldMs: 110_000, timeoutSeconds: 300, host: "gateway" }) };
+    writeOpenAiResponsesSse(response, [
+      { type: "response.output_item.added", output_index: 0, item: { ...item, arguments: "" } },
+      { type: "response.function_call_arguments.done", output_index: 0, item_id: item.id, arguments: item.arguments },
+      { type: "response.output_item.done", output_index: 0, item },
+      { type: "response.completed", response: { id: `r_${id}_${modelRequests.length}`, status: "completed", output: [item], usage: { input_tokens: 1, output_tokens: 1, total_tokens: 2 } } },
+    ]);
+    return;
+  }
+  const pauses = joined.match(/\[think (\d+)s\]/u);
+  if (pauses && corrections.length) await sleep(Number(pauses[1]) * 1_000);
+  writeOpenAiResponsesText(response, {
+    text: corrections.length ? `Understood. I read ${[...new Set(corrections)].join(" and ")}.` : "The report is ready.",
+    messageId: `m_${modelRequests.length}`,
+    responseId: `r_${modelRequests.length}`,
+  });
+});
+await new Promise<void>((resolve) => model.listen(0, "127.0.0.1", resolve));
+const modelPort = (model.address() as { port: number }).port;
+
+const instance = await createOpenClawTestInstance({
+  name: "proof-230609",
+  entrypoint: ["dist/index.js"],
+  startTimeoutMs: 1_800_000,
+  env: { OPENCLAW_TEST_MINIMAL_GATEWAY: undefined, VITEST: undefined },
+  config: {
+    update: { checkOnStart: false },
+    gateway: { controlUi: { enabled: true } },
+    cron: { enabled: false },
+    tools: { profile: "full", codeMode: false, toolSearch: false, exec: { host: "gateway", mode: "full", notifyOnExit: false } },
+    agents: {
+      ownership: "explicit",
+      defaults: { workspace: "${OPENCLAW_WORKSPACE_DIR}", model: "fixture/scripted", modelPolicy: { allow: ["fixture/*"] } },
+      // The second agent has no process tool, so its commands can't move to the background.
+      entries: { main: { identity: { name: "Report helper" } }, plain: { identity: { name: "Plain helper" }, tools: { deny: ["process"] } } },
+    },
+    models: {
+      catalogRefresh: { enabled: false },
+      providers: { fixture: { api: "openai-responses", apiKey: "synthetic-fixture-key", baseUrl: `http://127.0.0.1:${modelPort}/v1`, models: [{ id: "scripted", name: "Scripted model" }] } },
+    },
+    plugins: { allow: [] },
+  },
+});
+instance.env.OPENCLAW_WORKSPACE_DIR = instance.state.path("public-workspace");
+fs.mkdirSync(instance.env.OPENCLAW_WORKSPACE_DIR, { recursive: true });
+const cli = async (args: string[]) => {
+  const result = await instance.cli(args, { timeoutMs: 600_000 });
+  if (result.code !== 0) throw new Error(result.stderr);
+  return result.stdout;
+};
+
+// One rule may intercept the next chat.steerNow. Everything else passes through unchanged.
+type Rule = { kind: "cut-before-response" | "cut-before-request" | "foreign-session" | "late" } | { kind: "substitute"; payload: unknown };
+let rule: Rule | undefined;
+let deliverLate: (() => void) | undefined;
+let live: { send: (raw: string) => void } | undefined;
+const shown = new Map<string, string>();
+const observed: { method: string; params: Record<string, unknown> }[] = [];
+const tracked = new Set(["chat.send", "chat.steerNow", "chat.history"]);
+async function installProxy(page: Page) {
+  await page.routeWebSocket(/.*/u, (socket: WebSocketRoute) => {
+    const server = socket.connectToServer();
+    live = { send: (raw: string) => server.send(raw) };
+    log("page opens a Gateway connection");
+    const frames = new ControlUiWebSocketFrames();
+    const pending = new Map<string, { method: string; drop: boolean }>();
+    const cut = (why: string) => {
+      log("connection cut by the proxy", { why });
+      void server.close({ code: 1001, reason: "proof" });
+      void socket.close({ code: 1001, reason: "proof" });
+    };
+    socket.onMessage((raw) => {
+      frames.sent(raw);
+      const frame = JSON.parse(String(raw));
+      if (frame.type === "req" && (tracked.has(frame.method) || Array.isArray(frame.params?.inputRunIds))) {
+        const params = frame.params ?? {};
+        const steer = frame.method === "chat.steerNow";
+        const active = steer ? rule : undefined;
+        if (steer) rule = undefined;
+        observed.push({ method: frame.method, params });
+        const inputs = Array.isArray(params.inputRunIds) ? params.inputRunIds.map((id: string) => alias("run", id)) : undefined;
+        if (frame.method !== "chat.history" || inputs) {
+          log("rpc request", { method: frame.method, request: alias("req", frame.id), run: alias("run", params.runId ?? params.idempotencyKey), ...(params.queueMode ? { queueMode: params.queueMode } : {}), ...(params.retryQueued ? { retryQueued: true } : {}), ...(inputs ? { inputRunIds: inputs } : {}), ...(active ? { proxy: active.kind } : {}) });
+          pending.set(frame.id, { method: frame.method, drop: active?.kind === "cut-before-response" });
+        }
+        if (active?.kind === "cut-before-request") { cut("the request never reached the Gateway"); return; }
+        if (active?.kind === "substitute") {
+          log("rpc response (written by the proxy)", { request: alias("req", frame.id), payload: active.payload });
+          socket.send(JSON.stringify({ type: "res", id: frame.id, ok: true, payload: active.payload }));
+          return;
+        }
+        if (active?.kind === "late") {
+          log("the proxy holds the request back");
+          deliverLate = () => { log("the held request reaches the Gateway"); server.send(raw); };
+          return;
+        }
+        if (active?.kind === "foreign-session") {
+          server.send(JSON.stringify({ ...frame, params: { ...params, sessionKey: "agent:main:not-this-chat" } }));
+          return;
+        }
+      }
+      server.send(raw);
+    });
+    server.onMessage((raw) => {
+      const seen = frames.received(raw);
+      const text = seen?.complete ? seen.text : undefined;
+      const frame = text ? JSON.parse(text) : undefined; if (process.env.PROOF_DUMP && text && text.includes(process.env.PROOF_DUMP_ID ?? 'send-now-lost')) fs.appendFileSync(process.env.PROOF_DUMP, `${Date.now()} ${text}\n`);
+      if (frame?.type === "res" && String(frame.id).startsWith("proof-")) { log("Gateway accepted the queued message", { ok: frame.ok, error: frame.error }); return; }
+      const items = (frame?.payload?.pendingInputs ?? frame?.payload)?.items;
+      if (Array.isArray(items)) for (const item of items) {
+        if (!item?.runId) continue;
+        const state = JSON.stringify({ state: item.state, queued: item.queued, steerNow: item.steerNow, steerOutcome: item.steerOutcome });
+        if (shown.get(item.runId) === state) continue;
+        shown.set(item.runId, state);
+        log("Gateway reports the waiting message", { run: alias("run", item.runId), ...JSON.parse(state) });
+      }
+      const request = frame?.type === "res" ? pending.get(frame.id) : undefined;
+      if (request) {
+        pending.delete(frame.id);
+        const { payload } = frame;
+        log(request.drop ? "rpc response withheld by the proxy" : "rpc response", {
+          method: request.method, request: alias("req", frame.id), ok: frame.ok,
+          ...(frame.ok ? {} : { error: frame.error }),
+          ...(request.method === "chat.steerNow" ? { payload } : {}),
+          ...(request.method === "chat.history" && payload?.inputReceipts ? { inputReceipts: payload.inputReceipts.map((r: { runId: string; state: string; queued?: boolean; cancelled?: boolean }) => ({ run: alias("run", r.runId), state: r.state, queued: r.queued, cancelled: r.cancelled })) } : {}),
+        });
+        if (request.drop) { cut("the Gateway answered but the page never got it"); return; }
+      }
+      socket.send(raw);
+    });
+  });
+}
+
+const steerCalls = () => observed.filter(({ method }) => method === "chat.steerNow").length;
+const browser = await chromium.launch(process.env.PROOF_CHROME ? { executablePath: process.env.PROOF_CHROME } : {});
+let failed = false;
+try {
+  await instance.startGateway();
+  log("gateway ready", { commit });
+  const context = await browser.newContext({ viewport: { width: 1180, height: 760 }, colorScheme: "light", recordVideo: { dir: path.join(out, "video"), size: { width: 1180, height: 760 } } });
+  await context.addInitScript(() => {
+    localStorage.setItem("openclaw:control-ui:community-invite:v3", JSON.stringify({ dismissedAtMs: 1770000000000 }));
+  });
+  context.setDefaultTimeout(240_000);
+  const pairing = await context.newPage();
+  let raw = "";
+  await sleep(20_000);
+  for (let attempt = 1; !raw; attempt++) raw = await cli(["dashboard", "--json"]).catch((error) => { log("pairing link not ready", { attempt, error: String(error).slice(0, 300) }); if (attempt === 6) throw error; return ""; });
+  const handoff = JSON.parse(raw);
+  if (!handoff.browserUrl) throw new Error("no pairing link");
+  await pairing.goto(handoff.browserUrl);
+  await waitForControlUiGatewayReady(pairing, 300_000);
+  const script = await pairing.locator('script[type="module"][src]').first().getAttribute("src");
+  log("control ui", { bundle: script });
+  await pairing.close();
+  const baseUrl = `http://127.0.0.1:${instance.port}/`;
+
+  const open = async (id: string, mode: "steer" | "queue", options: { agentId?: string; before?: string } = {}) => {
+    const { agentId = "main" } = options;
+    const key = `agent:${agentId}:${id}`;
+    await cli(["gateway", "call", "sessions.create", "--json", "--timeout", "300000", "--params", JSON.stringify({ key, agentId, label: `Monthly report (${id})` })]);
+    const page = await context.newPage();
+    page.on("pageerror", (error) => log("page error", { message: String(error) }));
+    await installProxy(page);
+    await page.addInitScript((saved) => {
+      for (const name of Object.keys(localStorage)) {
+        if (!name.startsWith("openclaw.control.settings.v1")) continue;
+        localStorage.setItem(name, JSON.stringify({ ...JSON.parse(localStorage.getItem(name) ?? "{}"), chatFollowUpMode: saved }));
+      }
+    }, mode);
+    await page.goto(controlUiSessionUrl(baseUrl, key));
+    await waitForControlUiGatewayReady(page, 240_000);
+    const pane = page.locator("openclaw-chat-pane.chat-pane-cache__pane--active");
+    const composer = pane.getByRole("textbox", { name: "Chat composer", exact: true });
+    await composer.waitFor();
+    const send = async (text: string) => { await composer.fill(text); await composer.press("Enter"); log("user sends", { text }); };
+    const shot = async (name: string) => { await page.screenshot({ path: path.join(out, `${name}.png`) }); log("screenshot", { file: `${name}.png` }); };
+    if (options.before) { await send(options.before); await sleep(4_000); }
+    await send(`Build the monthly report. [report ${id}]`);
+    await until("command start", hold(id).started);
+    const queueHere = async (text: string) => {
+      log("the same person queues a message on the Gateway", { text });
+      live!.send(JSON.stringify({ type: "req", id: `proof-${randomUUID()}`, method: "chat.send", params: { sessionKey: key, message: text, queueMode: "followup", idempotencyKey: randomUUID() } }));
+      await pane.locator(".chat-queue__item", { hasText: text }).waitFor();
+      await sleep(1_500);
+    };
+    const sendQueued = async (text: string) => {
+      log("a second client queues a message on the Gateway", { text });
+      await cli(["gateway", "call", "chat.send", "--json", "--timeout", "300000", "--params", JSON.stringify({ sessionKey: key, message: text, queueMode: "followup", idempotencyKey: randomUUID() })]);
+      await pane.locator(".chat-queue__item", { hasText: text }).waitFor();
+      await sleep(1_500);
+    };
+    await pane.locator(".chat-tool-row, .chat-tool-card, .chat-activity-group, [class*=chat-tool]").first().waitFor({ timeout: 180_000 });
+    // Every status word the command card shows, sampled every 40 ms so that a short flash is caught too.
+    await page.evaluate(() => {
+      const seen: string[] = [];
+      (window as unknown as { proofLabels: string[] }).proofLabels = seen;
+      setInterval(() => {
+        const text = document.querySelector<HTMLElement>("openclaw-chat-pane.chat-pane-cache__pane--active")?.innerText ?? "";
+        const word = text.split("\n").map((line) => /\b(failed|interrupted)\b/iu.exec(line)?.[1]?.toLowerCase()).find(Boolean) ?? "no failure word";
+        if (seen.at(-1)?.split(" @")[0] !== word) {
+          const at = [...document.querySelectorAll<HTMLElement>("openclaw-chat-pane.chat-pane-cache__pane--active *")].filter((node) => !node.children.length && /\b(failed|interrupted)\b/iu.test(node.textContent ?? ""));
+          seen.push(`${word} @${Date.now()} ${at.map((node) => node.closest(".chat-activity-group, .chat-tool-msg-collapse")?.outerHTML ?? node.outerHTML).join("\n").slice(0, 2500)}`);
+        }
+      }, 40);
+    });
+    const labels = async () => { const all = await page.evaluate(() => (window as unknown as { proofLabels: string[] }).proofLabels); if (process.env.PROOF_DUMP) fs.appendFileSync(process.env.PROOF_DUMP, `LABELS ${JSON.stringify(all)}\n`); return all.map((word) => word.split(" @")[0]!); };
+    return { page, pane, labels, composer, send, sendQueued, queueHere, shot, command: hold(id), requests: () => modelRequests.filter((request) => request.id === id) };
+  };
+  type Chat = Awaited<ReturnType<typeof open>>;
+  const queueRow = (chat: Chat, text: string) => chat.pane.locator(".chat-queue__item", { hasText: text });
+  const steerRow = async (chat: Chat, text: string) => { await queueRow(chat, text).locator(".chat-queue__steer").click(); log("user clicks Steer on the queue row", { text }); };
+  const visibleText = async (chat: Chat) => (await chat.pane.innerText()).replace(/\s+/gu, " ");
+  const seesNote = async (chat: Chat, text: string) => (await visibleText(chat)).includes(text);
+  const record = (facts: Record<string, unknown>) => { results.push({ scenario, ...facts }); log("RESULT", facts); };
+  const run = async (name: string, body: () => Promise<void>) => {
+    if (wanted && !wanted.has(name)) return;
+    scenario = name;
+    rule = undefined;
+    try { await body(); } catch (error) { failed = true; record({ error: String(error).slice(0, 600) }); }
+  };
+  const repaired = label !== "main";
+  const QUEUED = "The message remains queued and hasn’t joined the current reply.";
+  const ENDED = "The reply ended before the message could join it.";
+  const NO_RUN = "There is no active reply to guide.";
+  const UNSURE = "Couldn’t confirm whether this message joined the reply.";
+
+  await run("3-queue-row-steer-waits", async () => {
+    const chat = await open("queue-steer", "queue");
+    await chat.queueHere("Use metric units. (note A)");
+    await queueRow(chat, "(note A)").waitFor();
+    await steerRow(chat, "(note A)");
+    await sleep(6_000);
+    const before = chat.requests().length;
+    await chat.shot("3a-queue-row-steer-while-command-runs");
+    chat.command.release();
+    await until("reply", () => seesNote(chat, "Understood. I read (note A)."));
+    await chat.shot("3b-after-command-finished");
+    record({ modelRequestsWhileCommandRan: before, nextModelRequest: chat.requests().at(1) });
+    await chat.page.close();
+  });
+
+  for (const [name, id, kind] of [
+    ["4-queued-retry-response-lost", "queue-lost", "cut-before-response"],
+    ["9-queued-retry-request-lost", "queue-unsent", "cut-before-request"],
+  ] as const) await run(name, async () => {
+    const chat = await open(id, "queue");
+    await chat.queueHere("Use metric units. (note A)");
+    const from = observed.length;
+    rule = { kind };
+    await steerRow(chat, "(note A)");
+    const steers = () => observed.slice(from).filter(({ method }) => method === "chat.steerNow");
+    await until("steer request", () => steers().length);
+    const { runId } = steers()[0]!.params;
+    const asked = () => observed.slice(from).filter(({ method, params }) => method !== "chat.steerNow" && Array.isArray(params.inputRunIds) && params.inputRunIds.includes(runId)).length;
+    await sleep(12_000);
+    const prefix = name.slice(0, 1);
+    await chat.shot(`${prefix}a-after-reconnect`);
+    const seen = { note: await seesNote(chat, UNSURE), steering: await seesNote(chat, "Steering…"), queuedRow: await queueRow(chat, "(note A)").count() };
+    chat.command.release();
+    await until("reply", () => seesNote(chat, "Understood. I read (note A)."));
+    await sleep(1_500);
+    await chat.shot(`${prefix}b-settled`);
+    record({ gatewayGotTheRequest: kind === "cut-before-response", afterReconnect: seen, steerRequests: steers().length, historyReadsNamingTheRun: asked(), noteAfterDelivery: await seesNote(chat, UNSURE), requestsThatCarriedTheMessage: chat.requests().filter(({ corrections }) => corrections.includes("(note A)")).length, copiesInLastRequest: chat.requests().at(-1)?.corrections.length });
+    await chat.page.close();
+  });
+
+  await run("6-gateway-refusal", async () => {
+    const chat = await open("refused", "queue");
+    await chat.queueHere("Use metric units. (note A)");
+    await queueRow(chat, "(note A)").waitFor();
+    rule = { kind: "foreign-session" };
+    await steerRow(chat, "(note A)");
+    await sleep(4_000);
+    await chat.shot("6-gateway-refused-steer");
+    record({ noteShown: await seesNote(chat, UNSURE), rowStillQueued: await queueRow(chat, "(note A)").count() });
+    chat.command.release();
+    await until("reply", () => seesNote(chat, "Understood. I read (note A)."));
+    await chat.page.close();
+  });
+
+  await run("8-other-sender-refused", async () => {
+    const chat = await open("other-sender", "queue");
+    await chat.sendQueued("Use metric units. (note A)");
+    await steerRow(chat, "(note A)");
+    await sleep(4_000);
+    await chat.shot("8-gateway-says-incompatible");
+    record({ noteShown: await seesNote(chat, QUEUED), rowStillQueued: await queueRow(chat, "(note A)").count() });
+    chat.command.release();
+    await until("reply", () => seesNote(chat, "Understood. I read (note A)."));
+    await sleep(2_000);
+    record({ noteAfterDelivery: await seesNote(chat, QUEUED) });
+    await chat.page.close();
+  });
+
+  await run("7-refusals-stay-with-their-message", async () => {
+    const chat = await open("reasons", "queue");
+    for (const text of ["Use metric units. (note A)", "Add a chart. (note B)"]) await chat.queueHere(text);
+    const seen: Record<string, boolean> = {};
+    for (const [reason, row, note] of [["busy", "(note A)", QUEUED], ["incompatible", "(note A)", QUEUED], ["no_active_run", "(note A)", NO_RUN], ["target_ended", "(note A)", ENDED]] as const) {
+      rule = { kind: "substitute", payload: { status: "queued", reason } };
+      await steerRow(chat, row);
+      await sleep(2_500);
+      await chat.shot(`7-${reason}`);
+      seen[reason] = await seesNote(chat, note);
+    }
+    await steerRow(chat, "(note B)");
+    await sleep(3_000);
+    await chat.shot("7-second-steer-keeps-first-note");
+    const kept = await seesNote(chat, ENDED);
+    await queueRow(chat, "(note A)").locator(".chat-queue__remove").click();
+    await sleep(2_500);
+    await chat.shot("7-cancelled-message-takes-its-note");
+    record({ noteShown: seen, firstNoteKeptWhileSecondSteers: kept, noteAfterCancel: await seesNote(chat, ENDED) });
+    chat.command.release();
+    await until("reply", () => seesNote(chat, "I read (note B)"));
+    await sleep(3_000);
+    record({ modelRequests: chat.requests() });
+    await chat.page.close();
+  });
+
+  await run("12-refusal-reply-lost", async () => {
+    const chat = await open("refusal-lost", "queue");
+    await chat.sendQueued("Use metric units. (note A)");
+    const from = steerCalls();
+    rule = { kind: "cut-before-response" };
+    await steerRow(chat, "(note A)");
+    await sleep(14_000);
+    await chat.shot("12-explanation-after-reconnect");
+    record({ explanationShown: await seesNote(chat, QUEUED), unconfirmedShown: await seesNote(chat, UNSURE), rowStillQueued: await queueRow(chat, "(note A)").count(), automaticRepeats: steerCalls() - from - 1 });
+    chat.command.release();
+    await until("reply", () => seesNote(chat, "Understood. I read (note A)."));
+    await sleep(2_000);
+    record({ noteAfterDelivery: await seesNote(chat, QUEUED) });
+    await chat.page.close();
+  });
+
+  await run("13-reply-stopped", async () => {
+    const chat = await open("stopped", "queue");
+    await chat.queueHere("Use metric units. [think 8s] (note A)");
+    await steerRow(chat, "(note A)");
+    await sleep(3_000);
+    await chat.pane.getByRole("button", { name: /^Stop/u }).first().click();
+    log("user clicks Stop");
+    await sleep(1_500);
+    await chat.shot("13a-right-after-stop");
+    await sleep(4_000);
+    record({ text: (await visibleText(chat)).slice(-500) });
+    chat.command.release();
+    await sleep(8_000);
+    await chat.shot("13b-later");
+    record({ modelRequests: chat.requests() });
+    await chat.page.close();
+  });
+
+  await run("15-late-request", async () => {
+    const chat = await open("late", "queue");
+    await chat.queueHere("Use metric units. [think 10s] (note A)");
+    rule = { kind: "late" };
+    await steerRow(chat, "(note A)");
+    chat.command.release();
+    await until("the message starts its own turn", () => chat.requests().some(({ corrections }) => corrections.length > 0));
+    await sleep(1_000);
+    deliverLate!();
+    await sleep(2_500);
+    await chat.shot("15-late-request");
+    record({ noteShown: await seesNote(chat, QUEUED), text: (await visibleText(chat)).slice(-400) });
+    await until("reply", () => seesNote(chat, "Understood. I read (note A)."));
+    await sleep(2_000);
+    record({ noteAfterDelivery: await seesNote(chat, QUEUED), modelRequests: chat.requests() });
+    await chat.page.close();
+  });
+
+  await run("16-two-refusals", async () => {
+    const chat = await open("two-notes", "queue");
+    for (const text of ["Use metric units. (note A)", "Add a chart. (note B)", "Use blue. (note C)"]) await chat.sendQueued(text);
+    for (const row of ["(note A)", "(note B)", "(note C)"]) { await steerRow(chat, row); await sleep(2_500); }
+    const notes = async () => (await visibleText(chat)).split(QUEUED).length - 1;
+    const shownNotes = await notes();
+    await chat.shot("16a-three-refused-messages");
+    await queueRow(chat, "(note A)").locator(".chat-queue__remove").click();
+    log("user removes the first message");
+    await sleep(2_500);
+    const afterCancel = await notes();
+    await chat.shot("16b-first-message-removed");
+    record({ notes: shownNotes, notesAfterRemovingOne: afterCancel });
+    chat.command.release();
+    await until("reply", () => seesNote(chat, "(note C)."));
+    await sleep(3_000);
+    await chat.shot("16c-delivered");
+    record({ notesAfterDelivery: await notes(), modelRequests: chat.requests() });
+    await chat.page.close();
+  });
+
+  await context.close();
+} catch (error) {
+  failed = true;
+  console.error(error);
+  console.error(instance.stderr.slice?.(-20) ?? "");
+} finally {
+  await browser.close();
+  await instance.cleanup().catch((error) => { failed = true; console.error("cleanup", error); });
+  model.closeAllConnections();
+  await new Promise((resolve) => model.close(resolve));
+  log("stopped", { gatewayChildLeft: Boolean(instance.child) });
+  fs.writeFileSync(path.join(out, `trace${only ? `-${only}` : ""}.json`), JSON.stringify({ label, commit, results, trace }, null, 2));
+  await sleep(500);
+  fs.rmSync(holds, { recursive: true, force: true });
+}
+process.exitCode = failed ? 1 : 0;
