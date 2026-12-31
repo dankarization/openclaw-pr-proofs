@@ -1,0 +1,1538 @@
+{
+  "label": "main",
+  "commit": "ded7d9f1d9a8e6310ab4e837919786e3d2045278",
+  "results": [
+    {
+      "scenario": "20-layout-stays-still",
+      "width": 400,
+      "shift": {
+        "initialLoad": 0.016591358024691357,
+        "noteArrives": 0.0005402044753086419,
+        "leaveForUsage": 0.018782592592592594,
+        "returnToChat": 0.0021331230709876548
+      },
+      "notesAfterReturn": [],
+      "reachable": {
+        "steer (note A)": true,
+        "remove (note A)": true,
+        "steer (note B)": true,
+        "remove (note B)": true
+      }
+    },
+    {
+      "scenario": "20-layout-stays-still",
+      "width": 820,
+      "shift": {
+        "initialLoad": 0.021708657031014753,
+        "noteArrives": 0.00026351437819933753,
+        "leaveForUsage": 0.06444444444444444,
+        "returnToChat": 0.0010405478395061729
+      },
+      "notesAfterReturn": [],
+      "reachable": {
+        "steer (note A)": true,
+        "remove (note A)": true,
+        "steer (note B)": true,
+        "remove (note B)": true
+      }
+    },
+    {
+      "scenario": "20-layout-stays-still",
+      "width": 1280,
+      "shift": {
+        "initialLoad": 0.013811326768663194,
+        "noteArrives": 0.00011869727240668403,
+        "leaveForUsage": 0,
+        "returnToChat": 0
+      },
+      "notesAfterReturn": [],
+      "reachable": {
+        "steer (note A)": true,
+        "remove (note A)": true,
+        "steer (note B)": true,
+        "remove (note B)": true
+      }
+    }
+  ],
+  "trace": [
+    {
+      "t": 33069,
+      "scenario": "setup",
+      "event": "gateway ready",
+      "commit": "ded7d9f1d9a8e6310ab4e837919786e3d2045278"
+    },
+    {
+      "t": 67433,
+      "scenario": "setup",
+      "event": "control ui",
+      "bundle": "/assets/index-CYgxRri1.js"
+    },
+    {
+      "t": 72812,
+      "scenario": "20-layout-stays-still",
+      "event": "page opens a Gateway connection"
+    },
+    {
+      "t": 93725,
+      "scenario": "20-layout-stays-still",
+      "event": "the chat has a long history",
+      "messages": 150
+    },
+    {
+      "t": 93882,
+      "scenario": "20-layout-stays-still",
+      "event": "user sends",
+      "text": "Build the monthly report. [report layout]"
+    },
+    {
+      "t": 93975,
+      "scenario": "20-layout-stays-still",
+      "event": "rpc request",
+      "method": "chat.send",
+      "request": "req-1",
+      "run": "run-1"
+    },
+    {
+      "t": 94278,
+      "scenario": "20-layout-stays-still",
+      "event": "rpc response",
+      "method": "chat.send",
+      "request": "req-1",
+      "ok": true
+    },
+    {
+      "t": 99580,
+      "scenario": "20-layout-stays-still",
+      "event": "model request",
+      "report": "layout",
+      "corrections": [],
+      "commandResults": []
+    },
+    {
+      "t": 100296,
+      "scenario": "20-layout-stays-still",
+      "event": "a second client queues a message on the Gateway",
+      "text": "Use metric units. (note A)"
+    },
+    {
+      "t": 103778,
+      "scenario": "20-layout-stays-still",
+      "event": "Gateway reports the waiting message",
+      "run": "run-2",
+      "state": "queued"
+    },
+    {
+      "t": 105335,
+      "scenario": "20-layout-stays-still",
+      "event": "the same person queues a message on the Gateway",
+      "text": "Add a chart. (note B)"
+    },
+    {
+      "t": 105398,
+      "scenario": "20-layout-stays-still",
+      "event": "Gateway answered the queued message",
+      "ok": true
+    },
+    {
+      "t": 105448,
+      "scenario": "20-layout-stays-still",
+      "event": "Gateway reports the waiting message",
+      "run": "run-3",
+      "state": "queued"
+    },
+    {
+      "t": 105620,
+      "scenario": "20-layout-stays-still",
+      "event": "Gateway reports the waiting message",
+      "run": "run-2",
+      "state": "queued",
+      "queued": true
+    },
+    {
+      "t": 105620,
+      "scenario": "20-layout-stays-still",
+      "event": "Gateway reports the waiting message",
+      "run": "run-3",
+      "state": "queued",
+      "queued": true
+    },
+    {
+      "t": 107104,
+      "scenario": "20-layout-stays-still",
+      "event": "rpc request",
+      "method": "chat.steerNow",
+      "request": "req-2",
+      "run": "run-2",
+      "retryQueued": true
+    },
+    {
+      "t": 107131,
+      "scenario": "20-layout-stays-still",
+      "event": "user clicks Steer on the queue row",
+      "text": "(note A)"
+    },
+    {
+      "t": 107156,
+      "scenario": "20-layout-stays-still",
+      "event": "rpc response",
+      "method": "chat.steerNow",
+      "request": "req-2",
+      "ok": true,
+      "payload": {
+        "status": "queued",
+        "reason": "incompatible"
+      }
+    },
+    {
+      "t": 107174,
+      "scenario": "20-layout-stays-still",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-3",
+      "inputRunIds": [
+        "run-2",
+        "run-3"
+      ]
+    },
+    {
+      "t": 107191,
+      "scenario": "20-layout-stays-still",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-4",
+      "inputRunIds": [
+        "run-2",
+        "run-3"
+      ]
+    },
+    {
+      "t": 107218,
+      "scenario": "20-layout-stays-still",
+      "event": "Gateway reports the waiting message",
+      "run": "run-2",
+      "state": "queued",
+      "queued": true,
+      "steerOutcome": {
+        "status": "queued",
+        "reason": "incompatible"
+      }
+    },
+    {
+      "t": 107218,
+      "scenario": "20-layout-stays-still",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-3",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-2",
+          "state": "pending",
+          "queued": true
+        },
+        {
+          "run": "run-3",
+          "state": "pending",
+          "queued": true
+        }
+      ]
+    },
+    {
+      "t": 107465,
+      "scenario": "20-layout-stays-still",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-4",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-2",
+          "state": "pending",
+          "queued": true
+        },
+        {
+          "run": "run-3",
+          "state": "pending",
+          "queued": true
+        }
+      ]
+    },
+    {
+      "t": 110680,
+      "scenario": "20-layout-stays-still",
+      "event": "page opens a Gateway connection"
+    },
+    {
+      "t": 117593,
+      "scenario": "20-layout-stays-still",
+      "event": "rpc request",
+      "method": "chat.steerNow",
+      "request": "req-5",
+      "run": "run-3",
+      "retryQueued": true,
+      "proxy": "foreign-session"
+    },
+    {
+      "t": 117623,
+      "scenario": "20-layout-stays-still",
+      "event": "user clicks Steer on the queue row",
+      "text": "(note B)"
+    },
+    {
+      "t": 117625,
+      "scenario": "20-layout-stays-still",
+      "event": "rpc response",
+      "method": "chat.steerNow",
+      "request": "req-5",
+      "ok": false,
+      "error": {
+        "code": "FORBIDDEN",
+        "message": "The requested session is unavailable; open an existing session first.",
+        "details": {
+          "code": "SESSION_ACCESS_CHANGED"
+        }
+      }
+    },
+    {
+      "t": 117644,
+      "scenario": "20-layout-stays-still",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-6",
+      "inputRunIds": [
+        "run-2",
+        "run-3"
+      ]
+    },
+    {
+      "t": 117695,
+      "scenario": "20-layout-stays-still",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-6",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-2",
+          "state": "pending",
+          "queued": true
+        },
+        {
+          "run": "run-3",
+          "state": "pending",
+          "queued": true
+        }
+      ]
+    },
+    {
+      "t": 119667,
+      "scenario": "20-layout-stays-still",
+      "event": "screenshot",
+      "file": "20-400.png"
+    },
+    {
+      "t": 119693,
+      "scenario": "20-layout-stays-still",
+      "event": "in-app navigation",
+      "to": "usage"
+    },
+    {
+      "t": 122995,
+      "scenario": "20-layout-stays-still",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-7",
+      "inputRunIds": [
+        "run-2",
+        "run-3"
+      ]
+    },
+    {
+      "t": 122995,
+      "scenario": "20-layout-stays-still",
+      "event": "in-app navigation",
+      "to": "chat"
+    },
+    {
+      "t": 123183,
+      "scenario": "20-layout-stays-still",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-7",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-2",
+          "state": "pending",
+          "queued": true
+        },
+        {
+          "run": "run-3",
+          "state": "pending",
+          "queued": true
+        }
+      ]
+    },
+    {
+      "t": 128223,
+      "scenario": "20-layout-stays-still",
+      "event": "screenshot",
+      "file": "20-400-back.png"
+    },
+    {
+      "t": 128223,
+      "scenario": "20-layout-stays-still",
+      "event": "layout shifts",
+      "width": 400,
+      "load": [
+        {
+          "value": 0.016591358024691357,
+          "at": 1420,
+          "afterInput": false,
+          "sources": [
+            {
+              "node": "div.chat-footer",
+              "from": [
+                0,
+                838,
+                400,
+                62
+              ],
+              "to": [
+                0,
+                749,
+                400,
+                151
+              ]
+            }
+          ]
+        }
+      ],
+      "noteArrives": [
+        {
+          "value": 0.00027010223765432096,
+          "at": 6974,
+          "afterInput": true,
+          "sources": [
+            {
+              "node": "span.chat-queue__states",
+              "from": [
+                248,
+                804,
+                37,
+                14
+              ],
+              "to": [
+                324,
+                804,
+                46,
+                14
+              ]
+            }
+          ]
+        },
+        {
+          "value": 0.00027010223765432096,
+          "at": 6999,
+          "afterInput": true,
+          "sources": [
+            {
+              "node": "span.chat-queue__states",
+              "from": [
+                324,
+                804,
+                46,
+                14
+              ],
+              "to": [
+                248,
+                804,
+                37,
+                14
+              ]
+            }
+          ]
+        }
+      ],
+      "leave": [
+        {
+          "value": 0.018782592592592594,
+          "at": 9919,
+          "afterInput": false,
+          "sources": [
+            {
+              "node": "div.usage-panel usage-loading-card",
+              "from": [
+                12,
+                276,
+                376,
+                376
+              ],
+              "to": [
+                12,
+                315,
+                376,
+                376
+              ]
+            }
+          ]
+        }
+      ],
+      "back": [
+        {
+          "value": 0.0010665615354938274,
+          "at": 12534,
+          "afterInput": false,
+          "sources": [
+            {
+              "node": "span.chat-queue__actions",
+              "from": [
+                291,
+                756,
+                84,
+                28
+              ],
+              "to": [
+                351,
+                758,
+                24,
+                24
+              ]
+            },
+            {
+              "node": "span.chat-queue__actions",
+              "from": [
+                291,
+                797,
+                84,
+                28
+              ],
+              "to": [
+                351,
+                799,
+                24,
+                24
+              ]
+            },
+            {
+              "node": "span.chat-queue__states",
+              "from": [
+                248,
+                763,
+                37,
+                14
+              ],
+              "to": [
+                308,
+                763,
+                37,
+                14
+              ]
+            },
+            {
+              "node": "span.chat-queue__states",
+              "from": [
+                248,
+                804,
+                37,
+                14
+              ],
+              "to": [
+                308,
+                804,
+                37,
+                14
+              ]
+            }
+          ]
+        },
+        {
+          "value": 0.0010665615354938274,
+          "at": 12649,
+          "afterInput": false,
+          "sources": [
+            {
+              "node": "span.chat-queue__actions",
+              "from": [
+                351,
+                758,
+                24,
+                24
+              ],
+              "to": [
+                291,
+                756,
+                84,
+                28
+              ]
+            },
+            {
+              "node": "span.chat-queue__actions",
+              "from": [
+                351,
+                799,
+                24,
+                24
+              ],
+              "to": [
+                291,
+                797,
+                84,
+                28
+              ]
+            },
+            {
+              "node": "span.chat-queue__states",
+              "from": [
+                308,
+                763,
+                37,
+                14
+              ],
+              "to": [
+                248,
+                763,
+                37,
+                14
+              ]
+            },
+            {
+              "node": "span.chat-queue__states",
+              "from": [
+                308,
+                804,
+                37,
+                14
+              ],
+              "to": [
+                248,
+                804,
+                37,
+                14
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": 128232,
+      "scenario": "20-layout-stays-still",
+      "event": "RESULT",
+      "width": 400,
+      "shift": {
+        "initialLoad": 0.016591358024691357,
+        "noteArrives": 0.0005402044753086419,
+        "leaveForUsage": 0.018782592592592594,
+        "returnToChat": 0.0021331230709876548
+      },
+      "notesAfterReturn": [],
+      "reachable": {
+        "steer (note A)": true,
+        "remove (note A)": true,
+        "steer (note B)": true,
+        "remove (note B)": true
+      }
+    },
+    {
+      "t": 128574,
+      "scenario": "20-layout-stays-still",
+      "event": "page opens a Gateway connection"
+    },
+    {
+      "t": 135364,
+      "scenario": "20-layout-stays-still",
+      "event": "rpc request",
+      "method": "chat.steerNow",
+      "request": "req-8",
+      "run": "run-3",
+      "retryQueued": true,
+      "proxy": "foreign-session"
+    },
+    {
+      "t": 135393,
+      "scenario": "20-layout-stays-still",
+      "event": "user clicks Steer on the queue row",
+      "text": "(note B)"
+    },
+    {
+      "t": 135393,
+      "scenario": "20-layout-stays-still",
+      "event": "rpc response",
+      "method": "chat.steerNow",
+      "request": "req-8",
+      "ok": false,
+      "error": {
+        "code": "FORBIDDEN",
+        "message": "The requested session is unavailable; open an existing session first.",
+        "details": {
+          "code": "SESSION_ACCESS_CHANGED"
+        }
+      }
+    },
+    {
+      "t": 135414,
+      "scenario": "20-layout-stays-still",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-9",
+      "inputRunIds": [
+        "run-2",
+        "run-3"
+      ]
+    },
+    {
+      "t": 135446,
+      "scenario": "20-layout-stays-still",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-9",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-2",
+          "state": "pending",
+          "queued": true
+        },
+        {
+          "run": "run-3",
+          "state": "pending",
+          "queued": true
+        }
+      ]
+    },
+    {
+      "t": 137444,
+      "scenario": "20-layout-stays-still",
+      "event": "screenshot",
+      "file": "20-820.png"
+    },
+    {
+      "t": 137496,
+      "scenario": "20-layout-stays-still",
+      "event": "in-app navigation",
+      "to": "usage"
+    },
+    {
+      "t": 140707,
+      "scenario": "20-layout-stays-still",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-10",
+      "inputRunIds": [
+        "run-2",
+        "run-3"
+      ]
+    },
+    {
+      "t": 140708,
+      "scenario": "20-layout-stays-still",
+      "event": "in-app navigation",
+      "to": "chat"
+    },
+    {
+      "t": 140829,
+      "scenario": "20-layout-stays-still",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-10",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-2",
+          "state": "pending",
+          "queued": true
+        },
+        {
+          "run": "run-3",
+          "state": "pending",
+          "queued": true
+        }
+      ]
+    },
+    {
+      "t": 145894,
+      "scenario": "20-layout-stays-still",
+      "event": "screenshot",
+      "file": "20-820-back.png"
+    },
+    {
+      "t": 145895,
+      "scenario": "20-layout-stays-still",
+      "event": "layout shifts",
+      "width": 820,
+      "load": [
+        {
+          "value": 0.0005599277326106593,
+          "at": 758,
+          "afterInput": false,
+          "sources": [
+            {
+              "node": "div.agent-chat__composer-controls",
+              "from": [
+                603,
+                851,
+                114,
+                32
+              ],
+              "to": [
+                543,
+                851,
+                174,
+                32
+              ]
+            },
+            {
+              "node": "div.context-usage",
+              "from": [
+                571,
+                855,
+                24,
+                24
+              ],
+              "to": [
+                511,
+                855,
+                24,
+                24
+              ]
+            }
+          ]
+        },
+        {
+          "value": 0.0006018157181571816,
+          "at": 977,
+          "afterInput": false,
+          "sources": [
+            {
+              "node": "div.agent-chat__composer-trail",
+              "from": [
+                151,
+                851,
+                636,
+                32
+              ],
+              "to": [
+                171,
+                851,
+                616,
+                32
+              ]
+            }
+          ]
+        },
+        {
+          "value": 0.020546913580246913,
+          "at": 1269,
+          "afterInput": false,
+          "sources": [
+            {
+              "node": "div.chat-footer",
+              "from": [
+                0,
+                802,
+                820,
+                98
+              ],
+              "to": [
+                0,
+                713,
+                820,
+                187
+              ]
+            }
+          ]
+        }
+      ],
+      "noteArrives": [
+        {
+          "value": 0.00013175718909966876,
+          "at": 6843,
+          "afterInput": true,
+          "sources": [
+            {
+              "node": "span.chat-queue__states",
+              "from": [
+                656,
+                768,
+                37,
+                14
+              ],
+              "to": [
+                732,
+                768,
+                46,
+                14
+              ]
+            }
+          ]
+        },
+        {
+          "value": 0.00013175718909966876,
+          "at": 6871,
+          "afterInput": true,
+          "sources": [
+            {
+              "node": "span.chat-queue__states",
+              "from": [
+                732,
+                768,
+                46,
+                14
+              ],
+              "to": [
+                656,
+                768,
+                37,
+                14
+              ]
+            }
+          ]
+        }
+      ],
+      "leave": [
+        {
+          "value": 0.06444444444444444,
+          "at": 9052,
+          "afterInput": false,
+          "sources": [
+            {
+              "node": "main.content content--settings-page content--settings-wide content--settings-workspace content--hub-header",
+              "from": [
+                0,
+                0,
+                820,
+                900
+              ],
+              "to": [
+                0,
+                58,
+                820,
+                842
+              ]
+            }
+          ]
+        }
+      ],
+      "back": [
+        {
+          "value": 0.0005202739197530864,
+          "at": 12285,
+          "afterInput": false,
+          "sources": [
+            {
+              "node": "span.chat-queue__actions",
+              "from": [
+                701,
+                720,
+                84,
+                28
+              ],
+              "to": [
+                761,
+                722,
+                24,
+                24
+              ]
+            },
+            {
+              "node": "span.chat-queue__actions",
+              "from": [
+                701,
+                761,
+                84,
+                28
+              ],
+              "to": [
+                761,
+                763,
+                24,
+                24
+              ]
+            },
+            {
+              "node": "span.chat-queue__states",
+              "from": [
+                656,
+                727,
+                37,
+                14
+              ],
+              "to": [
+                716,
+                727,
+                37,
+                14
+              ]
+            },
+            {
+              "node": "span.chat-queue__states",
+              "from": [
+                656,
+                768,
+                37,
+                14
+              ],
+              "to": [
+                716,
+                768,
+                37,
+                14
+              ]
+            }
+          ]
+        },
+        {
+          "value": 0.0005202739197530864,
+          "at": 12401,
+          "afterInput": false,
+          "sources": [
+            {
+              "node": "span.chat-queue__actions",
+              "from": [
+                761,
+                722,
+                24,
+                24
+              ],
+              "to": [
+                701,
+                720,
+                84,
+                28
+              ]
+            },
+            {
+              "node": "span.chat-queue__actions",
+              "from": [
+                761,
+                763,
+                24,
+                24
+              ],
+              "to": [
+                701,
+                761,
+                84,
+                28
+              ]
+            },
+            {
+              "node": "span.chat-queue__states",
+              "from": [
+                716,
+                727,
+                37,
+                14
+              ],
+              "to": [
+                656,
+                727,
+                37,
+                14
+              ]
+            },
+            {
+              "node": "span.chat-queue__states",
+              "from": [
+                716,
+                768,
+                37,
+                14
+              ],
+              "to": [
+                656,
+                768,
+                37,
+                14
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "t": 145903,
+      "scenario": "20-layout-stays-still",
+      "event": "RESULT",
+      "width": 820,
+      "shift": {
+        "initialLoad": 0.021708657031014753,
+        "noteArrives": 0.00026351437819933753,
+        "leaveForUsage": 0.06444444444444444,
+        "returnToChat": 0.0010405478395061729
+      },
+      "notesAfterReturn": [],
+      "reachable": {
+        "steer (note A)": true,
+        "remove (note A)": true,
+        "steer (note B)": true,
+        "remove (note B)": true
+      }
+    },
+    {
+      "t": 146224,
+      "scenario": "20-layout-stays-still",
+      "event": "page opens a Gateway connection"
+    },
+    {
+      "t": 152652,
+      "scenario": "20-layout-stays-still",
+      "event": "rpc request",
+      "method": "chat.steerNow",
+      "request": "req-11",
+      "run": "run-3",
+      "retryQueued": true,
+      "proxy": "foreign-session"
+    },
+    {
+      "t": 152683,
+      "scenario": "20-layout-stays-still",
+      "event": "user clicks Steer on the queue row",
+      "text": "(note B)"
+    },
+    {
+      "t": 152684,
+      "scenario": "20-layout-stays-still",
+      "event": "rpc response",
+      "method": "chat.steerNow",
+      "request": "req-11",
+      "ok": false,
+      "error": {
+        "code": "FORBIDDEN",
+        "message": "The requested session is unavailable; open an existing session first.",
+        "details": {
+          "code": "SESSION_ACCESS_CHANGED"
+        }
+      }
+    },
+    {
+      "t": 152707,
+      "scenario": "20-layout-stays-still",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-12",
+      "inputRunIds": [
+        "run-2",
+        "run-3"
+      ]
+    },
+    {
+      "t": 152742,
+      "scenario": "20-layout-stays-still",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-12",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-2",
+          "state": "pending",
+          "queued": true
+        },
+        {
+          "run": "run-3",
+          "state": "pending",
+          "queued": true
+        }
+      ]
+    },
+    {
+      "t": 154767,
+      "scenario": "20-layout-stays-still",
+      "event": "screenshot",
+      "file": "20-1280.png"
+    },
+    {
+      "t": 154784,
+      "scenario": "20-layout-stays-still",
+      "event": "in-app navigation",
+      "to": "usage"
+    },
+    {
+      "t": 158000,
+      "scenario": "20-layout-stays-still",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-13",
+      "inputRunIds": [
+        "run-2",
+        "run-3"
+      ]
+    },
+    {
+      "t": 158005,
+      "scenario": "20-layout-stays-still",
+      "event": "in-app navigation",
+      "to": "chat"
+    },
+    {
+      "t": 158133,
+      "scenario": "20-layout-stays-still",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-13",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-2",
+          "state": "pending",
+          "queued": true
+        },
+        {
+          "run": "run-3",
+          "state": "pending",
+          "queued": true
+        }
+      ]
+    },
+    {
+      "t": 163269,
+      "scenario": "20-layout-stays-still",
+      "event": "screenshot",
+      "file": "20-1280-back.png"
+    },
+    {
+      "t": 163269,
+      "scenario": "20-layout-stays-still",
+      "event": "layout shifts",
+      "width": 1280,
+      "load": [
+        {
+          "value": 0.00025221354166666664,
+          "at": 712,
+          "afterInput": false,
+          "sources": [
+            {
+              "node": "div.agent-chat__composer-controls",
+              "from": [
+                988,
+                847,
+                114,
+                32
+              ],
+              "to": [
+                928,
+                847,
+                174,
+                32
+              ]
+            },
+            {
+              "node": "div.context-usage",
+              "from": [
+                956,
+                851,
+                24,
+                24
+              ],
+              "to": [
+                896,
+                851,
+                24,
+                24
+              ]
+            }
+          ]
+        },
+        {
+          "value": 0.00027108154296875004,
+          "at": 1161,
+          "afterInput": false,
+          "sources": [
+            {
+              "node": "div.agent-chat__composer-trail",
+              "from": [
+                536,
+                847,
+                636,
+                32
+              ],
+              "to": [
+                556,
+                847,
+                616,
+                32
+              ]
+            }
+          ]
+        },
+        {
+          "value": 0.013288031684027778,
+          "at": 1322,
+          "afterInput": false,
+          "sources": [
+            {
+              "node": "div.chat-footer",
+              "from": [
+                310,
+                798,
+                970,
+                102
+              ],
+              "to": [
+                310,
+                698,
+                970,
+                202
+              ]
+            }
+          ]
+        }
+      ],
+      "noteArrives": [
+        {
+          "value": 0.00005934863620334202,
+          "at": 6489,
+          "afterInput": true,
+          "sources": [
+            {
+              "node": "span.chat-queue__states",
+              "from": [
+                1041,
+                763,
+                37,
+                14
+              ],
+              "to": [
+                1117,
+                763,
+                46,
+                14
+              ]
+            }
+          ]
+        },
+        {
+          "value": 0.00005934863620334202,
+          "at": 6518,
+          "afterInput": true,
+          "sources": [
+            {
+              "node": "span.chat-queue__states",
+              "from": [
+                1117,
+                763,
+                46,
+                14
+              ],
+              "to": [
+                1041,
+                763,
+                37,
+                14
+              ]
+            }
+          ]
+        }
+      ],
+      "leave": [],
+      "back": []
+    },
+    {
+      "t": 163280,
+      "scenario": "20-layout-stays-still",
+      "event": "RESULT",
+      "width": 1280,
+      "shift": {
+        "initialLoad": 0.013811326768663194,
+        "noteArrives": 0.00011869727240668403,
+        "leaveForUsage": 0,
+        "returnToChat": 0
+      },
+      "notesAfterReturn": [],
+      "reachable": {
+        "steer (note A)": true,
+        "remove (note A)": true,
+        "steer (note B)": true,
+        "remove (note B)": true
+      }
+    },
+    {
+      "t": 163281,
+      "scenario": "20-layout-stays-still",
+      "event": "command released",
+      "id": "layout"
+    },
+    {
+      "t": 163587,
+      "scenario": "20-layout-stays-still",
+      "event": "model request",
+      "report": "layout",
+      "corrections": [],
+      "commandResults": [
+        "command finished"
+      ]
+    },
+    {
+      "t": 163863,
+      "scenario": "20-layout-stays-still",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-14",
+      "inputRunIds": [
+        "run-2",
+        "run-3"
+      ]
+    },
+    {
+      "t": 163959,
+      "scenario": "20-layout-stays-still",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-14",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-2",
+          "state": "pending",
+          "queued": true
+        },
+        {
+          "run": "run-3",
+          "state": "pending",
+          "queued": true
+        }
+      ]
+    },
+    {
+      "t": 164051,
+      "scenario": "20-layout-stays-still",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-15",
+      "inputRunIds": [
+        "run-2",
+        "run-3"
+      ]
+    },
+    {
+      "t": 164290,
+      "scenario": "20-layout-stays-still",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-15",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-3",
+          "state": "pending",
+          "queued": true
+        },
+        {
+          "run": "run-2",
+          "state": "consumed"
+        }
+      ]
+    },
+    {
+      "t": 164325,
+      "scenario": "20-layout-stays-still",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-16",
+      "inputRunIds": [
+        "run-2",
+        "run-3"
+      ]
+    },
+    {
+      "t": 164355,
+      "scenario": "20-layout-stays-still",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-16",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-3",
+          "state": "pending",
+          "queued": true
+        },
+        {
+          "run": "run-2",
+          "state": "consumed"
+        }
+      ]
+    },
+    {
+      "t": 165622,
+      "scenario": "20-layout-stays-still",
+      "event": "model request",
+      "report": "layout",
+      "corrections": [
+        "(note A)"
+      ],
+      "commandResults": [
+        "command finished"
+      ]
+    },
+    {
+      "t": 165970,
+      "scenario": "20-layout-stays-still",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-17",
+      "inputRunIds": [
+        "run-3"
+      ]
+    },
+    {
+      "t": 166116,
+      "scenario": "20-layout-stays-still",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-17",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-3",
+          "state": "consumed"
+        }
+      ]
+    },
+    {
+      "t": 166193,
+      "scenario": "20-layout-stays-still",
+      "event": "rpc request",
+      "method": "chat.history",
+      "request": "req-18",
+      "inputRunIds": [
+        "run-3"
+      ]
+    },
+    {
+      "t": 166223,
+      "scenario": "20-layout-stays-still",
+      "event": "rpc response",
+      "method": "chat.history",
+      "request": "req-18",
+      "ok": true,
+      "inputReceipts": [
+        {
+          "run": "run-3",
+          "state": "consumed"
+        }
+      ]
+    },
+    {
+      "t": 167337,
+      "scenario": "20-layout-stays-still",
+      "event": "model request",
+      "report": "layout",
+      "corrections": [
+        "(note A)",
+        "(note B)"
+      ],
+      "commandResults": [
+        "command finished"
+      ]
+    },
+    {
+      "t": 167858,
+      "scenario": "20-layout-stays-still",
+      "event": "stopped",
+      "gatewayChildLeft": false
+    }
+  ]
+}
