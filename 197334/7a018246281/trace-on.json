@@ -1,0 +1,537 @@
+{
+ "commit": "7a0182462812eb87396371f42ce9566ddd29cf6f",
+ "built": "7a0182462812eb87396371f42ce9566ddd29cf6f",
+ "setting": "on",
+ "node": "v24.19.0",
+ "platform": "win32",
+ "results": [
+  {
+   "chat": "trip",
+   "titleAfterEachMessage": [
+    "Watering the garden",
+    "Watering the garden",
+    "Watering the garden",
+    "Watering the garden",
+    "Watering the garden",
+    "Watering the garden",
+    "Train trip in Georgia",
+    "Train trip in Georgia"
+   ],
+   "titleAfterReload": "Train trip in Georgia",
+   "saved": {
+    "displayName": "Train trip in Georgia"
+   }
+  },
+  {
+   "chat": "garden",
+   "titleAfterEachMessage": [
+    "Balcony tomatoes",
+    "Balcony tomatoes",
+    "Balcony tomatoes",
+    "Balcony tomatoes",
+    "Balcony tomatoes",
+    "Balcony tomatoes",
+    "Balcony tomatoes",
+    "Balcony tomatoes"
+   ],
+   "titleAfterReload": "Balcony tomatoes",
+   "saved": {
+    "displayName": "Balcony tomatoes"
+   }
+  },
+  {
+   "chat": "renamed",
+   "titleAfterEachMessage": [
+    "Descaling a kettle",
+    "Descaling a kettle",
+    "Descaling a kettle",
+    "Descaling a kettle",
+    "Descaling a kettle",
+    "Descaling a kettle",
+    "My kettle notes",
+    "My kettle notes"
+   ],
+   "titleAfterReload": "My kettle notes",
+   "saved": {
+    "displayName": "My kettle notes",
+    "label": "My kettle notes"
+   }
+  },
+  {
+   "chat": "prepared",
+   "titleAfterEachMessage": [
+    "Cleaning a coffee grinder",
+    "Cleaning a coffee grinder",
+    "Cleaning a coffee grinder",
+    "Cleaning a coffee grinder",
+    "Cleaning a coffee grinder",
+    "Cleaning a coffee grinder",
+    "Train trip in Georgia",
+    "Train trip in Georgia"
+   ],
+   "titleAfterReload": "Train trip in Georgia",
+   "saved": {
+    "displayName": "Train trip in Georgia"
+   }
+  }
+ ],
+ "titleRequests": [
+  {
+   "kind": "first title",
+   "answer": "Watering the garden"
+  },
+  {
+   "kind": "review",
+   "answer": "Train trip in Georgia",
+   "source": [
+    "Current title: Watering the garden\\",
+    "User: Water the garden\\",
+    "User: Now something else. How do I get from Tbilisi to Batumi?\\",
+    "User: hi\\",
+    "User: How long is the train ride?\\",
+    "User: Can I take a bike on the train?\\",
+    "User: Where is the station in Batumi?\\",
+    "User: Do I need to book the train early?\\"
+   ]
+  },
+  {
+   "kind": "first title",
+   "answer": "Balcony tomatoes"
+  },
+  {
+   "kind": "review",
+   "answer": "Balcony tomatoes",
+   "source": [
+    "Current title: Balcony tomatoes\\",
+    "User: Which tomatoes grow well on a balcony?\\",
+    "User: How big should the pot be?\\",
+    "User: How often do I water tomatoes?\\",
+    "User: Do they need full sun?\\",
+    "User: When do I plant the tomatoes?\\",
+    "User: Which soil is best for the pots?\\",
+    "User: Can I keep the tomatoes indoors?\\"
+   ]
+  },
+  {
+   "kind": "first title",
+   "answer": "Descaling a kettle"
+  },
+  {
+   "kind": "review",
+   "answer": "Train trip in Georgia",
+   "source": [
+    "Current title: Descaling a kettle\\",
+    "User: How do I descale a kettle?\\",
+    "User: Another topic. Which train goes to Kutaisi?\\",
+    "User: Is there a later train?\\",
+    "User: How much is the train?\\",
+    "User: Is there food on the train?\\",
+    "User: Can I buy the train ticket online?\\",
+    "User: Does the train stop in Gori?\\"
+   ]
+  },
+  {
+   "kind": "first title",
+   "answer": "Cleaning a coffee grinder"
+  },
+  {
+   "kind": "review",
+   "answer": "Train trip in Georgia",
+   "source": [
+    "Current title: Cleaning a coffee grinder\\",
+    "User: How do I clean a coffee grinder at home?\\",
+    "User: Now the trip. When does the train to Gori leave?\\",
+    "User: How long is the ride?\\",
+    "User: Is there a return train in the evening?\\",
+    "User: How much is the train ticket?\\",
+    "User: Is the museum open on Monday?\\",
+    "User: Where can I eat near the station?\\"
+   ]
+  }
+ ],
+ "trace": [
+  {
+   "t": 40611,
+   "event": "gateway ready",
+   "commit": "7a0182462812eb87396371f42ce9566ddd29cf6f",
+   "built": "7a0182462812eb87396371f42ce9566ddd29cf6f",
+   "setting": "on"
+  },
+  {
+   "t": 100247,
+   "event": "first title request",
+   "route": "/v1/responses",
+   "answer": "Watering the garden",
+   "messages": 1
+  },
+  {
+   "t": 102877,
+   "event": "title on screen",
+   "chat": "trip",
+   "followUps": 0,
+   "title": "Watering the garden"
+  },
+  {
+   "t": 105777,
+   "event": "title on screen",
+   "chat": "trip",
+   "followUps": 1,
+   "title": "Watering the garden"
+  },
+  {
+   "t": 108848,
+   "event": "title on screen",
+   "chat": "trip",
+   "followUps": 2,
+   "title": "Watering the garden"
+  },
+  {
+   "t": 111676,
+   "event": "title on screen",
+   "chat": "trip",
+   "followUps": 3,
+   "title": "Watering the garden"
+  },
+  {
+   "t": 114173,
+   "event": "title on screen",
+   "chat": "trip",
+   "followUps": 4,
+   "title": "Watering the garden"
+  },
+  {
+   "t": 116716,
+   "event": "title on screen",
+   "chat": "trip",
+   "followUps": 5,
+   "title": "Watering the garden"
+  },
+  {
+   "t": 117122,
+   "event": "title review request",
+   "route": "/v1/responses",
+   "answer": "Train trip in Georgia",
+   "messages": 7
+  },
+  {
+   "t": 119366,
+   "event": "title on screen",
+   "chat": "trip",
+   "followUps": 6,
+   "title": "Train trip in Georgia"
+  },
+  {
+   "t": 122003,
+   "event": "title on screen",
+   "chat": "trip",
+   "followUps": 7,
+   "title": "Train trip in Georgia"
+  },
+  {
+   "t": 129489,
+   "event": "RESULT",
+   "chat": "trip",
+   "titleAfterEachMessage": [
+    "Watering the garden",
+    "Watering the garden",
+    "Watering the garden",
+    "Watering the garden",
+    "Watering the garden",
+    "Watering the garden",
+    "Train trip in Georgia",
+    "Train trip in Georgia"
+   ],
+   "titleAfterReload": "Train trip in Georgia",
+   "saved": {
+    "displayName": "Train trip in Georgia"
+   }
+  },
+  {
+   "t": 137489,
+   "event": "first title request",
+   "route": "/v1/responses",
+   "answer": "Balcony tomatoes",
+   "messages": 1
+  },
+  {
+   "t": 139875,
+   "event": "title on screen",
+   "chat": "garden",
+   "followUps": 0,
+   "title": "Balcony tomatoes"
+  },
+  {
+   "t": 142410,
+   "event": "title on screen",
+   "chat": "garden",
+   "followUps": 1,
+   "title": "Balcony tomatoes"
+  },
+  {
+   "t": 144934,
+   "event": "title on screen",
+   "chat": "garden",
+   "followUps": 2,
+   "title": "Balcony tomatoes"
+  },
+  {
+   "t": 147345,
+   "event": "title on screen",
+   "chat": "garden",
+   "followUps": 3,
+   "title": "Balcony tomatoes"
+  },
+  {
+   "t": 149906,
+   "event": "title on screen",
+   "chat": "garden",
+   "followUps": 4,
+   "title": "Balcony tomatoes"
+  },
+  {
+   "t": 152510,
+   "event": "title on screen",
+   "chat": "garden",
+   "followUps": 5,
+   "title": "Balcony tomatoes"
+  },
+  {
+   "t": 152836,
+   "event": "title review request",
+   "route": "/v1/responses",
+   "answer": "Balcony tomatoes",
+   "messages": 7
+  },
+  {
+   "t": 155079,
+   "event": "title on screen",
+   "chat": "garden",
+   "followUps": 6,
+   "title": "Balcony tomatoes"
+  },
+  {
+   "t": 157735,
+   "event": "title on screen",
+   "chat": "garden",
+   "followUps": 7,
+   "title": "Balcony tomatoes"
+  },
+  {
+   "t": 165896,
+   "event": "RESULT",
+   "chat": "garden",
+   "titleAfterEachMessage": [
+    "Balcony tomatoes",
+    "Balcony tomatoes",
+    "Balcony tomatoes",
+    "Balcony tomatoes",
+    "Balcony tomatoes",
+    "Balcony tomatoes",
+    "Balcony tomatoes",
+    "Balcony tomatoes"
+   ],
+   "titleAfterReload": "Balcony tomatoes",
+   "saved": {
+    "displayName": "Balcony tomatoes"
+   }
+  },
+  {
+   "t": 175750,
+   "event": "first title request",
+   "route": "/v1/responses",
+   "answer": "Descaling a kettle",
+   "messages": 1
+  },
+  {
+   "t": 178146,
+   "event": "title on screen",
+   "chat": "renamed",
+   "followUps": 0,
+   "title": "Descaling a kettle"
+  },
+  {
+   "t": 180933,
+   "event": "title on screen",
+   "chat": "renamed",
+   "followUps": 1,
+   "title": "Descaling a kettle"
+  },
+  {
+   "t": 183548,
+   "event": "title on screen",
+   "chat": "renamed",
+   "followUps": 2,
+   "title": "Descaling a kettle"
+  },
+  {
+   "t": 186201,
+   "event": "title on screen",
+   "chat": "renamed",
+   "followUps": 3,
+   "title": "Descaling a kettle"
+  },
+  {
+   "t": 188980,
+   "event": "title on screen",
+   "chat": "renamed",
+   "followUps": 4,
+   "title": "Descaling a kettle"
+  },
+  {
+   "t": 191652,
+   "event": "title on screen",
+   "chat": "renamed",
+   "followUps": 5,
+   "title": "Descaling a kettle"
+  },
+  {
+   "t": 192153,
+   "event": "title review request",
+   "route": "/v1/responses",
+   "answer": "Train trip in Georgia",
+   "messages": 7
+  },
+  {
+   "t": 194565,
+   "event": "the person renames the chat while the review request runs"
+  },
+  {
+   "t": 195812,
+   "event": "the model answers the review request",
+   "answer": "Train trip in Georgia"
+  },
+  {
+   "t": 198819,
+   "event": "title on screen",
+   "chat": "renamed",
+   "followUps": 6,
+   "title": "My kettle notes"
+  },
+  {
+   "t": 202207,
+   "event": "title on screen",
+   "chat": "renamed",
+   "followUps": 7,
+   "title": "My kettle notes"
+  },
+  {
+   "t": 210261,
+   "event": "RESULT",
+   "chat": "renamed",
+   "titleAfterEachMessage": [
+    "Descaling a kettle",
+    "Descaling a kettle",
+    "Descaling a kettle",
+    "Descaling a kettle",
+    "Descaling a kettle",
+    "Descaling a kettle",
+    "My kettle notes",
+    "My kettle notes"
+   ],
+   "titleAfterReload": "My kettle notes",
+   "saved": {
+    "displayName": "My kettle notes",
+    "label": "My kettle notes"
+   }
+  },
+  {
+   "t": 213280,
+   "event": "first title request",
+   "route": "/v1/responses",
+   "answer": "Cleaning a coffee grinder",
+   "messages": 1
+  },
+  {
+   "t": 214846,
+   "event": "the title is ready before the first message is sent",
+   "requests": 1
+  },
+  {
+   "t": 218712,
+   "event": "title on screen",
+   "chat": "prepared",
+   "followUps": 0,
+   "title": "Cleaning a coffee grinder"
+  },
+  {
+   "t": 221415,
+   "event": "title on screen",
+   "chat": "prepared",
+   "followUps": 1,
+   "title": "Cleaning a coffee grinder"
+  },
+  {
+   "t": 224187,
+   "event": "title on screen",
+   "chat": "prepared",
+   "followUps": 2,
+   "title": "Cleaning a coffee grinder"
+  },
+  {
+   "t": 227076,
+   "event": "title on screen",
+   "chat": "prepared",
+   "followUps": 3,
+   "title": "Cleaning a coffee grinder"
+  },
+  {
+   "t": 229756,
+   "event": "title on screen",
+   "chat": "prepared",
+   "followUps": 4,
+   "title": "Cleaning a coffee grinder"
+  },
+  {
+   "t": 232383,
+   "event": "title on screen",
+   "chat": "prepared",
+   "followUps": 5,
+   "title": "Cleaning a coffee grinder"
+  },
+  {
+   "t": 232757,
+   "event": "title review request",
+   "route": "/v1/responses",
+   "answer": "Train trip in Georgia",
+   "messages": 7
+  },
+  {
+   "t": 235101,
+   "event": "title on screen",
+   "chat": "prepared",
+   "followUps": 6,
+   "title": "Train trip in Georgia"
+  },
+  {
+   "t": 237721,
+   "event": "title on screen",
+   "chat": "prepared",
+   "followUps": 7,
+   "title": "Train trip in Georgia"
+  },
+  {
+   "t": 249683,
+   "event": "RESULT",
+   "chat": "prepared",
+   "titleAfterEachMessage": [
+    "Cleaning a coffee grinder",
+    "Cleaning a coffee grinder",
+    "Cleaning a coffee grinder",
+    "Cleaning a coffee grinder",
+    "Cleaning a coffee grinder",
+    "Cleaning a coffee grinder",
+    "Train trip in Georgia",
+    "Train trip in Georgia"
+   ],
+   "titleAfterReload": "Train trip in Georgia",
+   "saved": {
+    "displayName": "Train trip in Georgia"
+   }
+  },
+  {
+   "t": 250780,
+   "event": "title requests",
+   "total": 8
+  }
+ ]
+}
