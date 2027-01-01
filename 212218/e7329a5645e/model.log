@@ -1,0 +1,16 @@
+{"at":"2027-01-01T19:43:13.681Z","who":"parent","step":"starts child A","offered":["sessions_send","sessions_spawn","sessions_yield"]}
+{"at":"2027-01-01T19:43:13.869Z","who":"parent","step":"starts child B","offered":["sessions_send","sessions_spawn","sessions_yield"]}
+{"at":"2027-01-01T19:43:14.030Z","who":"parent","step":"yields","spawnResults":["{\"status\":\"accepted\",\"childSessionKey\":\"agent:main:subagent:<id>\",\"label\":\"Check A\",\"runId\":\"<id>\",\"mode\":\"run\",\"expectsCompletionMessage\":true,\"context\":\"isola","{\"status\":\"accepted\",\"childSessionKey\":\"agent:main:subagent:<id>\",\"label\":\"Check B\",\"runId\":\"<id>\",\"mode\":\"run\",\"expectsCompletion
+{"at":"2027-01-01T19:43:14.434Z","who":"child A","step":"started"}
+{"at":"2027-01-01T19:43:14.571Z","who":"child B","step":"started"}
+{"at":"2027-01-01T19:43:20.435Z","who":"child A","step":"answered","reply":"42 open tasks"}
+{"at":"2027-01-01T19:43:21.171Z","who":"parent","step":"no answer yet","childResultsInInput":1,"outputs":3,"last":"{\"status\":\"yielded\"}"}
+{"at":"2027-01-01T19:43:24.573Z","who":"child B","step":"answered","reply":"7 notes"}
+{"at":"2027-01-01T19:43:25.286Z","who":"parent","step":"one combined answer","childResultsInInput":2}
+{"at":"2027-01-01T19:43:56.548Z","who":"parent","step":"starts child A","offered":["sessions_send","sessions_spawn","sessions_yield"]}
+{"at":"2027-01-01T19:43:56.715Z","who":"parent","step":"starts child B","offered":["sessions_send","sessions_spawn","sessions_yield"]}
+{"at":"2027-01-01T19:43:56.884Z","who":"parent","step":"yields","spawnResults":["{\"status\":\"accepted\",\"childSessionKey\":\"agent:main:subagent:<id>\",\"label\":\"Check A\",\"runId\":\"<id>\",\"mode\":\"run\",\"expectsCompletionMessage\":true,\"context\":\"isola","{\"status\":\"accepted\",\"childSessionKey\":\"agent:main:subagent:<id>\",\"label\":\"Check B\",\"runId\":\"<id>\",\"mode\":\"run\",\"expectsCompletion
+{"at":"2027-01-01T19:43:57.251Z","who":"child A","step":"started"}
+{"at":"2027-01-01T19:43:57.391Z","who":"child B","step":"started"}
+{"at":"2027-01-01T19:44:18.411Z","who":"child B","step":"answered","reply":"7 notes"}
+{"at":"2027-01-01T19:44:18.479Z","who":"child A","step":"answered","reply":"42 open tasks"}

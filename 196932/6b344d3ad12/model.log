@@ -1,0 +1,6 @@
+--- global echo on
+{"at":"2027-01-01T19:37:37.772Z","transcriptInModelInput":"water the roses at six","reply":"Got it: roses, at six."}
+{"at":"2027-01-01T19:37:57.662Z","transcriptInModelInput":"water the tulips at seven","reply":"Got it: tulips, at seven."}
+{"at":"2027-01-01T19:38:34.942Z","transcriptInModelInput":"water the lilies at eight","reply":"Got it: lilies, at eight."}
+--- global echo off
+{"at":"2027-01-01T19:39:16.305Z","transcriptInModelInput":"water the violets at nine","reply":"Got it: violets, at nine."}
