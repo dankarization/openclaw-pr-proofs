@@ -1,0 +1,281 @@
+{
+ "commit": "6d155059caa24fce6ef3e0fdd8e1871965fb83f5",
+ "built": "6d155059caa24fce6ef3e0fdd8e1871965fb83f5",
+ "setting": "off",
+ "node": "v24.19.0",
+ "platform": "win32",
+ "results": [
+  {
+   "chat": "trip",
+   "titleAfterEachMessage": [
+    "Watering the garden",
+    "Watering the garden",
+    "Watering the garden",
+    "Watering the garden",
+    "Watering the garden",
+    "Watering the garden",
+    "Watering the garden",
+    "Watering the garden"
+   ],
+   "titleAfterReload": "Watering the garden",
+   "saved": {
+    "displayName": "Watering the garden"
+   }
+  },
+  {
+   "chat": "garden",
+   "titleAfterEachMessage": [
+    "Balcony tomatoes",
+    "Balcony tomatoes",
+    "Balcony tomatoes",
+    "Balcony tomatoes",
+    "Balcony tomatoes",
+    "Balcony tomatoes",
+    "Balcony tomatoes",
+    "Balcony tomatoes"
+   ],
+   "titleAfterReload": "Balcony tomatoes",
+   "saved": {
+    "displayName": "Balcony tomatoes"
+   }
+  }
+ ],
+ "titleRequests": [
+  {
+   "kind": "first title",
+   "answer": "Watering the garden"
+  },
+  {
+   "kind": "first title",
+   "answer": "Balcony tomatoes"
+  },
+  {
+   "kind": "first title",
+   "answer": "Descaling a kettle"
+  }
+ ],
+ "trace": [
+  {
+   "t": 33644,
+   "event": "gateway ready",
+   "commit": "6d155059caa24fce6ef3e0fdd8e1871965fb83f5",
+   "built": "6d155059caa24fce6ef3e0fdd8e1871965fb83f5",
+   "setting": "off"
+  },
+  {
+   "t": 81524,
+   "event": "first title request",
+   "answer": "Watering the garden",
+   "messages": 1
+  },
+  {
+   "t": 90776,
+   "event": "title on screen",
+   "chat": "trip",
+   "followUps": 0,
+   "title": "Watering the garden"
+  },
+  {
+   "t": 93496,
+   "event": "title on screen",
+   "chat": "trip",
+   "followUps": 1,
+   "title": "Watering the garden"
+  },
+  {
+   "t": 96387,
+   "event": "title on screen",
+   "chat": "trip",
+   "followUps": 2,
+   "title": "Watering the garden"
+  },
+  {
+   "t": 98872,
+   "event": "title on screen",
+   "chat": "trip",
+   "followUps": 3,
+   "title": "Watering the garden"
+  },
+  {
+   "t": 101387,
+   "event": "title on screen",
+   "chat": "trip",
+   "followUps": 4,
+   "title": "Watering the garden"
+  },
+  {
+   "t": 103936,
+   "event": "title on screen",
+   "chat": "trip",
+   "followUps": 5,
+   "title": "Watering the garden"
+  },
+  {
+   "t": 106443,
+   "event": "title on screen",
+   "chat": "trip",
+   "followUps": 6,
+   "title": "Watering the garden"
+  },
+  {
+   "t": 108919,
+   "event": "title on screen",
+   "chat": "trip",
+   "followUps": 7,
+   "title": "Watering the garden"
+  },
+  {
+   "t": 115156,
+   "event": "RESULT",
+   "chat": "trip",
+   "titleAfterEachMessage": [
+    "Watering the garden",
+    "Watering the garden",
+    "Watering the garden",
+    "Watering the garden",
+    "Watering the garden",
+    "Watering the garden",
+    "Watering the garden",
+    "Watering the garden"
+   ],
+   "titleAfterReload": "Watering the garden",
+   "saved": {
+    "displayName": "Watering the garden"
+   }
+  },
+  {
+   "t": 121333,
+   "event": "first title request",
+   "answer": "Balcony tomatoes",
+   "messages": 1
+  },
+  {
+   "t": 123710,
+   "event": "title on screen",
+   "chat": "garden",
+   "followUps": 0,
+   "title": "Balcony tomatoes"
+  },
+  {
+   "t": 126110,
+   "event": "title on screen",
+   "chat": "garden",
+   "followUps": 1,
+   "title": "Balcony tomatoes"
+  },
+  {
+   "t": 128511,
+   "event": "title on screen",
+   "chat": "garden",
+   "followUps": 2,
+   "title": "Balcony tomatoes"
+  },
+  {
+   "t": 131027,
+   "event": "title on screen",
+   "chat": "garden",
+   "followUps": 3,
+   "title": "Balcony tomatoes"
+  },
+  {
+   "t": 133581,
+   "event": "title on screen",
+   "chat": "garden",
+   "followUps": 4,
+   "title": "Balcony tomatoes"
+  },
+  {
+   "t": 136012,
+   "event": "title on screen",
+   "chat": "garden",
+   "followUps": 5,
+   "title": "Balcony tomatoes"
+  },
+  {
+   "t": 138524,
+   "event": "title on screen",
+   "chat": "garden",
+   "followUps": 6,
+   "title": "Balcony tomatoes"
+  },
+  {
+   "t": 141141,
+   "event": "title on screen",
+   "chat": "garden",
+   "followUps": 7,
+   "title": "Balcony tomatoes"
+  },
+  {
+   "t": 147540,
+   "event": "RESULT",
+   "chat": "garden",
+   "titleAfterEachMessage": [
+    "Balcony tomatoes",
+    "Balcony tomatoes",
+    "Balcony tomatoes",
+    "Balcony tomatoes",
+    "Balcony tomatoes",
+    "Balcony tomatoes",
+    "Balcony tomatoes",
+    "Balcony tomatoes"
+   ],
+   "titleAfterReload": "Balcony tomatoes",
+   "saved": {
+    "displayName": "Balcony tomatoes"
+   }
+  },
+  {
+   "t": 153934,
+   "event": "first title request",
+   "answer": "Descaling a kettle",
+   "messages": 1
+  },
+  {
+   "t": 156158,
+   "event": "title on screen",
+   "chat": "renamed",
+   "followUps": 0,
+   "title": "Descaling a kettle"
+  },
+  {
+   "t": 158542,
+   "event": "title on screen",
+   "chat": "renamed",
+   "followUps": 1,
+   "title": "Descaling a kettle"
+  },
+  {
+   "t": 160965,
+   "event": "title on screen",
+   "chat": "renamed",
+   "followUps": 2,
+   "title": "Descaling a kettle"
+  },
+  {
+   "t": 163496,
+   "event": "title on screen",
+   "chat": "renamed",
+   "followUps": 3,
+   "title": "Descaling a kettle"
+  },
+  {
+   "t": 166057,
+   "event": "title on screen",
+   "chat": "renamed",
+   "followUps": 4,
+   "title": "Descaling a kettle"
+  },
+  {
+   "t": 168496,
+   "event": "title on screen",
+   "chat": "renamed",
+   "followUps": 5,
+   "title": "Descaling a kettle"
+  },
+  {
+   "t": 231253,
+   "event": "title requests",
+   "total": 3
+  }
+ ]
+}

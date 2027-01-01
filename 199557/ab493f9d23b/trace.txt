@@ -1,0 +1,49 @@
+write turn hook: session-controller.lifecycle-7i6i1TRZ.mjs
+round 1: 2 of 2 notes wait for the write turn; then sessions.reset
+  session id kept, lifecycle revision changed, reset answered 172 ms after the write turn was given back
+  plain: INVALID_REQUEST (no reason): AbortError: agent run aborted: code=OPENCLAW_DIRECT_ABORT (answered 123 ms after the reset was sent, 877 ms before the write turn was given back)
+  versioned: INVALID_REQUEST session-changed: Session "<key>" changed. Re-read the session before choosing where to inject. (answered 126 ms after the reset was sent, 874 ms before the write turn was given back)
+  after: OK (sent after the reset)
+  the message that held the turn: OK
+round 2: 2 of 2 notes wait for the write turn; then sessions.reset
+  session id kept, lifecycle revision changed, reset answered 81 ms after the write turn was given back
+  plain: INVALID_REQUEST (no reason): AbortError: agent run aborted: code=OPENCLAW_DIRECT_ABORT (answered 21 ms after the reset was sent, 980 ms before the write turn was given back)
+  versioned: INVALID_REQUEST session-changed: Session "<key>" changed. Re-read the session before choosing where to inject. (answered 22 ms after the reset was sent, 979 ms before the write turn was given back)
+  after: OK (sent after the reset)
+  the message that held the turn: OK
+round 3: 2 of 2 notes wait for the write turn; then sessions.reset
+  session id kept, lifecycle revision changed, reset answered 85 ms after the write turn was given back
+  plain: INVALID_REQUEST (no reason): AbortError: agent run aborted: code=OPENCLAW_DIRECT_ABORT (answered 26 ms after the reset was sent, 975 ms before the write turn was given back)
+  versioned: INVALID_REQUEST session-changed: Session "<key>" changed. Re-read the session before choosing where to inject. (answered 28 ms after the reset was sent, 973 ms before the write turn was given back)
+  after: OK (sent after the reset)
+  the message that held the turn: OK
+round 4: 2 of 2 notes wait for the write turn; then sessions.reset
+  session id kept, lifecycle revision changed, reset answered 67 ms after the write turn was given back
+  plain: INVALID_REQUEST (no reason): AbortError: agent run aborted: code=OPENCLAW_DIRECT_ABORT (answered 23 ms after the reset was sent, 978 ms before the write turn was given back)
+  versioned: INVALID_REQUEST session-changed: Session "<key>" changed. Re-read the session before choosing where to inject. (answered 24 ms after the reset was sent, 977 ms before the write turn was given back)
+  after: OK (sent after the reset)
+  the message that held the turn: OK
+round 5: 2 of 2 notes wait for the write turn; then sessions.reset
+  session id kept, lifecycle revision changed, reset answered 54 ms after the write turn was given back
+  plain: INVALID_REQUEST (no reason): AbortError: agent run aborted: code=OPENCLAW_DIRECT_ABORT (answered 32 ms after the reset was sent, 969 ms before the write turn was given back)
+  versioned: INVALID_REQUEST session-changed: Session "<key>" changed. Re-read the session before choosing where to inject. (answered 32 ms after the reset was sent, 969 ms before the write turn was given back)
+  after: OK (sent after the reset)
+  the message that held the turn: OK
+
+note | answer | rows in the transcript | chat events
+NOTE-1-plain | INVALID_REQUEST (no reason) | 0 | 0
+NOTE-1-versioned | INVALID_REQUEST session-changed | 0 | 0
+NOTE-1-after | OK | 1 | 1
+NOTE-2-plain | INVALID_REQUEST (no reason) | 0 | 0
+NOTE-2-versioned | INVALID_REQUEST session-changed | 0 | 0
+NOTE-2-after | OK | 1 | 1
+NOTE-3-plain | INVALID_REQUEST (no reason) | 0 | 0
+NOTE-3-versioned | INVALID_REQUEST session-changed | 0 | 0
+NOTE-3-after | OK | 1 | 1
+NOTE-4-plain | INVALID_REQUEST (no reason) | 0 | 0
+NOTE-4-versioned | INVALID_REQUEST session-changed | 0 | 0
+NOTE-4-after | OK | 1 | 1
+NOTE-5-plain | INVALID_REQUEST (no reason) | 0 | 0
+NOTE-5-versioned | INVALID_REQUEST session-changed | 0 | 0
+NOTE-5-after | OK | 1 | 1
+commit ab493f9d23b5718b8f8e106af0cd7d240e5bcf4e; build ab493f9d23b5718b8f8e106af0cd7d240e5bcf4e; node v24.19.0; win32

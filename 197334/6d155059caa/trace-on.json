@@ -1,0 +1,402 @@
+{
+ "commit": "6d155059caa24fce6ef3e0fdd8e1871965fb83f5",
+ "built": "6d155059caa24fce6ef3e0fdd8e1871965fb83f5",
+ "setting": "on",
+ "node": "v24.19.0",
+ "platform": "win32",
+ "results": [
+  {
+   "chat": "trip",
+   "titleAfterEachMessage": [
+    "Watering the garden",
+    "Watering the garden",
+    "Watering the garden",
+    "Watering the garden",
+    "Watering the garden",
+    "Watering the garden",
+    "Train trip in Georgia",
+    "Train trip in Georgia"
+   ],
+   "titleAfterReload": "Train trip in Georgia",
+   "saved": {
+    "displayName": "Train trip in Georgia"
+   }
+  },
+  {
+   "chat": "garden",
+   "titleAfterEachMessage": [
+    "Balcony tomatoes",
+    "Balcony tomatoes",
+    "Balcony tomatoes",
+    "Balcony tomatoes",
+    "Balcony tomatoes",
+    "Balcony tomatoes",
+    "Balcony tomatoes",
+    "Balcony tomatoes"
+   ],
+   "titleAfterReload": "Balcony tomatoes",
+   "saved": {
+    "displayName": "Balcony tomatoes"
+   }
+  },
+  {
+   "chat": "renamed",
+   "titleAfterEachMessage": [
+    "Descaling a kettle",
+    "Descaling a kettle",
+    "Descaling a kettle",
+    "Descaling a kettle",
+    "Descaling a kettle",
+    "Descaling a kettle",
+    "My kettle notes",
+    "My kettle notes"
+   ],
+   "titleAfterReload": "My kettle notes",
+   "saved": {
+    "displayName": "My kettle notes",
+    "label": "My kettle notes"
+   }
+  }
+ ],
+ "titleRequests": [
+  {
+   "kind": "first title",
+   "answer": "Watering the garden"
+  },
+  {
+   "kind": "review",
+   "answer": "Train trip in Georgia",
+   "source": [
+    "Current title: Watering the garden\\",
+    "User: When should I water the garden in July?\\",
+    "User: Now something else. How do I get from Tbilisi to Batumi?\\",
+    "User: Is there a morning train?\\",
+    "User: How long is the train ride?\\",
+    "User: Can I take a bike on the train?\\",
+    "User: Where is the station in Batumi?\\",
+    "User: Do I need to book the train early?\\"
+   ]
+  },
+  {
+   "kind": "first title",
+   "answer": "Balcony tomatoes"
+  },
+  {
+   "kind": "review",
+   "answer": "Balcony tomatoes",
+   "source": [
+    "Current title: Balcony tomatoes\\",
+    "User: Which tomatoes grow well on a balcony?\\",
+    "User: How big should the pot be?\\",
+    "User: How often do I water tomatoes?\\",
+    "User: Do they need full sun?\\",
+    "User: When do I plant the tomatoes?\\",
+    "User: Which soil is best for the pots?\\",
+    "User: Can I keep the tomatoes indoors?\\"
+   ]
+  },
+  {
+   "kind": "first title",
+   "answer": "Descaling a kettle"
+  },
+  {
+   "kind": "review",
+   "answer": "Train trip in Georgia",
+   "source": [
+    "Current title: Descaling a kettle\\",
+    "User: How do I descale a kettle?\\",
+    "User: Another topic. Which train goes to Kutaisi?\\",
+    "User: Is there a later train?\\",
+    "User: How much is the train?\\",
+    "User: Is there food on the train?\\",
+    "User: Can I buy the train ticket online?\\",
+    "User: Does the train stop in Gori?\\"
+   ]
+  }
+ ],
+ "trace": [
+  {
+   "t": 32669,
+   "event": "gateway ready",
+   "commit": "6d155059caa24fce6ef3e0fdd8e1871965fb83f5",
+   "built": "6d155059caa24fce6ef3e0fdd8e1871965fb83f5",
+   "setting": "on"
+  },
+  {
+   "t": 77127,
+   "event": "first title request",
+   "answer": "Watering the garden",
+   "messages": 1
+  },
+  {
+   "t": 85942,
+   "event": "title on screen",
+   "chat": "trip",
+   "followUps": 0,
+   "title": "Watering the garden"
+  },
+  {
+   "t": 88648,
+   "event": "title on screen",
+   "chat": "trip",
+   "followUps": 1,
+   "title": "Watering the garden"
+  },
+  {
+   "t": 91192,
+   "event": "title on screen",
+   "chat": "trip",
+   "followUps": 2,
+   "title": "Watering the garden"
+  },
+  {
+   "t": 93762,
+   "event": "title on screen",
+   "chat": "trip",
+   "followUps": 3,
+   "title": "Watering the garden"
+  },
+  {
+   "t": 96165,
+   "event": "title on screen",
+   "chat": "trip",
+   "followUps": 4,
+   "title": "Watering the garden"
+  },
+  {
+   "t": 98581,
+   "event": "title on screen",
+   "chat": "trip",
+   "followUps": 5,
+   "title": "Watering the garden"
+  },
+  {
+   "t": 98960,
+   "event": "title review request",
+   "answer": "Train trip in Georgia",
+   "messages": 7
+  },
+  {
+   "t": 101285,
+   "event": "title on screen",
+   "chat": "trip",
+   "followUps": 6,
+   "title": "Train trip in Georgia"
+  },
+  {
+   "t": 103894,
+   "event": "title on screen",
+   "chat": "trip",
+   "followUps": 7,
+   "title": "Train trip in Georgia"
+  },
+  {
+   "t": 110235,
+   "event": "RESULT",
+   "chat": "trip",
+   "titleAfterEachMessage": [
+    "Watering the garden",
+    "Watering the garden",
+    "Watering the garden",
+    "Watering the garden",
+    "Watering the garden",
+    "Watering the garden",
+    "Train trip in Georgia",
+    "Train trip in Georgia"
+   ],
+   "titleAfterReload": "Train trip in Georgia",
+   "saved": {
+    "displayName": "Train trip in Georgia"
+   }
+  },
+  {
+   "t": 116697,
+   "event": "first title request",
+   "answer": "Balcony tomatoes",
+   "messages": 1
+  },
+  {
+   "t": 118912,
+   "event": "title on screen",
+   "chat": "garden",
+   "followUps": 0,
+   "title": "Balcony tomatoes"
+  },
+  {
+   "t": 121417,
+   "event": "title on screen",
+   "chat": "garden",
+   "followUps": 1,
+   "title": "Balcony tomatoes"
+  },
+  {
+   "t": 123814,
+   "event": "title on screen",
+   "chat": "garden",
+   "followUps": 2,
+   "title": "Balcony tomatoes"
+  },
+  {
+   "t": 126245,
+   "event": "title on screen",
+   "chat": "garden",
+   "followUps": 3,
+   "title": "Balcony tomatoes"
+  },
+  {
+   "t": 128523,
+   "event": "title on screen",
+   "chat": "garden",
+   "followUps": 4,
+   "title": "Balcony tomatoes"
+  },
+  {
+   "t": 131107,
+   "event": "title on screen",
+   "chat": "garden",
+   "followUps": 5,
+   "title": "Balcony tomatoes"
+  },
+  {
+   "t": 131428,
+   "event": "title review request",
+   "answer": "Balcony tomatoes",
+   "messages": 7
+  },
+  {
+   "t": 133500,
+   "event": "title on screen",
+   "chat": "garden",
+   "followUps": 6,
+   "title": "Balcony tomatoes"
+  },
+  {
+   "t": 135972,
+   "event": "title on screen",
+   "chat": "garden",
+   "followUps": 7,
+   "title": "Balcony tomatoes"
+  },
+  {
+   "t": 142775,
+   "event": "RESULT",
+   "chat": "garden",
+   "titleAfterEachMessage": [
+    "Balcony tomatoes",
+    "Balcony tomatoes",
+    "Balcony tomatoes",
+    "Balcony tomatoes",
+    "Balcony tomatoes",
+    "Balcony tomatoes",
+    "Balcony tomatoes",
+    "Balcony tomatoes"
+   ],
+   "titleAfterReload": "Balcony tomatoes",
+   "saved": {
+    "displayName": "Balcony tomatoes"
+   }
+  },
+  {
+   "t": 148885,
+   "event": "first title request",
+   "answer": "Descaling a kettle",
+   "messages": 1
+  },
+  {
+   "t": 150935,
+   "event": "title on screen",
+   "chat": "renamed",
+   "followUps": 0,
+   "title": "Descaling a kettle"
+  },
+  {
+   "t": 153072,
+   "event": "title on screen",
+   "chat": "renamed",
+   "followUps": 1,
+   "title": "Descaling a kettle"
+  },
+  {
+   "t": 155629,
+   "event": "title on screen",
+   "chat": "renamed",
+   "followUps": 2,
+   "title": "Descaling a kettle"
+  },
+  {
+   "t": 158064,
+   "event": "title on screen",
+   "chat": "renamed",
+   "followUps": 3,
+   "title": "Descaling a kettle"
+  },
+  {
+   "t": 160482,
+   "event": "title on screen",
+   "chat": "renamed",
+   "followUps": 4,
+   "title": "Descaling a kettle"
+  },
+  {
+   "t": 162956,
+   "event": "title on screen",
+   "chat": "renamed",
+   "followUps": 5,
+   "title": "Descaling a kettle"
+  },
+  {
+   "t": 163269,
+   "event": "title review request",
+   "answer": "Train trip in Georgia",
+   "messages": 7
+  },
+  {
+   "t": 165353,
+   "event": "the person renames the chat while the review request runs"
+  },
+  {
+   "t": 166512,
+   "event": "the model answers the review request",
+   "answer": "Train trip in Georgia"
+  },
+  {
+   "t": 169515,
+   "event": "title on screen",
+   "chat": "renamed",
+   "followUps": 6,
+   "title": "My kettle notes"
+  },
+  {
+   "t": 172119,
+   "event": "title on screen",
+   "chat": "renamed",
+   "followUps": 7,
+   "title": "My kettle notes"
+  },
+  {
+   "t": 179037,
+   "event": "RESULT",
+   "chat": "renamed",
+   "titleAfterEachMessage": [
+    "Descaling a kettle",
+    "Descaling a kettle",
+    "Descaling a kettle",
+    "Descaling a kettle",
+    "Descaling a kettle",
+    "Descaling a kettle",
+    "My kettle notes",
+    "My kettle notes"
+   ],
+   "titleAfterReload": "My kettle notes",
+   "saved": {
+    "displayName": "My kettle notes",
+    "label": "My kettle notes"
+   }
+  },
+  {
+   "t": 179864,
+   "event": "title requests",
+   "total": 6
+  }
+ ]
+}
