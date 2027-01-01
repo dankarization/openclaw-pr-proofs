@@ -1,0 +1,513 @@
+{
+ "label": "pr-c",
+ "commit": "9068cf539877d8d31bd2e84d40408bbb2d1e7669",
+ "results": [
+  {
+   "scenario": "13-reply-stopped",
+   "noteBeforeStop": false,
+   "afterStop": {
+    "queue": "Queue paused You requested a stop",
+    "pausedRows": 2,
+    "reasons": 0
+   },
+   "requestsByThen": 1
+  },
+  {
+   "scenario": "13-reply-stopped",
+   "onNewPage": {
+    "queue": "Queue paused You requested a stop",
+    "pausedRows": 2,
+    "reasons": 0
+   },
+   "requestsByThen": 1
+  },
+  {
+   "scenario": "13-reply-stopped",
+   "rowsLeft": 0,
+   "modelRequests": [
+    {
+     "id": "stopped",
+     "corrections": [],
+     "outputs": []
+    }
+   ]
+  }
+ ],
+ "trace": [
+  {
+   "t": 50771,
+   "scenario": "setup",
+   "event": "gateway ready",
+   "commit": "9068cf539877d8d31bd2e84d40408bbb2d1e7669"
+  },
+  {
+   "t": 91054,
+   "scenario": "setup",
+   "event": "control ui",
+   "bundle": "/assets/index-B0idk-e4.js"
+  },
+  {
+   "t": 99656,
+   "scenario": "13-reply-stopped",
+   "event": "page opens a Gateway connection"
+  },
+  {
+   "t": 100192,
+   "scenario": "13-reply-stopped",
+   "event": "rpc request",
+   "method": "sessions.messages.subscribe",
+   "initialHistory": true,
+   "request": "req-1"
+  },
+  {
+   "t": 101100,
+   "scenario": "13-reply-stopped",
+   "event": "rpc request",
+   "method": "chat.send",
+   "request": "req-2",
+   "run": "run-1"
+  },
+  {
+   "t": 101128,
+   "scenario": "13-reply-stopped",
+   "event": "user sends",
+   "text": "Build the monthly report. [report stopped]"
+  },
+  {
+   "t": 103719,
+   "scenario": "13-reply-stopped",
+   "event": "rpc response",
+   "method": "chat.send",
+   "request": "req-2",
+   "ok": true
+  },
+  {
+   "t": 105921,
+   "scenario": "13-reply-stopped",
+   "event": "rpc request",
+   "method": "sessions.patch",
+   "request": "req-3"
+  },
+  {
+   "t": 106053,
+   "scenario": "13-reply-stopped",
+   "event": "rpc response",
+   "method": "sessions.patch",
+   "request": "req-3",
+   "ok": true
+  },
+  {
+   "t": 112401,
+   "scenario": "13-reply-stopped",
+   "event": "model request",
+   "report": "stopped",
+   "corrections": [],
+   "commandResults": []
+  },
+  {
+   "t": 113513,
+   "scenario": "13-reply-stopped",
+   "event": "the same person queues a message on the Gateway",
+   "text": "Use metric units. [think 16s] (note A)"
+  },
+  {
+   "t": 113745,
+   "scenario": "13-reply-stopped",
+   "event": "Gateway answered the queued message",
+   "ok": true
+  },
+  {
+   "t": 113872,
+   "scenario": "13-reply-stopped",
+   "event": "Gateway reports the waiting message",
+   "run": "run-2",
+   "state": "queued"
+  },
+  {
+   "t": 115826,
+   "scenario": "13-reply-stopped",
+   "event": "the same person queues a message on the Gateway",
+   "text": "Add a chart. (note B)"
+  },
+  {
+   "t": 115918,
+   "scenario": "13-reply-stopped",
+   "event": "Gateway answered the queued message",
+   "ok": true
+  },
+  {
+   "t": 116002,
+   "scenario": "13-reply-stopped",
+   "event": "Gateway reports the waiting message",
+   "run": "run-3",
+   "state": "queued"
+  },
+  {
+   "t": 116517,
+   "scenario": "13-reply-stopped",
+   "event": "rpc request",
+   "method": "sessions.patch",
+   "request": "req-4"
+  },
+  {
+   "t": 116613,
+   "scenario": "13-reply-stopped",
+   "event": "Gateway reports the waiting message",
+   "run": "run-2",
+   "state": "queued",
+   "queued": true
+  },
+  {
+   "t": 116614,
+   "scenario": "13-reply-stopped",
+   "event": "Gateway reports the waiting message",
+   "run": "run-3",
+   "state": "queued",
+   "queued": true
+  },
+  {
+   "t": 116616,
+   "scenario": "13-reply-stopped",
+   "event": "rpc response",
+   "method": "sessions.patch",
+   "request": "req-4",
+   "ok": true
+  },
+  {
+   "t": 117626,
+   "scenario": "13-reply-stopped",
+   "event": "rpc request",
+   "method": "chat.steerNow",
+   "request": "req-5",
+   "run": "run-2",
+   "retryQueued": true
+  },
+  {
+   "t": 117662,
+   "scenario": "13-reply-stopped",
+   "event": "user clicks Steer on the queue row",
+   "text": "(note A)"
+  },
+  {
+   "t": 117710,
+   "scenario": "13-reply-stopped",
+   "event": "rpc request",
+   "method": "chat.history",
+   "request": "req-6",
+   "inputRunIds": [
+    "run-2",
+    "run-3"
+   ]
+  },
+  {
+   "t": 117744,
+   "scenario": "13-reply-stopped",
+   "event": "rpc response",
+   "method": "chat.steerNow",
+   "request": "req-5",
+   "ok": true,
+   "payload": {
+    "status": "accepted"
+   }
+  },
+  {
+   "t": 117801,
+   "scenario": "13-reply-stopped",
+   "event": "rpc request",
+   "method": "chat.history",
+   "request": "req-7",
+   "inputRunIds": [
+    "run-2",
+    "run-3"
+   ]
+  },
+  {
+   "t": 117802,
+   "scenario": "13-reply-stopped",
+   "event": "Gateway reports the waiting message",
+   "run": "run-2",
+   "state": "queued",
+   "steerNow": {
+    "status": "blocked",
+    "tools": []
+   }
+  },
+  {
+   "t": 117802,
+   "scenario": "13-reply-stopped",
+   "event": "rpc response",
+   "method": "chat.history",
+   "request": "req-6",
+   "ok": true,
+   "inputReceipts": [
+    {
+     "run": "run-2",
+     "state": "pending"
+    },
+    {
+     "run": "run-3",
+     "state": "pending",
+     "queued": true
+    }
+   ]
+  },
+  {
+   "t": 117842,
+   "scenario": "13-reply-stopped",
+   "event": "rpc request",
+   "method": "chat.history",
+   "request": "req-8",
+   "inputRunIds": [
+    "run-2",
+    "run-3"
+   ]
+  },
+  {
+   "t": 117862,
+   "scenario": "13-reply-stopped",
+   "event": "rpc response",
+   "method": "chat.history",
+   "request": "req-7",
+   "ok": true,
+   "inputReceipts": [
+    {
+     "run": "run-2",
+     "state": "pending"
+    },
+    {
+     "run": "run-3",
+     "state": "pending",
+     "queued": true
+    }
+   ]
+  },
+  {
+   "t": 117905,
+   "scenario": "13-reply-stopped",
+   "event": "rpc response",
+   "method": "chat.history",
+   "request": "req-8",
+   "ok": true,
+   "inputReceipts": [
+    {
+     "run": "run-2",
+     "state": "pending"
+    },
+    {
+     "run": "run-3",
+     "state": "pending",
+     "queued": true
+    }
+   ]
+  },
+  {
+   "t": 120201,
+   "scenario": "13-reply-stopped",
+   "event": "rpc request",
+   "method": "chat.steerNow",
+   "request": "req-9",
+   "run": "run-3",
+   "retryQueued": true
+  },
+  {
+   "t": 120231,
+   "scenario": "13-reply-stopped",
+   "event": "user clicks Steer on the queue row",
+   "text": "(note B)"
+  },
+  {
+   "t": 120263,
+   "scenario": "13-reply-stopped",
+   "event": "rpc request",
+   "method": "chat.history",
+   "request": "req-10",
+   "inputRunIds": [
+    "run-3"
+   ]
+  },
+  {
+   "t": 120282,
+   "scenario": "13-reply-stopped",
+   "event": "rpc response",
+   "method": "chat.steerNow",
+   "request": "req-9",
+   "ok": true,
+   "payload": {
+    "status": "accepted"
+   }
+  },
+  {
+   "t": 120298,
+   "scenario": "13-reply-stopped",
+   "event": "rpc request",
+   "method": "chat.history",
+   "request": "req-11",
+   "inputRunIds": [
+    "run-3"
+   ]
+  },
+  {
+   "t": 120324,
+   "scenario": "13-reply-stopped",
+   "event": "Gateway reports the waiting message",
+   "run": "run-3",
+   "state": "queued",
+   "steerNow": {
+    "status": "blocked",
+    "tools": []
+   }
+  },
+  {
+   "t": 120324,
+   "scenario": "13-reply-stopped",
+   "event": "rpc response",
+   "method": "chat.history",
+   "request": "req-10",
+   "ok": true,
+   "inputReceipts": [
+    {
+     "run": "run-3",
+     "state": "pending"
+    }
+   ]
+  },
+  {
+   "t": 120353,
+   "scenario": "13-reply-stopped",
+   "event": "rpc request",
+   "method": "chat.history",
+   "request": "req-12",
+   "inputRunIds": [
+    "run-3"
+   ]
+  },
+  {
+   "t": 120373,
+   "scenario": "13-reply-stopped",
+   "event": "rpc response",
+   "method": "chat.history",
+   "request": "req-11",
+   "ok": true,
+   "inputReceipts": [
+    {
+     "run": "run-3",
+     "state": "pending"
+    }
+   ]
+  },
+  {
+   "t": 120404,
+   "scenario": "13-reply-stopped",
+   "event": "rpc response",
+   "method": "chat.history",
+   "request": "req-12",
+   "ok": true,
+   "inputReceipts": [
+    {
+     "run": "run-3",
+     "state": "pending"
+    }
+   ]
+  },
+  {
+   "t": 122811,
+   "scenario": "13-reply-stopped",
+   "event": "screenshot",
+   "file": "13a-both-accepted.png"
+  },
+  {
+   "t": 122898,
+   "scenario": "13-reply-stopped",
+   "event": "user clicks Stop"
+  },
+  {
+   "t": 123288,
+   "scenario": "13-reply-stopped",
+   "event": "Gateway reports the waiting message",
+   "run": "run-2",
+   "state": "queued",
+   "steerNow": {
+    "status": "blocked",
+    "tools": []
+   },
+   "steerOutcome": {
+    "status": "queued",
+    "reason": "target_ended"
+   }
+  },
+  {
+   "t": 123288,
+   "scenario": "13-reply-stopped",
+   "event": "Gateway reports the waiting message",
+   "run": "run-3",
+   "state": "queued",
+   "steerNow": {
+    "status": "blocked",
+    "tools": []
+   },
+   "steerOutcome": {
+    "status": "queued",
+    "reason": "target_ended"
+   }
+  },
+  {
+   "t": 125413,
+   "scenario": "13-reply-stopped",
+   "event": "screenshot",
+   "file": "13b-paused-by-stop.png"
+  },
+  {
+   "t": 125413,
+   "scenario": "13-reply-stopped",
+   "event": "RESULT",
+   "noteBeforeStop": false,
+   "afterStop": {
+    "queue": "Queue paused You requested a stop",
+    "pausedRows": 2,
+    "reasons": 0
+   },
+   "requestsByThen": 1
+  },
+  {
+   "t": 125452,
+   "scenario": "13-reply-stopped",
+   "event": "the person opens the chat on a new page"
+  },
+  {
+   "t": 127365,
+   "scenario": "13-reply-stopped",
+   "event": "RESULT",
+   "onNewPage": {
+    "queue": "Queue paused You requested a stop",
+    "pausedRows": 2,
+    "reasons": 0
+   },
+   "requestsByThen": 1
+  },
+  {
+   "t": 127499,
+   "scenario": "13-reply-stopped",
+   "event": "command released",
+   "id": "stopped"
+  },
+  {
+   "t": 130502,
+   "scenario": "13-reply-stopped",
+   "event": "RESULT",
+   "rowsLeft": 0,
+   "modelRequests": [
+    {
+     "id": "stopped",
+     "corrections": [],
+     "outputs": []
+    }
+   ]
+  },
+  {
+   "t": 131172,
+   "scenario": "13-reply-stopped",
+   "event": "stopped",
+   "gatewayChildLeft": false
+  }
+ ]
+}
