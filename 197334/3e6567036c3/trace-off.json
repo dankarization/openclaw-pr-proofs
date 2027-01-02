@@ -1,0 +1,442 @@
+{
+ "commit": "3e6567036c3557aeeaceed186f45e29c9a9fc4f7",
+ "built": "3e6567036c3557aeeaceed186f45e29c9a9fc4f7",
+ "setting": "off",
+ "node": "v24.19.0",
+ "platform": "win32",
+ "results": [
+  {
+   "chat": "trip",
+   "titleAfterEachMessage": [
+    "Watering the garden",
+    "Watering the garden",
+    "Watering the garden",
+    "Watering the garden",
+    "Watering the garden",
+    "Watering the garden",
+    "Watering the garden",
+    "Watering the garden"
+   ],
+   "titleAfterReload": "Watering the garden",
+   "saved": {
+    "displayName": "Watering the garden"
+   }
+  },
+  {
+   "chat": "garden",
+   "titleAfterEachMessage": [
+    "Balcony tomatoes",
+    "Balcony tomatoes",
+    "Balcony tomatoes",
+    "Balcony tomatoes",
+    "Balcony tomatoes",
+    "Balcony tomatoes",
+    "Balcony tomatoes",
+    "Balcony tomatoes"
+   ],
+   "titleAfterReload": "Balcony tomatoes",
+   "saved": {
+    "displayName": "Balcony tomatoes"
+   }
+  },
+  {
+   "chat": "renamed",
+   "titleAfterEachMessage": [
+    "Descaling a kettle",
+    "Descaling a kettle",
+    "Descaling a kettle",
+    "Descaling a kettle",
+    "Descaling a kettle",
+    "Descaling a kettle",
+    "Descaling a kettle",
+    "Descaling a kettle"
+   ],
+   "titleAfterReload": "Descaling a kettle",
+   "saved": {
+    "displayName": "Descaling a kettle"
+   }
+  },
+  {
+   "chat": "prepared",
+   "titleAfterEachMessage": [
+    "Cleaning a coffee grinder",
+    "Cleaning a coffee grinder",
+    "Cleaning a coffee grinder",
+    "Cleaning a coffee grinder",
+    "Cleaning a coffee grinder",
+    "Cleaning a coffee grinder",
+    "Cleaning a coffee grinder",
+    "Cleaning a coffee grinder"
+   ],
+   "titleAfterReload": "Cleaning a coffee grinder",
+   "saved": {
+    "displayName": "Cleaning a coffee grinder"
+   }
+  }
+ ],
+ "titleRequests": [
+  {
+   "kind": "first title",
+   "answer": "Watering the garden"
+  },
+  {
+   "kind": "first title",
+   "answer": "Balcony tomatoes"
+  },
+  {
+   "kind": "first title",
+   "answer": "Descaling a kettle"
+  },
+  {
+   "kind": "first title",
+   "answer": "Cleaning a coffee grinder"
+  }
+ ],
+ "trace": [
+  {
+   "t": 32373,
+   "event": "gateway ready",
+   "commit": "3e6567036c3557aeeaceed186f45e29c9a9fc4f7",
+   "built": "3e6567036c3557aeeaceed186f45e29c9a9fc4f7",
+   "setting": "off"
+  },
+  {
+   "t": 84879,
+   "event": "first title request",
+   "route": "/v1/responses",
+   "answer": "Watering the garden",
+   "messages": 1
+  },
+  {
+   "t": 87082,
+   "event": "title on screen",
+   "chat": "trip",
+   "followUps": 0,
+   "title": "Watering the garden"
+  },
+  {
+   "t": 89542,
+   "event": "title on screen",
+   "chat": "trip",
+   "followUps": 1,
+   "title": "Watering the garden"
+  },
+  {
+   "t": 91944,
+   "event": "title on screen",
+   "chat": "trip",
+   "followUps": 2,
+   "title": "Watering the garden"
+  },
+  {
+   "t": 94284,
+   "event": "title on screen",
+   "chat": "trip",
+   "followUps": 3,
+   "title": "Watering the garden"
+  },
+  {
+   "t": 96799,
+   "event": "title on screen",
+   "chat": "trip",
+   "followUps": 4,
+   "title": "Watering the garden"
+  },
+  {
+   "t": 99225,
+   "event": "title on screen",
+   "chat": "trip",
+   "followUps": 5,
+   "title": "Watering the garden"
+  },
+  {
+   "t": 101594,
+   "event": "title on screen",
+   "chat": "trip",
+   "followUps": 6,
+   "title": "Watering the garden"
+  },
+  {
+   "t": 104131,
+   "event": "title on screen",
+   "chat": "trip",
+   "followUps": 7,
+   "title": "Watering the garden"
+  },
+  {
+   "t": 110917,
+   "event": "RESULT",
+   "chat": "trip",
+   "titleAfterEachMessage": [
+    "Watering the garden",
+    "Watering the garden",
+    "Watering the garden",
+    "Watering the garden",
+    "Watering the garden",
+    "Watering the garden",
+    "Watering the garden",
+    "Watering the garden"
+   ],
+   "titleAfterReload": "Watering the garden",
+   "saved": {
+    "displayName": "Watering the garden"
+   }
+  },
+  {
+   "t": 117467,
+   "event": "first title request",
+   "route": "/v1/responses",
+   "answer": "Balcony tomatoes",
+   "messages": 1
+  },
+  {
+   "t": 119733,
+   "event": "title on screen",
+   "chat": "garden",
+   "followUps": 0,
+   "title": "Balcony tomatoes"
+  },
+  {
+   "t": 121854,
+   "event": "title on screen",
+   "chat": "garden",
+   "followUps": 1,
+   "title": "Balcony tomatoes"
+  },
+  {
+   "t": 123983,
+   "event": "title on screen",
+   "chat": "garden",
+   "followUps": 2,
+   "title": "Balcony tomatoes"
+  },
+  {
+   "t": 126603,
+   "event": "title on screen",
+   "chat": "garden",
+   "followUps": 3,
+   "title": "Balcony tomatoes"
+  },
+  {
+   "t": 128950,
+   "event": "title on screen",
+   "chat": "garden",
+   "followUps": 4,
+   "title": "Balcony tomatoes"
+  },
+  {
+   "t": 131310,
+   "event": "title on screen",
+   "chat": "garden",
+   "followUps": 5,
+   "title": "Balcony tomatoes"
+  },
+  {
+   "t": 133976,
+   "event": "title on screen",
+   "chat": "garden",
+   "followUps": 6,
+   "title": "Balcony tomatoes"
+  },
+  {
+   "t": 136484,
+   "event": "title on screen",
+   "chat": "garden",
+   "followUps": 7,
+   "title": "Balcony tomatoes"
+  },
+  {
+   "t": 143554,
+   "event": "RESULT",
+   "chat": "garden",
+   "titleAfterEachMessage": [
+    "Balcony tomatoes",
+    "Balcony tomatoes",
+    "Balcony tomatoes",
+    "Balcony tomatoes",
+    "Balcony tomatoes",
+    "Balcony tomatoes",
+    "Balcony tomatoes",
+    "Balcony tomatoes"
+   ],
+   "titleAfterReload": "Balcony tomatoes",
+   "saved": {
+    "displayName": "Balcony tomatoes"
+   }
+  },
+  {
+   "t": 150166,
+   "event": "first title request",
+   "route": "/v1/responses",
+   "answer": "Descaling a kettle",
+   "messages": 1
+  },
+  {
+   "t": 152290,
+   "event": "title on screen",
+   "chat": "renamed",
+   "followUps": 0,
+   "title": "Descaling a kettle"
+  },
+  {
+   "t": 154782,
+   "event": "title on screen",
+   "chat": "renamed",
+   "followUps": 1,
+   "title": "Descaling a kettle"
+  },
+  {
+   "t": 157259,
+   "event": "title on screen",
+   "chat": "renamed",
+   "followUps": 2,
+   "title": "Descaling a kettle"
+  },
+  {
+   "t": 159685,
+   "event": "title on screen",
+   "chat": "renamed",
+   "followUps": 3,
+   "title": "Descaling a kettle"
+  },
+  {
+   "t": 161967,
+   "event": "title on screen",
+   "chat": "renamed",
+   "followUps": 4,
+   "title": "Descaling a kettle"
+  },
+  {
+   "t": 164380,
+   "event": "title on screen",
+   "chat": "renamed",
+   "followUps": 5,
+   "title": "Descaling a kettle"
+  },
+  {
+   "t": 166835,
+   "event": "title on screen",
+   "chat": "renamed",
+   "followUps": 6,
+   "title": "Descaling a kettle"
+  },
+  {
+   "t": 169186,
+   "event": "title on screen",
+   "chat": "renamed",
+   "followUps": 7,
+   "title": "Descaling a kettle"
+  },
+  {
+   "t": 175617,
+   "event": "RESULT",
+   "chat": "renamed",
+   "titleAfterEachMessage": [
+    "Descaling a kettle",
+    "Descaling a kettle",
+    "Descaling a kettle",
+    "Descaling a kettle",
+    "Descaling a kettle",
+    "Descaling a kettle",
+    "Descaling a kettle",
+    "Descaling a kettle"
+   ],
+   "titleAfterReload": "Descaling a kettle",
+   "saved": {
+    "displayName": "Descaling a kettle"
+   }
+  },
+  {
+   "t": 178191,
+   "event": "first title request",
+   "route": "/v1/responses",
+   "answer": "Cleaning a coffee grinder",
+   "messages": 1
+  },
+  {
+   "t": 179749,
+   "event": "the title is ready before the first message is sent",
+   "requests": 1
+  },
+  {
+   "t": 182969,
+   "event": "title on screen",
+   "chat": "prepared",
+   "followUps": 0,
+   "title": "Cleaning a coffee grinder"
+  },
+  {
+   "t": 185104,
+   "event": "title on screen",
+   "chat": "prepared",
+   "followUps": 1,
+   "title": "Cleaning a coffee grinder"
+  },
+  {
+   "t": 187274,
+   "event": "title on screen",
+   "chat": "prepared",
+   "followUps": 2,
+   "title": "Cleaning a coffee grinder"
+  },
+  {
+   "t": 189728,
+   "event": "title on screen",
+   "chat": "prepared",
+   "followUps": 3,
+   "title": "Cleaning a coffee grinder"
+  },
+  {
+   "t": 192002,
+   "event": "title on screen",
+   "chat": "prepared",
+   "followUps": 4,
+   "title": "Cleaning a coffee grinder"
+  },
+  {
+   "t": 194429,
+   "event": "title on screen",
+   "chat": "prepared",
+   "followUps": 5,
+   "title": "Cleaning a coffee grinder"
+  },
+  {
+   "t": 196826,
+   "event": "title on screen",
+   "chat": "prepared",
+   "followUps": 6,
+   "title": "Cleaning a coffee grinder"
+  },
+  {
+   "t": 199267,
+   "event": "title on screen",
+   "chat": "prepared",
+   "followUps": 7,
+   "title": "Cleaning a coffee grinder"
+  },
+  {
+   "t": 208588,
+   "event": "RESULT",
+   "chat": "prepared",
+   "titleAfterEachMessage": [
+    "Cleaning a coffee grinder",
+    "Cleaning a coffee grinder",
+    "Cleaning a coffee grinder",
+    "Cleaning a coffee grinder",
+    "Cleaning a coffee grinder",
+    "Cleaning a coffee grinder",
+    "Cleaning a coffee grinder",
+    "Cleaning a coffee grinder"
+   ],
+   "titleAfterReload": "Cleaning a coffee grinder",
+   "saved": {
+    "displayName": "Cleaning a coffee grinder"
+   }
+  },
+  {
+   "t": 209275,
+   "event": "title requests",
+   "total": 4
+  }
+ ]
+}
